@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "@/src/components/LocaleLink";
 import { useLanguage } from "@/src/context/LanguageContext";
+import { useCmsSection } from "@/src/context/CmsContext";
+import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 import {
   Quote,
   ChevronLeft,
@@ -292,7 +294,7 @@ function Pill({ n, label }: { n?: string | number; label: string }) {
 export default function TestimonialsComponent() {
   const { language } = useLanguage();
   const isSpanish = language === "es";
-  const t = copy[isSpanish ? "es" : "en"];
+  const { data: t } = useCmsSection("about-us", "header", copy);
   const [currentIndex, setCurrentIndex] = useState(0);
 
   if (!seedTestimonials || seedTestimonials.length === 0) {
@@ -314,7 +316,7 @@ export default function TestimonialsComponent() {
   const activeTestimonial = seedTestimonials[currentIndex];
 
   return (
-    <main className="min-h-screen bg-[#F4F4F2] text-base leading-relaxed text-[#07162C]/80">
+    <main data-cms-section="about-us.header" className="min-h-screen bg-[#F4F4F2] text-base leading-relaxed text-[#07162C]/80">
       {/* ===== Header: centered ===== */}
       <section className="px-4 pb-10 pt-14 text-center sm:px-6 lg:pb-14 lg:pt-20">
         <div className="mx-auto max-w-3xl">
@@ -667,6 +669,7 @@ export default function TestimonialsComponent() {
           </div>
         </div>
       </section>
+          <CmsCustomSections pageSlug="about-us" />
     </main>
   );
 }

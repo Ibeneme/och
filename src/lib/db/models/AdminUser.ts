@@ -1,0 +1,67 @@
+import mongoose, { Schema, type Document, type Model } from "mongoose";
+
+export type AdminRole = "super_admin" | "admin" | "editor";
+export type AdminStatus = "active" | "invited" | "revoked";
+
+export interface IAdminUser extends Document {
+  email: string;
+  aliases: string[];
+  name: string;
+  role: AdminRole;
+  status: AdminStatus;
+  otpHash?: string | null;
+  otpSalt?: string | null;
+  otpExpiresAt?: Date | null;
+  otpAttempts: number;
+  lastLoginAt?: Date | null;
+  invitedBy?: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const AdminUserSchema = new Schema<IAdminUser>(
+  {
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true,
+      index: true,
+    },
+    aliases: {
+      type: [String],
+      default: [],
+      index: true,
+    },
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    role: {
+      type: String,
+      enum: ["super_admin", "admin", "editor"],
+      default: "admin",
+    },
+    status: {
+      type: String,
+      enum: ["active", "invited", "revoked"],
+      default: "active",
+    },
+    otpHash: { type: String, default: null },
+    otpSalt: { type: String, default: null },
+    otpExpiresAt: { type: Date, default: null },
+    otpAttempts: { type: Number, default: 0 },
+    lastLoginAt: { type: Date, default: null },
+    invitedBy: { type: String, default: null },
+  },
+  {
+    timestamps: true,
+    collection: "admins",
+  }
+);
+
+export const AdminUser: Model<IAdminUser> =
+  (mongoose.models.AdminUser as Model<IAdminUser>) ||
+  mongoose.model<IAdminUser>("AdminUser", AdminUserSchema);

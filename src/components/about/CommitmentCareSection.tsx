@@ -1,12 +1,13 @@
 "use client";
 
 import { useLanguage } from "@/src/context/LanguageContext";
+import { useCmsSection, useSiteForms } from "@/src/context/CmsContext";
 import content from "@/src/locales/about-us/quality.json";
 
 /* Brand: navy #07162C + gold #E4B95A / #C89B3C. Flat design: borders, no shadows. */
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <div className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#C89B3C]">
+    <div data-cms-section="about-us.quality" className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#C89B3C]">
       <span className="h-px w-8 bg-[#C89B3C]" />
       {children}
     </div>
@@ -15,7 +16,11 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 
 export default function CommitmentCareSection() {
   const { language } = useLanguage();
-  const t = content[language as "en" | "es"] || content.en;
+  const { data: t } = useCmsSection("about-us", "quality", content);
+  const forms = useSiteForms();
+  const mapUrl =
+    forms.serviceAreaMapUrl ||
+    "https://www.openstreetmap.org/export/embed.html?bbox=-97.70%2C32.40%2C-96.20%2C33.50&layer=mapnik&marker=32.7767%2C-96.7970";
 
   return (
     <section
@@ -166,7 +171,7 @@ export default function CommitmentCareSection() {
         <div className="h-[320px] w-full border-t border-[#E8DFC8] sm:h-[400px]">
           <iframe
             title="Dallas-Fort Worth Metroplex Service Area"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=-97.70%2C32.40%2C-96.20%2C33.50&layer=mapnik&marker=32.7767%2C-96.7970"
+            src={mapUrl}
             style={{ border: 0 }}
             className="h-full w-full"
             loading="lazy"

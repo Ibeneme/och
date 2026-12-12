@@ -2,6 +2,8 @@
 
 import { Award, Heart } from "lucide-react";
 import { useLanguage } from "@/src/context/LanguageContext";
+import { useCmsSection } from "@/src/context/CmsContext";
+import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 import content from "@/src/locales/about-us/leadership.json";
 
 /* Restyled to match Request Care layout:
@@ -37,7 +39,7 @@ function Pill({ n, label }: { n?: string | number; label: string }) {
 
 export default function JourneyPhilosophySection() {
   const { language } = useLanguage();
-  const t = content[language as "en" | "es"] || content.en;
+  const { data: t } = useCmsSection("about-us/leadership", "leadership", content);
 
   const MILESTONES = [
     {
@@ -72,7 +74,7 @@ export default function JourneyPhilosophySection() {
   ];
 
   return (
-    <div className="bg-[#F4F4F2] text-base leading-relaxed text-[#07162C]/80">
+    <div data-cms-section="about-us/leadership.leadership" className="bg-[#F4F4F2] text-base leading-relaxed text-[#07162C]/80">
       {/* ===== Journey Timeline Bento Grid ===== */}
       <section id="journey" className="px-4 py-16 sm:px-6 lg:py-24">
         <div className={container}>

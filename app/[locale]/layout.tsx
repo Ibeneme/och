@@ -3,6 +3,8 @@ import localFont from "next/font/local";
 
 import "../globals.css";
 import { LanguageProvider } from "@/src/context/LanguageContext";
+import { CmsProvider } from "@/src/context/CmsContext";
+import LiveInlineEditor from "@/src/components/cms/LiveInlineEditor";
 import Footer from "@/src/components/Footer";
 import Navbar from "@/src/components/Navbar";
 import { notFound } from "next/navigation";
@@ -17,9 +19,15 @@ import {
   SITE_TAGLINE,
   SITE_URL,
 } from "../seo";
-import { LOCALES, OG_LOCALE, contentLocale, isLocale } from "@/src/i18n/config";
-import { LANGUAGE_META } from "@/src/i18n/languages";
+import { OG_LOCALE, contentLocale, isLocale } from "@/src/i18n/config";
 import { getMessages } from "@/src/i18n/messages";
+import { getSiteBootstrapData } from "@/src/lib/cms/serverData";
+import {
+  buildSectionOverridesCss,
+  buildThemeCss,
+} from "@/src/lib/cms/themeCss";
+
+export const dynamic = "force-dynamic";
 
 const parkinsans = localFont({
   src: [
@@ -62,16 +70,6 @@ type LayoutProps = {
   params: Promise<{ locale: string }>;
 };
 
-export function generateStaticParams() {
-  return LOCALES.map((locale) => ({ locale }));
-}
-
-/**
- * Site-wide defaults, per language. Pages override title/description/canonical/
- * hreflang through `pageMetadata()` in app/seo.ts.
- * (No canonical here on purpose: it would leak onto pages that forget their own.)
- */
-// viewport-fit=cover lets the navbar respect phone notches / landscape safe areas.
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -87,14 +85,24 @@ export async function generateMetadata({
   const locale = contentLocale(siteLocale);
   const other = locale === "es" ? "en" : "es";
 
+  const bootstrap = await getSiteBootstrapData();
+  const langMeta = bootstrap.languages.find((l) => l.code === siteLocale);
+  const identity = bootstrap.pages["global-site"]?.sections?.[0]?.data;
+  const locIdentity = (identity?.[siteLocale] || identity?.en || {}) as Record<
+    string,
+    string
+  >;
+  const siteName = locIdentity.name || SITE_NAME;
+  const tagline = locIdentity.tagline || extra?.siteTagline || SITE_TAGLINE[locale];
+
   return {
     metadataBase: new URL(SITE_URL),
     title: {
-      default: `${SITE_NAME} | ${extra?.siteTagline ?? SITE_TAGLINE[locale]}`,
-      template: `%s | ${SITE_NAME}`,
+      default: `${siteName} | ${tagline}`,
+      template: `%s | ${siteName}`,
     },
     description: extra?.siteDescription ?? SITE_DESCRIPTION[locale],
-    applicationName: SITE_NAME,
+    applicationName: siteName,
     keywords: SITE_KEYWORDS[locale],
     icons: {
       icon: [{ url: "/och.png", type: "image/png" }],
@@ -112,24 +120,24 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: SITE_NAME,
+      title: siteName,
       description: OG_TAGLINE[locale],
-      siteName: SITE_NAME,
+      siteName,
       images: [
         {
           url: "/och.png",
           width: 1200,
           height: 630,
-          alt: `${SITE_NAME} ${locale === "es" ? "vista previa" : "preview"}`,
+          alt: `${siteName} ${locale === "es" ? "vista previa" : "preview"}`,
         },
       ],
-      locale: LANGUAGE_META[siteLocale].og,
+      locale: langMeta?.og || OG_LOCALE[locale],
       alternateLocale: [OG_LOCALE[other]],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: SITE_NAME,
+      title: siteName,
       description: OG_TAGLINE[locale],
       images: ["/och.png"],
     },
@@ -139,29 +147,78 @@ export async function generateMetadata({
 export default async function RootLayout({ children, params }: LayoutProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+
+  const bootstrap = await getSiteBootstrapData();
+  const activeLang = bootstrap.languages.find((l) => l.code === locale);
+  if (!activeLang) notFound();
+
+  const identityData = bootstrap.pages["global-site"]?.sections?.[0]?.data;
   const skipLabel =
-    getMessages(locale)?.skipToContent ??
-    (locale === "es" ? "Saltar al contenido principal" : "Skip to main content");
+    ((identityData?.[locale] as Record<string, string> | undefined)
+      ?.skipToContent) ||
+    getMessages(locale)?.skipToContent ||
+    (locale === "es"
+      ? "Saltar al contenido principal"
+      : "Skip to main content");
+
+  // Build live CSS custom properties from MongoDB ThemeConfig + per-section overrides
+  const sectionOverrides: Array<{
+    key: string;
+    styleOverride?: import("@/src/lib/db/models/CmsPage").SectionStyleOverride;
+  }> = [];
+  for (const page of Object.values(bootstrap.pages)) {
+    for (const sec of page.sections || []) {
+      if (sec.styleOverride && Object.keys(sec.styleOverride).length > 0) {
+        sectionOverrides.push({
+          key: `${page.slug}.${sec.id}`,
+          styleOverride: sec.styleOverride,
+        });
+      }
+    }
+  }
+
+  const dynamicThemeCss = [
+    buildThemeCss(bootstrap.theme),
+    buildSectionOverridesCss(sectionOverrides),
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 
   return (
-    <html lang={LANGUAGE_META[locale].htmlLang} className={`${parkinsans.variable} h-full antialiased`} suppressHydrationWarning>
+    <html
+      lang={activeLang.htmlLang || locale}
+      dir={activeLang.rtl ? "rtl" : "ltr"}
+      className={`${parkinsans.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <style
+          id="och-dynamic-theme"
+          dangerouslySetInnerHTML={{ __html: dynamicThemeCss }}
+        />
       </head>
-      <body className="min-h-full flex flex-col font-sans overflow-x-hidden">
+      <body className="och-site min-h-full flex flex-col font-sans overflow-x-hidden">
         <JsonLd data={buildLocalBusinessJsonLd(contentLocale(locale))} />
-        <LanguageProvider locale={locale}>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#07162C] focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#E4B95A]"
-          >
-            {skipLabel}
-          </a>
-          <Navbar />
-          <main id="main-content" tabIndex={-1} className="flex-1 w-full overflow-x-hidden focus:outline-none">
-            {children}
-          </main>
-          <Footer />
+        <LanguageProvider locale={locale} languages={bootstrap.languages}>
+          <CmsProvider initialData={bootstrap}>
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#07162C] focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#E4B95A]"
+            >
+              {skipLabel}
+            </a>
+            <Navbar />
+            <main
+              id="main-content"
+              tabIndex={-1}
+              className="flex-1 w-full overflow-x-hidden focus:outline-none"
+            >
+              {children}
+            </main>
+            <Footer />
+            <LiveInlineEditor />
+          </CmsProvider>
         </LanguageProvider>
       </body>
     </html>

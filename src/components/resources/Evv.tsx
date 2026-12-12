@@ -3,6 +3,8 @@
 import type { ReactNode } from "react";
 import { ExternalLink, AlertTriangle, ArrowDown } from "lucide-react";
 import { useLanguage } from "@/src/context/LanguageContext";
+import { useCmsSection } from "@/src/context/CmsContext";
+import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 import { siteConfig } from "@/src/constants/siteConfig";
 
 /* Restyled to match Request Care layout:
@@ -96,7 +98,7 @@ const H3 = ({ children }: { children: ReactNode }) => (
 export default function EmployeeEVVHelpPage() {
   const { language } = useLanguage();
 
-  const t = {
+  const defaultEvvCopy = {
     en: {
       badge: "EVV Clock-In Help",
       title: "EVV Clock-In & Clock-Out Help",
@@ -332,7 +334,8 @@ export default function EmployeeEVVHelpPage() {
       guide4:
         "Video: Registro de entrada y salida con la app móvil HHAeXchange+ (3:36) — Video de capacitación",
     },
-  }[language];
+  };
+  const { data: t } = useCmsSection("employee-resources/evv", "main", defaultEvvCopy);
 
   const guides = [
     {
@@ -360,7 +363,7 @@ export default function EmployeeEVVHelpPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#F4F4F2] text-base leading-relaxed text-[#07162C]/80">
+    <main data-cms-section="employee-resources/evv.main" className="min-h-screen bg-[#F4F4F2] text-base leading-relaxed text-[#07162C]/80">
       {/* ===== Header: centered ===== */}
       <section className="px-4 pb-10 pt-14 text-center sm:px-6 lg:pb-14 lg:pt-20">
         <div className="mx-auto max-w-3xl">
@@ -560,6 +563,7 @@ export default function EmployeeEVVHelpPage() {
           </ul>
         </section>
       </div>
+          <CmsCustomSections pageSlug="employee-resources/evv" />
     </main>
   );
 }

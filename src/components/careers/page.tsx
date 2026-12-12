@@ -3,6 +3,8 @@
 import Link from "@/src/components/LocaleLink";
 import { Phone, ArrowRight, Briefcase, Clock, Check } from "lucide-react";
 import { useLanguage } from "@/src/context/LanguageContext";
+import { useCmsSection } from "@/src/context/CmsContext";
+import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 import content from "@/src/locales/resources/careers.json";
 import { siteConfig } from "@/src/constants/siteConfig";
 
@@ -61,7 +63,7 @@ function SectionHead({
   desc?: string;
 }) {
   return (
-    <div className="mx-auto mb-12 max-w-3xl text-center">
+    <div data-cms-section="careers.main" className="mx-auto mb-12 max-w-3xl text-center">
       <Pill n={n} label={label} />
       <h2 className={`${heading} mt-5 text-3xl sm:text-4xl lg:text-5xl`}>
         {title}
@@ -88,7 +90,7 @@ function ArrowCircle() {
 
 export default function CareersPage() {
   const { language } = useLanguage();
-  const t = content[language as "en" | "es"] || content.en;
+  const { data: t } = useCmsSection("careers", "main", content);
 
   const stats = [
     { label: "Nurse-Founded Leadership", sub: "Clinical Excellence" },
@@ -488,6 +490,7 @@ export default function CareersPage() {
           </div>
         </div>
       </section>
+          <CmsCustomSections pageSlug="careers" />
     </main>
   );
 }

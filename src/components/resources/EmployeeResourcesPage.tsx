@@ -18,6 +18,8 @@ import {
 } from "lucide-react";
 import Link from "@/src/components/LocaleLink";
 import { useLanguage } from "@/src/context/LanguageContext";
+import { useCmsSection } from "@/src/context/CmsContext";
+import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 import content from "@/src/locales/resources/employee-resources.json";
 import { siteConfig } from "@/src/constants/siteConfig";
 
@@ -87,7 +89,7 @@ const Steps = ({
 
 export default function EmployeeResourcesPage() {
   const { language } = useLanguage();
-  const t = content[language as "en" | "es"] || content.en;
+  const { data: t } = useCmsSection("employee-resources", "main", content);
 
   const escalationMatrix = [
     {
@@ -167,7 +169,7 @@ export default function EmployeeResourcesPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#F4F4F2] text-base leading-relaxed text-[#07162C]/80">
+    <main data-cms-section="employee-resources.main" className="min-h-screen bg-[#F4F4F2] text-base leading-relaxed text-[#07162C]/80">
       {/* ===== Hero Header ===== */}
       <section className="px-4 pb-10 pt-14 text-center sm:px-6 lg:pb-14 lg:pt-20">
         <div className="mx-auto max-w-3xl">
@@ -459,6 +461,7 @@ export default function EmployeeResourcesPage() {
           </div>
         </section>
       </div>
+          <CmsCustomSections pageSlug="employee-resources" />
     </main>
   );
 }

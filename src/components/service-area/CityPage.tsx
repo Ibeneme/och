@@ -3,6 +3,8 @@
 import Link from "@/src/components/LocaleLink";
 import { ArrowRight, Building2, CheckCircle2, Clock, MapPin, Phone } from "lucide-react";
 import { useLanguage } from "@/src/context/LanguageContext";
+import { useCmsSection } from "@/src/context/CmsContext";
+import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 import { siteConfig } from "@/src/constants/siteConfig";
 import {
   SERVICE_AREA_PATH,
@@ -104,7 +106,23 @@ export default function CityPage({ slug }: { slug: CitySlug }) {
   const city = cityNameFromSlug(slug);
   const county = countyOfCity(city);
   const data = CITY_CONTENT[slug];
-  const copy = data[lang];
+  const { data: cmsCity } = useCmsSection("home-health-care", slug, {
+    en: {
+      p1: data.en.p1,
+      p2: data.en.p2,
+      p3: data.en.p3,
+      hospitals: data.hospitals,
+      neighbors: data.neighbors,
+    },
+    es: {
+      p1: data.es.p1,
+      p2: data.es.p2,
+      p3: data.es.p3,
+      hospitals: data.hospitals,
+      neighbors: data.neighbors,
+    },
+  });
+  const copy = { p1: cmsCity.p1, p2: cmsCity.p2, p3: cmsCity.p3 };
 
   return (
     <div className="bg-[#F4F4F2] pb-24 pt-14 text-[#07162C] sm:pt-20 lg:pb-28">
@@ -323,6 +341,7 @@ export default function CityPage({ slug }: { slug: CitySlug }) {
           <RequestCareEmbed sourcePage={`/home-health-care/${slug}`} />
         </div>
       </section>
+          <CmsCustomSections pageSlug="home-health-care" />
     </div>
   );
 }

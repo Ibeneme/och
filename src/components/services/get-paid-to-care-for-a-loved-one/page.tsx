@@ -4,6 +4,8 @@
 import Link from "@/src/components/LocaleLink";
 import { Phone, ArrowRight, Check } from "lucide-react";
 import { useLanguage } from "@/src/context/LanguageContext";
+import { useCmsSection } from "@/src/context/CmsContext";
+import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 
 /* Design tokens: navy + gold. Flat surfaces, 1px borders, no shadows, no gradients.
    navy       #07162C  hero, headings, buttons on light surfaces
@@ -33,16 +35,44 @@ export default function GetPaidToCarePage() {
   const { language } = useLanguage();
   const isSpanish = language === "es";
   const t = (en: string, es: string) => (isSpanish ? es : en);
+  const { data: cms } = useCmsSection(
+    "services/get-paid-to-care-for-a-loved-one",
+    "main",
+    {
+      en: {
+        eyebrow: "Family caregiver program",
+        heading: "Get paid to care for someone you love",
+        subtitle:
+          "If you are already caring for a family member or friend, Texas Medicaid may be able to pay you for it.",
+        ctaCall: `Call ${PHONE}`,
+        ctaAssessment: "Request assessment",
+        asideTitle: "We handle the paperwork",
+        weHandle: [
+          "Hiring paperwork",
+          "Training",
+          "Payroll",
+          "The state's visit-tracking requirements",
+        ],
+      },
+      es: {
+        eyebrow: "Programa de cuidadores familiares",
+        heading: "Gane dinero por cuidar a alguien que ama",
+        subtitle:
+          "Si ya cuida a un familiar o amigo, Medicaid de Texas puede pagarle por ello.",
+        ctaCall: `Llamar al ${PHONE}`,
+        ctaAssessment: "Solicitar evaluación",
+        asideTitle: "Nosotros manejamos el papeleo",
+        weHandle: [
+          "Papeleo de contratación",
+          "Capacitación",
+          "Nómina",
+          "Requisitos de seguimiento de visitas del estado",
+        ],
+      },
+    }
+  );
 
-  const weHandle = [
-    t("Hiring paperwork", "Papeleo de contratación"),
-    t("Training", "Capacitación"),
-    t("Payroll", "Nómina"),
-    t(
-      "The state's visit-tracking requirements",
-      "Requisitos de seguimiento de visitas del estado"
-    ),
-  ];
+  const weHandle = Array.isArray(cms.weHandle) ? cms.weHandle : [];
 
   const whoCanBePaid = [
     t("Adult children", "Hijos adultos"),
@@ -72,7 +102,7 @@ export default function GetPaidToCarePage() {
   ];
 
   return (
-    <main className="ohh-sans min-h-screen overflow-x-hidden bg-white text-[#07162C]">
+    <main data-cms-section="services/get-paid-to-care-for-a-loved-one.main" className="ohh-sans min-h-screen overflow-x-hidden bg-white text-[#07162C]">
       {/* ===== Hero (navy) ===== */}
       <section className="border-b-4 border-[#E4B95A] bg-[#07162C] text-white">
         <div
@@ -80,30 +110,21 @@ export default function GetPaidToCarePage() {
         >
           <div className="min-w-0 space-y-6 sm:space-y-7 lg:col-span-7">
             <p className="text-sm font-semibold text-[#E4B95A]">
-              {t(
-                "Family caregiver program",
-                "Programa de cuidadores familiares"
-              )}
+              {cms.eyebrow}
             </p>
             <h1 className="text-balance break-words text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              {t(
-                "Get paid to care for someone you love",
-                "Gane dinero por cuidar a alguien que ama"
-              )}
+              {cms.heading}
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
-              {t(
-                "If you are already caring for a family member or friend, Texas Medicaid may be able to pay you for it.",
-                "Si ya cuida a un familiar o amigo, Medicaid de Texas puede pagarle por ello."
-              )}
+              {cms.subtitle}
             </p>
             <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
               <a href={PHONE_HREF} className={btnGold}>
                 <Phone size={17} aria-hidden className="shrink-0" />
-                {t(`Call ${PHONE}`, `Llamar al ${PHONE}`)}
+                {cms.ctaCall}
               </a>
               <Link href="/request-care" className={btnGhost}>
-                {t("Request assessment", "Solicitar evaluación")}
+                {cms.ctaAssessment}
                 <ArrowRight size={16} aria-hidden className="shrink-0" />
               </Link>
             </div>
@@ -111,7 +132,7 @@ export default function GetPaidToCarePage() {
 
           <aside className="min-w-0 rounded-2xl border border-[#E4B95A]/30 bg-[#0D2342] p-6 sm:p-8 lg:col-span-5">
             <h2 className="text-xl font-semibold text-white">
-              {t("We handle the paperwork", "Nosotros manejamos el papeleo")}
+              {cms.asideTitle}
             </h2>
             <ul className="mt-5 divide-y divide-white/10 border-y border-white/10">
               {weHandle.map((w) => (
@@ -262,6 +283,7 @@ export default function GetPaidToCarePage() {
           </div>
         </div>
       </section>
+          <CmsCustomSections pageSlug="services/get-paid-to-care-for-a-loved-one" />
     </main>
   );
 }

@@ -1,17 +1,18 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { LOCALES } from "@/src/i18n/config";
+
+const LOCALE_SEGMENT_RE = /^\/([a-z]{2}(?:-[a-z]{2})?)(\/.*)?$/;
 
 /**
- * Locale routing.
- *   /es, /es/...  -> served as-is (Spanish)
- *   /en, /en/...  -> 308 to the un-prefixed URL (one canonical English URL)
- *   everything else -> rewritten internally to /en/... (English, URL unchanged)
+ * Locale routing + Admin route pass-through.
+ *   /admin, /admin/... -> served directly (Admin CMS, no locale prefix)
+ *   /en, /en/...       -> 308 redirect to canonical un-prefixed English URL
+ *   /<locale>/...      -> served as-is for any ISO language code (es, fr, de, ar, pt-br, etc.)
+ *   everything else    -> rewritten internally to /en/... (English, URL unchanged)
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // /es plus any extra language switched on in src/i18n/languages.ts
-  if (LOCALES.some((l) => l !== "en" && (pathname === `/${l}` || pathname.startsWith(`/${l}/`)))) {
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
     return NextResponse.next();
   }
 
@@ -21,14 +22,19 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
 
+  const match = pathname.match(LOCALE_SEGMENT_RE);
+  if (match && match[1] !== "en") {
+    return NextResponse.next();
+  }
+
   const url = request.nextUrl.clone();
   url.pathname = `/en${pathname === "/" ? "" : pathname}`;
   return NextResponse.rewrite(url);
 }
 
 export const config = {
-  // Skip Next internals, API routes, SEO files and anything with a file extension.
+  // Skip Next internals, API routes, Admin CMS, SEO files, and static assets.
   matcher: [
-    "/((?!api|_next|_vercel|robots\\.txt|sitemap\\.xml|.*\\..*).*)",
+    "/((?!api|admin|_next|_vercel|robots\\.txt|sitemap\\.xml|.*\\..*).*)",
   ],
 };

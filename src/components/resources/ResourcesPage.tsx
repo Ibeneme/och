@@ -16,6 +16,8 @@ import {
   Car,
 } from "lucide-react";
 import { useLanguage } from "@/src/context/LanguageContext";
+import { useCmsSection } from "@/src/context/CmsContext";
+import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 import content from "@/src/locales/resources/resources.json";
 import { siteConfig } from "@/src/constants/siteConfig";
 
@@ -54,7 +56,7 @@ function Pill({ n, label }: { n?: string | number; label: string }) {
 export default function ResourcesPage() {
   const { language } = useLanguage();
   const lang = language === "es" ? "es" : "en";
-  const t = content[lang] || content.en;
+  const { data: t } = useCmsSection("resources", "main", content);
 
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -95,7 +97,7 @@ export default function ResourcesPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#F4F4F2] text-base leading-relaxed text-[#07162C]/80">
+    <main data-cms-section="resources.main" className="min-h-screen bg-[#F4F4F2] text-base leading-relaxed text-[#07162C]/80">
       {/* ===== Header: centered ===== */}
       <section className="px-4 pb-10 pt-14 text-center sm:px-6 lg:pb-14 lg:pt-20">
         <div className="mx-auto max-w-3xl">
@@ -355,6 +357,7 @@ export default function ResourcesPage() {
           </div>
         </div>
       </section>
+          <CmsCustomSections pageSlug="resources" />
     </main>
   );
 }

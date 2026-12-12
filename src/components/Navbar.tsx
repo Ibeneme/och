@@ -25,9 +25,8 @@ import {
   MapPin,
 } from "lucide-react";
 import { useLanguage } from "@/src/context/LanguageContext";
-import { LOCALES } from "@/src/i18n/config";
+import { useCmsSection } from "@/src/context/CmsContext";
 import ThemeToggle from "@/src/components/ThemeToggle";
-import { LANGUAGE_META } from "@/src/i18n/languages";
 import {
   CITY_PAGE_SLUGS,
   COUNTY_COUNT,
@@ -65,7 +64,7 @@ const reveal =
   "opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto transition-all duration-200";
 
 export default function Navbar() {
-  const { language, locale, setLanguage } = useLanguage();
+  const { language, locale, languages, currentLanguage, setLanguage } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeMobileDropdown, setActiveMobileDropdown] = useState<
     string | null
@@ -152,7 +151,7 @@ export default function Navbar() {
     setActiveMobileDropdown(null);
   };
 
-  const t = {
+  const defaultNavCopy = {
     en: {
       banner:
         "JACOP Healthcare Services, Inc., doing business as One Community Home Health. Serving Clients Since 2010",
@@ -243,7 +242,8 @@ export default function Navbar() {
       openMenu: "Abrir menú de navegación",
       closeMenu: "Cerrar menú de navegación",
     },
-  }[language];
+  };
+  const { data: t } = useCmsSection("global-navbar", "navbar", defaultNavCopy);
 
   const skilledServices = [
     {
@@ -527,10 +527,10 @@ export default function Navbar() {
       >
         <Globe size={14} className="shrink-0 opacity-70" />
         <span className="font-semibold tracking-wide">
-          {LANGUAGE_META[locale].short}
+          {currentLanguage.short}
         </span>
         <span className="text-[14px] leading-none" aria-hidden>
-          {LANGUAGE_META[locale].flag}
+          {currentLanguage.flag}
         </span>
         <ChevronDown
           size={12}
@@ -541,24 +541,24 @@ export default function Navbar() {
       </button>
 
       {langOpen && (
-        <div className="absolute right-0 top-full z-[70] mt-1.5 min-w-[140px] max-w-[calc(100vw-1.5rem)] rounded-2xl border border-[#07162C]/10 bg-white py-1 shadow-lg shadow-[#07162C]/[0.08]">
-          {LOCALES.map((code) => [code, LANGUAGE_META[code].flag, LANGUAGE_META[code].name] as const).map(([code, flag, name]) => (
+        <div className="absolute right-0 top-full z-[70] mt-1.5 min-w-[155px] max-w-[calc(100vw-1.5rem)] rounded-2xl border border-[#07162C]/10 bg-white py-1 shadow-lg shadow-[#07162C]/[0.08]">
+          {languages.map((langItem) => (
             <button
-              key={code}
+              key={langItem.code}
               type="button"
               onClick={() => {
-                setLanguage(code);
+                setLanguage(langItem.code);
                 setLangOpen(false);
               }}
               className={`flex w-full cursor-pointer items-center gap-2.5 px-3 py-2 text-left text-[13px] transition-colors ${
-                locale === code
+                locale === langItem.code
                   ? "bg-[#07162C] font-semibold text-white"
                   : "text-[#07162C]/80 hover:bg-[#F4F4F2]"
               }`}
             >
-              <span className="text-[15px]">{flag}</span>
-              <span>{name}</span>
-              {locale === code && (
+              <span className="text-[15px]">{langItem.flag}</span>
+              <span>{langItem.name}</span>
+              {locale === langItem.code && (
                 <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#E4B95A]" />
               )}
             </button>
@@ -618,6 +618,7 @@ export default function Navbar() {
   return (
     <header
       ref={headerRef}
+      data-cms-section="global-navbar.navbar"
       className="sticky top-0 z-50 w-full overflow-x-clip border-b border-[#07162C]/10 bg-[#F4F4F2] pt-[env(safe-area-inset-top)]"
     >
       {/* ===== Top utility bar ===== */}
@@ -1135,20 +1136,20 @@ export default function Navbar() {
                 {t.language}
               </span>
               <div className="flex flex-wrap justify-end rounded-full border border-[#07162C]/10 bg-white p-0.5">
-                {LOCALES.map((code) => [code, LANGUAGE_META[code].short, LANGUAGE_META[code].flag] as const).map(([code, short, flag]) => (
+                {languages.map((langItem) => (
                   <button
-                    key={code}
+                    key={langItem.code}
                     type="button"
-                    onClick={() => setLanguage(code)}
-                    aria-pressed={locale === code}
+                    onClick={() => setLanguage(langItem.code)}
+                    aria-pressed={locale === langItem.code}
                     className={`flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors ${
-                      locale === code
+                      locale === langItem.code
                         ? "bg-[#07162C] text-[#E4B95A]"
                         : "text-[#07162C]/80 hover:bg-[#F4F4F2]"
                     }`}
                   >
-                    <span aria-hidden>{flag}</span>
-                    {short}
+                    <span aria-hidden>{langItem.flag}</span>
+                    {langItem.short}
                   </button>
                 ))}
               </div>

@@ -3,6 +3,8 @@
 import React from "react";
 import Link from "@/src/components/LocaleLink";
 import { useLanguage } from "@/src/context/LanguageContext";
+import { useCmsSection } from "@/src/context/CmsContext";
+import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 import { Phone, Check, ArrowRight } from "lucide-react";
 import { siteConfig } from "@/src/constants/siteConfig";
 
@@ -267,7 +269,7 @@ function SectionHead({
   body?: string;
 }) {
   return (
-    <div className="mx-auto mb-12 max-w-3xl text-center">
+    <div data-cms-section="insurance-payment-options.main" className="mx-auto mb-12 max-w-3xl text-center">
       <Pill n={n} label={label} />
       <h2 className={`${HEADING} mt-5 text-3xl sm:text-4xl lg:text-5xl`}>
         {title}
@@ -283,7 +285,7 @@ function SectionHead({
 
 export default function InsurancePaymentOptionsPage() {
   const { language } = useLanguage();
-  const t = copy[language === "es" ? "es" : "en"];
+  const { data: t } = useCmsSection("insurance-payment-options", "main", copy);
 
   return (
     <main className="bg-[#F4F4F2] text-base leading-relaxed text-[#07162C]/80">
@@ -534,6 +536,7 @@ export default function InsurancePaymentOptionsPage() {
           </div>
         </div>
       </section>
+          <CmsCustomSections pageSlug="insurance-payment-options" />
     </main>
   );
 }

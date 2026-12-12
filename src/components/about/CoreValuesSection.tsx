@@ -9,6 +9,7 @@ import {
   MapPinned,
 } from "lucide-react";
 import { useLanguage } from "@/src/context/LanguageContext";
+import { useCmsSection } from "@/src/context/CmsContext";
 import content from "@/src/locales/about-us/values.json";
 
 /* Restyled to match Request Care layout:
@@ -46,12 +47,12 @@ const valueIcons = [Award, UserCheck, ShieldCheck, Users, MapPinned];
 
 export default function CoreValuesSection() {
   const { language } = useLanguage();
-  const t = content[language as "en" | "es"] || content.en;
+  const { data: t } = useCmsSection("about-us", "values", content);
 
   const FeaturedIcon = HeartHandshake;
 
   return (
-    <section
+    <section data-cms-section="about-us.values"
       id="values"
       className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
     >

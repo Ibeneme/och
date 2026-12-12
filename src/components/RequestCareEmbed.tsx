@@ -2,20 +2,31 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { useSiteForms } from "@/src/context/CmsContext";
 
-/* Shared HIPAA Jotform "Request Care" embed (E4): used on /request-care,
-   the Contact page, and the bottom of every city page.
-   - ?source_page=<this page's path> is appended to the src.
-   - Each submission is counted as an analytics event; no form answers are sent. */
+function appendSourcePage(baseUrl: string, sourcePath: string): string {
+  if (!baseUrl) return "";
+  if (!sourcePath || baseUrl.includes("source_page=")) return baseUrl;
+  const sep = baseUrl.includes("?") ? "&" : "?";
+  return `${baseUrl}${sep}source_page=${encodeURIComponent(sourcePath)}`;
+}
 
-const FORM_ID = "262855342857165";
-const IFRAME_ID = `JotFormIFrame-${FORM_ID}`;
+function extractJotformId(url: string): string | null {
+  const m = url.match(/jotform\.com\/(\d+)/);
+  return m ? m[1] : null;
+}
 
 export default function RequestCareEmbed({ sourcePage }: { sourcePage?: string }) {
   const pathname = usePathname();
   const path = sourcePage ?? pathname ?? "";
+  const forms = useSiteForms();
+  const baseUrl = forms.requestCareFormUrl || "https://form.jotform.com/262855342857165";
+  const height = forms.requestCareFormHeight || "690px";
+  const formId = extractJotformId(baseUrl);
+  const iframeId = formId ? `JotFormIFrame-${formId}` : "RequestCareFormEmbed";
 
   useEffect(() => {
+    if (!formId) return;
     const script = document.createElement("script");
     script.src = "https://cdn.jotfor.ms/s/umd/latest/for-form-embed-handler.js";
     script.async = true;
@@ -25,7 +36,7 @@ export default function RequestCareEmbed({ sourcePage }: { sourcePage?: string }
         jotformEmbedHandler?: (selector: string, base: string) => void;
       };
       w.jotformEmbedHandler?.(
-        `iframe[id='${IFRAME_ID}']`,
+        `iframe[id='${iframeId}']`,
         "https://form.jotform.com/"
       );
     };
@@ -39,7 +50,6 @@ export default function RequestCareEmbed({ sourcePage }: { sourcePage?: string }
         const w = window as unknown as {
           gtag?: (...args: unknown[]) => void;
         };
-        // Count only; never send form answers.
         w.gtag?.("event", "request_care_form_submitted", {
           event_category: "Conversion",
           non_interaction: false,
@@ -51,18 +61,18 @@ export default function RequestCareEmbed({ sourcePage }: { sourcePage?: string }
       script.parentNode?.removeChild(script);
       window.removeEventListener("message", onMessage);
     };
-  }, []);
+  }, [formId, iframeId]);
 
   return (
     <iframe
-      id={IFRAME_ID}
+      id={iframeId}
       title="Request Care"
       onLoad={() => window.parent.scrollTo(0, 0)}
       allowTransparency={true}
       allow="geolocation; microphone; camera; fullscreen; payment"
-      src={`https://form.jotform.com/${FORM_ID}?source_page=${path}`}
+      src={appendSourcePage(baseUrl, path)}
       frameBorder="0"
-      style={{ minWidth: "100%", maxWidth: "100%", height: "690px", border: "none" }}
+      style={{ minWidth: "100%", maxWidth: "100%", height, border: "none" }}
       scrolling="no"
     />
   );

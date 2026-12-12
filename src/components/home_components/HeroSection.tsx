@@ -3,10 +3,9 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import Link from "@/src/components/LocaleLink";
 import { Phone, ArrowRight } from "lucide-react";
-import { useLanguage } from "@/src/context/LanguageContext";
-import { getMessages } from "@/src/i18n/messages";
+import { useCmsSection } from "@/src/context/CmsContext";
 
-const heroContent = {
+const defaultHero = {
   en: {
     badge: "NOW ACCEPTING REFERRALS · DFW METROPLEX",
     title: "Helping you stay where you belong",
@@ -15,7 +14,13 @@ const heroContent = {
     legacy:
       "JACOP Healthcare Services, Inc., serving clients since 2010, is now doing business as One Community Home Health.",
     requestCare: "Request Care",
+    requestCareHref: "/request-care",
     referPatient: "Refer a Patient",
+    referPatientHref: "/referrals",
+    phoneLabel: "(972) 848-9174",
+    phoneHref: "tel:9728489174",
+    posterImage: "/assets/hero-poster.jpg",
+    videoUrl: "/assets/hero.mp4",
   },
   es: {
     badge: "AHORA SE ACEPTAN REFERENCIAS · DFW METROPLEX",
@@ -25,16 +30,23 @@ const heroContent = {
     legacy:
       "JACOP Healthcare Services, Inc., que atiende a clientes desde 2010, ahora opera bajo el nombre de One Community Home Health.",
     requestCare: "Solicitar Cuidado",
+    requestCareHref: "/request-care",
     referPatient: "Referir a un Paciente",
+    referPatientHref: "/referrals",
+    phoneLabel: "(972) 848-9174",
+    phoneHref: "tel:9728489174",
+    posterImage: "/assets/hero-poster.jpg",
+    videoUrl: "/assets/hero.mp4",
   },
 };
 
 export default function HeroSection() {
-  const { language, locale } = useLanguage();
   const videoRef = useRef<HTMLVideoElement>(null);
-  const t =
-    getMessages(locale)?.hero ??
-    (heroContent[language as "en" | "es"] || heroContent.en);
+  const { data: t, visible, sectionKey } = useCmsSection(
+    "home",
+    "hero",
+    defaultHero
+  );
 
   useLayoutEffect(() => {
     const v = videoRef.current;
@@ -87,38 +99,41 @@ export default function HeroSection() {
     };
   }, []);
 
+  if (!visible) return null;
+
   return (
     <section
+      data-cms-section={sectionKey}
       className="relative w-full min-h-screen min-h-[80dvh] overflow-hidden flex items-center bg-[#051122] py-28 sm:py-32"
-      style={{ backgroundColor: "#051122" }}
     >
-      {/* Background layer: stretches to the FULL height of the section */}
       <div
         className="absolute inset-0 z-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/assets/hero-poster.jpg')" }}
+        style={{
+          backgroundImage: `url('${t.posterImage || "/assets/hero-poster.jpg"}')`,
+        }}
       >
-        <video
-          ref={videoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          poster="/assets/hero-poster.jpg"
-          disablePictureInPicture
-          disableRemotePlayback
-          className="absolute inset-0 w-full h-full min-h-full object-cover"
-          // @ts-ignore
-          webkit-playsinline="true"
-        >
-          <source src="/assets/hero.mp4" type="video/mp4" />
-        </video>
+        {t.videoUrl && (
+          <video
+            ref={videoRef}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            poster={t.posterImage || "/assets/hero-poster.jpg"}
+            disablePictureInPicture
+            disableRemotePlayback
+            className="absolute inset-0 w-full h-full min-h-full object-cover"
+            // @ts-ignore
+            webkit-playsinline="true"
+          >
+            <source src={t.videoUrl} type="video/mp4" />
+          </video>
+        )}
       </div>
 
-      {/* Dark overlay */}
       <div className="absolute inset-0 bg-black/40 z-[1]" />
 
-      {/* Content */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6">
         <div className="max-w-5xl text-white">
           <div className="inline-flex mb-6">
@@ -140,22 +155,22 @@ export default function HeroSection() {
 
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <Link
-              href="/request-care"
+              href={t.requestCareHref || "/request-care"}
               className="inline-flex items-center gap-2 bg-amber-400 hover:bg-[#FBBF24] text-[#051122] text-[14.5px] font-bold px-6 py-3.5 rounded-full transition-all hover:shadow-lg active:scale-[0.98]"
             >
               {t.requestCare} <ArrowRight size={15} />
             </Link>
             <Link
-              href="/referrals"
+              href={t.referPatientHref || "/referrals"}
               className="inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-white px-4 py-3.5 rounded-full hover:bg-white/10 transition-colors"
             >
               {t.referPatient}
             </Link>
             <a
-              href="tel:9728489174"
+              href={t.phoneHref || "tel:9728489174"}
               className="inline-flex items-center gap-2 text-[14.5px] font-semibold text-white/85 px-3 py-3.5 hover:text-white transition-colors"
             >
-              <Phone size={15} /> (972) 848-9174
+              <Phone size={15} /> {t.phoneLabel || "(972) 848-9174"}
             </a>
           </div>
         </div>

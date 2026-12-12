@@ -1,0 +1,172 @@
+/* Dynamic CMS Theme Token Bindings (Light & Dark Mode)
+ *
+ * Maps the site's utility palette inside `.och-site` to live CSS custom
+ * properties injected from MongoDB (`ThemeConfig`). When ThemeConfig holds
+ * its defaults, visuals match the original repository 1:1; when an admin edits
+ * Light or Dark colors in /admin/theme, the entire live site updates instantly.
+ */
+
+:root {
+  --och-bg-primary: #F4F4F2;
+  --och-bg-primary-rgb: 244 244 242;
+  --och-bg-secondary: #FFFFFF;
+  --och-bg-secondary-rgb: 255 255 255;
+  --och-bg-tertiary: #E9EAE5;
+  --och-bg-tertiary-rgb: 233 234 229;
+  --och-text-primary: #07162C;
+  --och-text-primary-rgb: 7 22 44;
+  --och-text-secondary: #5B6B7C;
+  --och-text-secondary-rgb: 91 107 124;
+  --och-accent-bg: #E4B95A;
+  --och-accent-bg-rgb: 228 185 90;
+  --och-accent-text: #07162C;
+  --och-accent-text-rgb: 7 22 44;
+  --och-brand-primary: #07162C;
+  --och-brand-primary-rgb: 7 22 44;
+  --och-brand-text: #FFFFFF;
+  --och-brand-text-rgb: 255 255 255;
+  --och-border-color: #E2E8F0;
+  --och-border-color-rgb: 226 232 240;
+}
+
+html.dark {
+  background-color: var(--och-bg-primary) !important;
+  color: var(--och-text-primary);
+}
+
+.och-site {
+  background-color: var(--och-bg-primary);
+  color: var(--och-text-primary);
+}
+
+/* ===== Primary canvas / page background ===== */
+.och-site .bg-\[\#F4F4F2\],
+.och-site .bg-zinc-50,
+html.dark .och-site .bg-\[\#F4F4F2\],
+html.dark .och-site .dark\:bg-black {
+  background-color: var(--och-bg-primary) !important;
+}
+
+/* ===== Secondary / Card background ===== */
+.och-site .bg-white,
+html.dark .och-site .bg-white {
+  background-color: var(--och-bg-secondary) !important;
+}
+
+/* ===== Tertiary / Subtle panels & pills ===== */
+.och-site .bg-\[\#E9EAE5\],
+.och-site .bg-\[\#FBF8F2\],
+.och-site .bg-\[\#FBF6E6\],
+.och-site .bg-\[\#F3ECDC\],
+.och-site .bg-\[\#F0E9D9\],
+html.dark .och-site .bg-\[\#E9EAE5\],
+html.dark .och-site .bg-\[\#FBF8F2\],
+html.dark .och-site .bg-\[\#FBF6E6\],
+html.dark .och-site .bg-\[\#F3ECDC\],
+html.dark .och-site .bg-\[\#F0E9D9\] {
+  background-color: var(--och-bg-tertiary) !important;
+}
+
+/* ===== Brand primary dark navy sections & primary buttons ===== */
+.och-site .bg-\[\#07162C\],
+.och-site .bg-\[\#051122\],
+.och-site .bg-\[\#101B33\],
+.och-site .bg-\[\#0F172A\],
+.och-site .bg-\[\#0A2140\],
+html.dark .och-site .bg-\[\#07162C\],
+html.dark .och-site .bg-\[\#051122\],
+html.dark .och-site .bg-\[\#101B33\],
+html.dark .och-site .bg-\[\#0F172A\],
+html.dark .och-site .bg-\[\#0A2140\] {
+  background-color: var(--och-brand-primary) !important;
+}
+
+/* ===== Primary text ===== */
+.och-site .text-\[\#07162C\],
+.och-site .text-\[\#051122\],
+.och-site .text-\[\#101B33\],
+.och-site .text-\[\#0F172A\],
+.och-site .text-\[\#1E293B\],
+html.dark .och-site .text-\[\#07162C\],
+html.dark .och-site .text-\[\#051122\],
+html.dark .och-site .text-\[\#101B33\],
+html.dark .och-site .text-\[\#0F172A\],
+html.dark .och-site .text-\[\#1E293B\] {
+  color: var(--och-text-primary) !important;
+}
+
+.och-site .text-\[\#07162C\]\/80,
+html.dark .och-site .text-\[\#07162C\]\/80 {
+  color: rgb(var(--och-text-primary-rgb) / 0.82) !important;
+}
+
+.och-site .text-\[\#07162C\]\/75,
+html.dark .och-site .text-\[\#07162C\]\/75 {
+  color: rgb(var(--och-text-primary-rgb) / 0.76) !important;
+}
+
+.och-site .text-\[\#07162C\]\/70,
+html.dark .och-site .text-\[\#07162C\]\/70 {
+  color: rgb(var(--och-text-primary-rgb) / 0.72) !important;
+}
+
+.och-site .text-\[\#07162C\]\/60,
+html.dark .och-site .text-\[\#07162C\]\/60 {
+  color: rgb(var(--och-text-primary-rgb) / 0.62) !important;
+}
+
+/* ===== Secondary / Muted text ===== */
+.och-site .text-\[\#5B6B7C\],
+.och-site .text-\[\#475569\],
+.och-site .text-\[\#3A4657\],
+.och-site .text-slate-600,
+.och-site .text-slate-700,
+.och-site .text-slate-500,
+html.dark .och-site .text-\[\#5B6B7C\],
+html.dark .och-site .text-\[\#475569\],
+html.dark .och-site .text-\[\#3A4657\],
+html.dark .och-site .text-slate-600,
+html.dark .och-site .text-slate-700,
+html.dark .och-site .text-slate-500 {
+  color: var(--och-text-secondary) !important;
+}
+
+/* ===== Accent / CTA Button background & text ===== */
+.och-site .bg-\[\#E4B95A\],
+.och-site .bg-amber-400,
+.och-site .bg-yellow-400,
+html.dark .och-site .bg-\[\#E4B95A\],
+html.dark .och-site .bg-amber-400,
+html.dark .och-site .bg-yellow-400 {
+  background-color: var(--och-accent-bg) !important;
+}
+
+.och-site .bg-\[\#E4B95A\].text-\[\#07162C\],
+.och-site .bg-amber-400.text-\[\#051122\],
+.och-site .bg-yellow-400.text-\[\#07162C\],
+html.dark .och-site .bg-\[\#E4B95A\].text-\[\#07162C\],
+html.dark .och-site .bg-amber-400.text-\[\#051122\],
+html.dark .och-site .bg-yellow-400.text-\[\#07162C\] {
+  color: var(--och-accent-text) !important;
+}
+
+.och-site .text-\[\#E4B95A\],
+html.dark .och-site .text-\[\#E4B95A\] {
+  color: var(--och-accent-bg) !important;
+}
+
+/* ===== Borders ===== */
+.och-site .border-\[\#E2E8F0\],
+.och-site .border-\[\#CBD5E1\],
+.och-site .border-\[\#E9EAE5\],
+.och-site .border-\[\#F0E9D9\],
+.och-site .border-\[\#E8DFC8\],
+.och-site .border-\[\#07162C\]\/10,
+html.dark .och-site .border-\[\#E2E8F0\],
+html.dark .och-site .border-\[\#CBD5E1\],
+html.dark .och-site .border-\[\#E9EAE5\],
+html.dark .och-site .border-\[\#F0E9D9\],
+html.dark .och-site .border-\[\#E8DFC8\],
+html.dark .och-site .border-\[\#07162C\]\/10 {
+  border-color: var(--och-border-color) !important;
+}

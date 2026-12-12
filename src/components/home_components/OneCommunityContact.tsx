@@ -1,6 +1,5 @@
 "use client";
 
-
 import Link from "@/src/components/LocaleLink";
 import {
   MapPin,
@@ -12,8 +11,7 @@ import {
   UserCheck,
   ArrowRight,
 } from "lucide-react";
-import { useLanguage } from "@/src/context/LanguageContext";
-import { siteConfig } from "@/src/constants/siteConfig";
+import { useCmsSection, useSiteIdentity } from "@/src/context/CmsContext";
 import {
   COUNTY_COUNT,
   FEATURED_CITIES,
@@ -22,67 +20,80 @@ import {
 } from "@/src/constants/serviceArea";
 import ZipConfirmation from "@/src/components/service-area/ZipConfirmation";
 
-/* Restyled to match Request Care layout (maintaining dark background):
-   pill badge chips, large light serif headings, rounded bento cards,
-   and flat 1px borders with gold accents. */
-
 const wrap = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
 const heading = "ohh-serif font-bold leading-tight tracking-tight text-white";
 
+const defaultContact = {
+  en: {
+    badge: "One Community Home Health",
+    heading: "Reach a real person.",
+    description:
+      "Our intake team answers referrals, scheduling questions, and general inquiries directly — every call is picked up by staff who know the DFW service area.",
+    callLabel: "Call intake",
+    callNumber: "(972) 848-9174",
+    faxLabel: "Fax a referral",
+    faxNumber: "972-674-2923",
+    emailLabel: "Email us",
+    emailAddress: "intake@onechh.com",
+    officeTitle: "Office & Administration",
+    officeSubtitle:
+      "JACOP Healthcare Services, Inc., doing business as One Community Home Health",
+    officeLocation: "Office location",
+    adminHours: "Administrative hours",
+    hoursText: "Mon–Fri, 9:00 AM – 5:00 PM",
+    appointmentOnly: "Office visits by appointment only",
+    communitiesServed: "Communities we serve",
+    seeAllCounties: `See all ${COUNTY_COUNT} counties we serve →`,
+    teamTitle: "Join our care team",
+    teamDesc:
+      "Licensed CNAs, nurses, and therapists are invited to join our rolling talent network for home health placements across the metroplex.",
+    applyBtn: "Apply as a CNA",
+  },
+  es: {
+    badge: "One Community Home Health",
+    heading: "Comuníquese con una persona real.",
+    description:
+      "Nuestro equipo de admisión responde directamente a referencias, preguntas de programación y consultas generales; cada llamada es atendida por personal que conoce el área de servicio de DFW.",
+    callLabel: "Llamar a admisión",
+    callNumber: "(972) 848-9174",
+    faxLabel: "Enviar referencia por fax",
+    faxNumber: "972-674-2923",
+    emailLabel: "Envíenos un correo electrónico",
+    emailAddress: "intake@onechh.com",
+    officeTitle: "Oficina y Administración",
+    officeSubtitle:
+      "JACOP Healthcare Services, Inc., haciendo negocios como One Community Home Health",
+    officeLocation: "Ubicación de la oficina",
+    adminHours: "Horario administrativo",
+    hoursText: "Lun–Vie, 9:00 AM – 5:00 PM",
+    appointmentOnly: "Visitas a la oficina solo con cita previa",
+    communitiesServed: "Comunidades a las que servimos",
+    seeAllCounties: `Ver los ${COUNTY_COUNT} condados que atendemos →`,
+    teamTitle: "Únase a nuestro equipo de atención",
+    teamDesc:
+      "Se invita a enfermeros, terapeutas y auxiliares de enfermería certificados (CNA) a unirse a nuestra red de talento para ubicaciones de salud en el hogar en todo el área metropolitana.",
+    applyBtn: "Aplicar como CNA",
+  },
+};
+
 export default function OneCommunityContact() {
-  const { language } = useLanguage();
+  const site = useSiteIdentity();
+  const { data: t, visible, sectionKey } = useCmsSection(
+    "home",
+    "contact-intake",
+    defaultContact
+  );
 
-  const translations = {
-    en: {
-      badge: "One Community Home Health",
-      heading: "Reach a real person.",
-      description:
-        "Our intake team answers referrals, scheduling questions, and general inquiries directly — every call is picked up by staff who know the DFW service area.",
-      callLabel: "Call intake",
-      faxLabel: "Fax a referral",
-      emailLabel: "Email us",
-      officeTitle: "Office & Administration",
-      officeSubtitle:
-        "JACOP Healthcare Services, Inc., doing business as One Community Home Health",
-      officeLocation: "Office location",
-      adminHours: "Administrative hours",
-      hoursText: "Mon–Fri, 9:00 AM – 5:00 PM",
-      appointmentOnly: "Office visits by appointment only",
-      communitiesServed: "Communities we serve",
-      seeAllCounties: `See all ${COUNTY_COUNT} counties we serve →`,
-      teamTitle: "Join our care team",
-      teamDesc:
-        "Licensed CNAs, nurses, and therapists are invited to join our rolling talent network for home health placements across the metroplex.",
-      applyBtn: "Apply as a CNA",
-    },
-    es: {
-      badge: "One Community Home Health",
-      heading: "Comuníquese con una persona real.",
-      description:
-        "Nuestro equipo de admisión responde directamente a referencias, preguntas de programación y consultas generales; cada llamada es atendida por personal que conoce el área de servicio de DFW.",
-      callLabel: "Llamar a admisión",
-      faxLabel: "Enviar referencia por fax",
-      emailLabel: "Envíenos un correo electrónico",
-      officeTitle: "Oficina y Administración",
-      officeSubtitle:
-        "JACOP Healthcare Services, Inc., doing business as One Community Home Health",
-      officeLocation: "Ubicación de la oficina",
-      adminHours: "Horario administrativo",
-      hoursText: "Lun–Vie, 9:00 AM – 5:00 PM",
-      appointmentOnly: "Visitas a la oficina solo con cita previa",
-      communitiesServed: "Comunidades a las que servimos",
-      seeAllCounties: `Ver los ${COUNTY_COUNT} condados que atendemos →`,
-      teamTitle: "Únase a nuestro equipo de atención",
-      teamDesc:
-        "Se invita a enfermeros, terapeutas y auxiliares de enfermería certificados (CNA) a unirse a nuestra red de talento para ubicaciones de salud en el hogar en todo el área metropolitana.",
-      applyBtn: "Aplicar como CNA",
-    },
-  };
+  if (!visible) return null;
 
-  const t = translations[language as "en" | "es"] || translations.en;
+  const fullAddress = `${site.addressStreet}, ${site.addressCity}, ${site.addressState} ${site.addressZip}`;
+  const cleanPhone = (t.callNumber || site.intakePhone).replace(/[^0-9]/g, "");
 
   return (
-    <section className="relative overflow-hidden bg-[#07162C] py-20 text-white lg:py-28">
+    <section
+      data-cms-section={sectionKey}
+      className="relative overflow-hidden bg-[#07162C] py-20 text-white lg:py-28"
+    >
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -92,24 +103,22 @@ export default function OneCommunityContact() {
       />
 
       <div className={`${wrap} relative z-10 space-y-12`}>
-        {/* Header */}
         <div className="max-w-3xl space-y-4">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#E4B95A]">
             <span className="h-2 w-2 rounded-full bg-[#E4B95A] animate-pulse" />
             {t.badge}
           </span>
-          <h1 className={`${heading} text-4xl sm:text-5xl lg:text-6xl`}>
+          <h2 className={`${heading} text-4xl sm:text-5xl lg:text-6xl`}>
             {t.heading}
-          </h1>
+          </h2>
           <p className="max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
             {t.description}
           </p>
         </div>
 
-        {/* Contact Bento Row */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <a
-            href="tel:9728489174"
+            href={`tel:${cleanPhone}`}
             className="group flex flex-col justify-between rounded-3xl border border-white/15 bg-white/5 p-7 transition-colors hover:border-[#E4B95A]"
           >
             <div className="mb-6 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E4B95A]/15 text-[#E4B95A]">
@@ -120,7 +129,7 @@ export default function OneCommunityContact() {
                 {t.callLabel}
               </div>
               <div className="font-mono text-xl font-bold text-white group-hover:text-[#E4B95A] transition-colors">
-                (972) 848-9174
+                {t.callNumber}
               </div>
             </div>
           </a>
@@ -134,13 +143,13 @@ export default function OneCommunityContact() {
                 {t.faxLabel}
               </div>
               <div className="font-mono text-xl font-bold text-white">
-                972-674-2923
+                {t.faxNumber}
               </div>
             </div>
           </div>
 
           <a
-            href="mailto:intake@onechh.com"
+            href={`mailto:${t.emailAddress}`}
             className="group flex flex-col justify-between rounded-3xl border border-white/15 bg-white/5 p-7 transition-colors hover:border-[#E4B95A]"
           >
             <div className="mb-6 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E4B95A]/15 text-[#E4B95A]">
@@ -151,13 +160,12 @@ export default function OneCommunityContact() {
                 {t.emailLabel}
               </div>
               <div className="truncate text-xl font-bold text-white group-hover:text-[#E4B95A] transition-colors">
-                intake@onechh.com
+                {t.emailAddress}
               </div>
             </div>
           </a>
         </div>
 
-        {/* Office & Careers Bento Grid */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           <div className="rounded-3xl border border-white/15 bg-white/5 p-8 sm:p-10 space-y-8 lg:col-span-2">
             <div className="flex items-start justify-between gap-4">
@@ -182,15 +190,14 @@ export default function OneCommunityContact() {
                     {t.officeLocation}
                   </h3>
                   <a
-                    href={`https://maps.google.com/?q=${encodeURIComponent(siteConfig.address.full)}`}
+                    href={`https://maps.google.com/?q=${encodeURIComponent(fullAddress)}`}
                     target="_blank"
                     rel="noreferrer"
                     className="mt-1.5 block text-sm leading-relaxed text-white/75 hover:text-[#E4B95A] transition-colors"
                   >
-                    {siteConfig.address.street}
+                    {site.addressStreet}
                     <br />
-                    {siteConfig.address.city}, {siteConfig.address.state}{" "}
-                    {siteConfig.address.zip}
+                    {site.addressCity}, {site.addressState} {site.addressZip}
                   </a>
                 </div>
               </div>

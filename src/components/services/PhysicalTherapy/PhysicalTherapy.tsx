@@ -15,6 +15,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { useLanguage } from "@/src/context/LanguageContext";
+import { useCmsSection } from "@/src/context/CmsContext";
+import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 import content from "@/src/locales/services/physical-therapy.json";
 
 const wrap = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
@@ -24,7 +26,7 @@ const card = "rounded-3xl border border-[#07162C]/10 bg-white p-6 sm:p-8";
 
 export default function PhysicalTherapyComponent() {
   const { language } = useLanguage();
-  const t = content[language as "en" | "es"] || content.en;
+  const { data: t } = useCmsSection("services/physical-therapy", "main", content);
 
   const serviceIcons = [
     Activity,
@@ -38,7 +40,7 @@ export default function PhysicalTherapyComponent() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#F4F4F2] pb-24 pt-14 text-[#07162C] sm:pt-20 lg:pb-28">
+    <main data-cms-section="services/physical-therapy.main" className="min-h-screen bg-[#F4F4F2] pb-24 pt-14 text-[#07162C] sm:pt-20 lg:pb-28">
       {/* ===== Hero Section ===== */}
       <section className="px-4 sm:px-6 lg:px-8 py-12">
         <div className={wrap}>
@@ -190,6 +192,7 @@ export default function PhysicalTherapyComponent() {
           </div>
         </div>
       </section>
+          <CmsCustomSections pageSlug="services/physical-therapy" />
     </main>
   );
 }

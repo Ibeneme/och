@@ -11,7 +11,7 @@ import {
 import { PAGES, type PageKey, type PageSeo } from "@/src/seo/pages";
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://one-community-one.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.onecommunityhomehealth.com"
 ).replace(/\/$/, "");
 export const SITE_NAME = "One Community Home Health";
 export const OG_IMAGE = "/och.png";
@@ -152,6 +152,8 @@ export function buildPageMetadata(key: PageKey, locale: Locale): Metadata {
 
 type LocaleParams = { params: Promise<{ locale: string }> };
 
+import { getPublishedPagesMapFromDb } from "@/src/lib/cms/serverData";
+
 /**
  * One-liner for every page:
  *   export const generateMetadata = pageMetadata("contact");
@@ -159,6 +161,26 @@ type LocaleParams = { params: Promise<{ locale: string }> };
 export function pageMetadata(key: PageKey) {
   return async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
     const { locale } = await params;
-    return buildPageMetadata(key, toLocale(locale));
+    const baseLocale = toLocale(locale);
+    const page: PageSeo = PAGES[key];
+    try {
+      const cmsPages = await getPublishedPagesMapFromDb();
+      const cmsPage = Object.values(cmsPages).find((p) => p.route === page.path);
+      const cmsSeo = cmsPage?.seo?.[locale] || cmsPage?.seo?.[baseLocale] || cmsPage?.seo?.en;
+      if (cmsSeo && (cmsSeo.title || cmsSeo.description)) {
+        return buildMetadata({
+          locale: baseLocale,
+          title: cmsSeo.title || page[baseLocale].title,
+          description: cmsSeo.description || page[baseLocale].description,
+          path: page.path,
+          absolute: key === "home" || page.absoluteTitle === true,
+          canonicalPath: page.canonicalPath,
+          noindex: page.noindex,
+        });
+      }
+    } catch {
+      // fallback to static SEO registry
+    }
+    return buildPageMetadata(key, baseLocale);
   };
 }

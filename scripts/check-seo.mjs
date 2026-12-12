@@ -18,6 +18,7 @@ const registered = new Set([...registry.matchAll(/^\s+path: "([^"]+)"/gm)].map((
 const errors = [];
 
 for (const file of pages) {
+  if (file.includes("[...slug]")) continue;
   const route = file.slice(ROOT.length).replace(/\/?page\.tsx$/, "") || "/";
   if (!registered.has(route))
     errors.push(`${file}: route "${route}" is not in src/seo/pages.ts (no title/description/sitemap entry)`);

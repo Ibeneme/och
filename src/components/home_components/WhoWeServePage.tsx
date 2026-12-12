@@ -14,6 +14,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { useLanguage } from "@/src/context/LanguageContext";
+import { useCmsSection } from "@/src/context/CmsContext";
+import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 
 /* Restyled to match Request Care layout:
    soft gray canvas #F4F4F2, pill badges with dot indicators, large light headings,
@@ -185,7 +187,7 @@ export default function WhoWeServePage() {
     },
   };
 
-  const t = translations[language === "es" ? "es" : "en"];
+  const { data: t } = useCmsSection("who-we-serve", "main", translations);
 
   const detailSections = [
     {
@@ -290,7 +292,7 @@ export default function WhoWeServePage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#F4F4F2] pb-24 pt-14 text-[#07162C] sm:pt-20 lg:pb-28">
+    <main data-cms-section="who-we-serve.main" className="min-h-screen bg-[#F4F4F2] pb-24 pt-14 text-[#07162C] sm:pt-20 lg:pb-28">
       {/* ─── Hero ─────────────────────────────────────────────── */}
       <section className="px-4 sm:px-6 lg:px-8 py-12">
         <div className={wrap}>
@@ -625,6 +627,7 @@ export default function WhoWeServePage() {
           </div>
         </div>
       </section>
+          <CmsCustomSections pageSlug="who-we-serve" />
     </main>
   );
 }

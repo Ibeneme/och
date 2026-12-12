@@ -5,6 +5,7 @@
 :where(.dark) .bg-\[\#07162C\]\/10 { background-color: rgb(230 236 245 / 0.1); }
 :where(.dark) .bg-\[\#07162C\]\/40 { background-color: rgb(15 37 66 / 0.4); }
 :where(.dark) .bg-\[\#07162C\]\/85 { background-color: rgb(15 37 66 / 0.85); }
+:where(.dark) .bg-\[\#07162C\]\/95 { background-color: rgb(15 37 66 / 0.95); }
 :where(.dark) .bg-\[\#0A2140\] { background-color: rgb(16 42 76); }
 :where(.dark) .bg-\[\#0F172A\] { background-color: rgb(15 37 66); }
 :where(.dark) .bg-\[\#101B33\] { background-color: rgb(15 37 66); }
@@ -44,12 +45,15 @@
 :where(.dark) .focus-visible\:ring-\[\#07162C\]\/40:focus-visible { --tw-ring-color: rgb(230 236 245 / 0.4); }
 :where(.dark) .focus-visible\:ring-\[\#996515\]:focus-visible { --tw-ring-color: rgb(228 185 90 / 0.35); }
 :where(.dark) .focus\:bg-\[\#07162C\]:focus { background-color: rgb(15 37 66); }
+:where(.dark) .focus\:bg-white:focus { background-color: rgb(18 29 49); }
 :where(.dark) .focus\:border-\[\#07162C\]:focus { border-color: rgb(230 236 245 / 0.35); }
+:where(.dark) .from-\[\#07162C\] { --tw-gradient-from: rgb(15 37 66); }
 :where(.dark) .from-\[\#07162C\]\/70 { --tw-gradient-from: rgb(15 37 66 / 0.7); }
 :where(.dark) .from-\[\#0A2140\]\/90 { --tw-gradient-from: rgb(16 42 76 / 0.9); }
 :where(.dark) .from-\[\#0F172A\] { --tw-gradient-from: rgb(15 37 66); }
 :where(.dark) .group:hover .group-hover\:bg-\[\#051122\] { background-color: rgb(7 16 31); }
 :where(.dark) .group:hover .group-hover\:bg-\[\#0A2140\] { background-color: rgb(16 42 76); }
+:where(.dark) .group:hover .group-hover\:text-\[\#07162C\] { color: rgb(230 236 245); }
 :where(.dark) .hover\:bg-\[\#07162C\]:hover { background-color: rgb(15 37 66); }
 :where(.dark) .hover\:bg-\[\#07162C\]\/5:hover { background-color: rgb(230 236 245 / 0.05); }
 :where(.dark) .hover\:bg-\[\#0A2140\]:hover { background-color: rgb(16 42 76); }
@@ -61,6 +65,7 @@
 :where(.dark) .hover\:text-\[\#07162C\]:hover { color: rgb(230 236 245); }
 :where(.dark) .hover\:text-\[\#0A2140\]:hover { color: rgb(230 236 245); }
 :where(.dark) .hover\:text-\[\#996515\]:hover { color: rgb(228 185 90); }
+:where(.dark) .hover\:text-slate-700:hover { color: rgb(170 182 200); }
 :where(.dark) .placeholder\:text-\[\#07162C\]\/45::placeholder { color: rgb(230 236 245 / 0.45); }
 :where(.dark) .text-\[\#051122\] { color: rgb(230 236 245); }
 :where(.dark) .text-\[\#07162C\] { color: rgb(230 236 245); }
@@ -90,6 +95,7 @@
 :where(.dark) .text-slate-500 { color: rgb(170 182 200); }
 :where(.dark) .text-slate-600 { color: rgb(170 182 200); }
 :where(.dark) .text-slate-700 { color: rgb(170 182 200); }
+:where(.dark) .to-\[\#07162C\] { --tw-gradient-to: rgb(15 37 66); }
 :where(.dark) .to-\[\#0A2140\]\/40 { --tw-gradient-to: rgb(16 42 76 / 0.4); }
 :where(.dark) .via-\[\#0A2140\]\/50 { --tw-gradient-via: rgb(16 42 76 / 0.5); }
 

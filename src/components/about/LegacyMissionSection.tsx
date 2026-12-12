@@ -1,12 +1,13 @@
 "use client";
 
 import { useLanguage } from "@/src/context/LanguageContext";
+import { useCmsSection } from "@/src/context/CmsContext";
 import content from "@/src/locales/about-us/about.json";
 
 /* Brand: navy #07162C + gold #E4B95A / #C89B3C. Flat design: borders, no shadows. */
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <div className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#C89B3C]">
+    <div data-cms-section="about-us.legacy" className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#C89B3C]">
       <span className="h-px w-8 bg-[#C89B3C]" />
       {children}
     </div>
@@ -15,7 +16,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 
 export default function LegacyMissionSection() {
   const { language } = useLanguage();
-  const t = content[language as "en" | "es"] || content.en;
+  const { data: t } = useCmsSection("about-us", "legacy", content);
 
   return (
     <section

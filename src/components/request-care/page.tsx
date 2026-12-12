@@ -3,6 +3,8 @@
 import { useEffect } from "react";
 import { Phone } from "lucide-react";
 import { useLanguage } from "@/src/context/LanguageContext";
+import { useCmsSection, useSiteForms } from "@/src/context/CmsContext";
+import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 
 /* Restyled Request Care page featuring the HIPAA Jotform embed.
    Brand: navy #07162C · gold #E4B95A · canvas #F4F4F2 */
@@ -37,6 +39,13 @@ function Pill({ n, label }: { n?: string | number; label: string }) {
 
 export default function RequestCarePage() {
   const { language } = useLanguage();
+  const forms = useSiteForms();
+  const requestFormUrl =
+    forms.requestCareFormUrl || "https://form.jotform.com/262855342857165";
+  const requestFormHeight = forms.requestCareFormHeight || "690px";
+  const requestFormSrc = requestFormUrl.includes("source_page=")
+    ? requestFormUrl
+    : `${requestFormUrl}${requestFormUrl.includes("?") ? "&" : "?"}source_page=/request-care`;
 
   // Load Jotform embed script dynamically & handle privacy-safe submission analytics events
   useEffect(() => {
@@ -80,7 +89,7 @@ export default function RequestCarePage() {
     };
   }, []);
 
-  const t = {
+  const defaultRequestCopy = {
     en: {
       badge: "Client Inquiry Form",
       title: "Request care or ask a question",
@@ -112,7 +121,8 @@ export default function RequestCarePage() {
       needNow: "¿Necesita hablar con alguien ahora?",
       hours: "Lunes a viernes, 9:00 a.m.–5:00 p.m.",
     },
-  }[language === "es" ? "es" : "en"];
+  };
+  const { data: t } = useCmsSection("request-care", "main", defaultRequestCopy);
 
   const steps = [
     { title: t.next1Title, desc: t.next1Desc },
@@ -121,7 +131,7 @@ export default function RequestCarePage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#F4F4F2] text-base leading-relaxed text-[#07162C]/80">
+    <main data-cms-section="request-care.main" className="min-h-screen bg-[#F4F4F2] text-base leading-relaxed text-[#07162C]/80">
       {/* ===== Header: centered ===== */}
       <section className="px-4 pb-10 pt-14 text-center sm:px-6 lg:pb-14 lg:pt-20">
         <div className="mx-auto max-w-3xl">
@@ -192,18 +202,19 @@ export default function RequestCarePage() {
             onLoad={() => window.parent.scrollTo(0, 0)}
             allowTransparency={true}
             allow="geolocation; microphone; camera; fullscreen; payment"
-            src="https://form.jotform.com/262855342857165?source_page=/request-care"
+            src={requestFormSrc}
             frameBorder="0"
             style={{
               minWidth: "100%",
               maxWidth: "100%",
-              height: "690px",
+              height: requestFormHeight,
               border: "none",
             }}
             scrolling="no"
           />
         </div>
       </section>
+      <CmsCustomSections pageSlug="request-care" />
     </main>
   );
 }

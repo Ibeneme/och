@@ -10,6 +10,7 @@ import {
   Lock,
 } from "lucide-react";
 import { useLanguage } from "@/src/context/LanguageContext";
+import { useCmsSection } from "@/src/context/CmsContext";
 import content from "@/src/locales/about-us/leadership.json";
 
 /* Restyled to match Request Care layout:
@@ -133,11 +134,11 @@ function Pill({ n, label }: { n?: string | number; label: string }) {
 export default function LeadershipHero() {
   const { language } = useLanguage();
   const lang: "en" | "es" = language === "es" ? "es" : "en";
-  const t = content[lang] || content.en;
+  const { data: t } = useCmsSection("about-us/leadership", "leadership", content);
   const c = copy[lang];
 
   return (
-    <main className="min-h-screen bg-[#F4F4F2] text-base leading-relaxed text-[#07162C]/80">
+    <main data-cms-section="about-us/leadership.leadership" className="min-h-screen bg-[#F4F4F2] text-base leading-relaxed text-[#07162C]/80">
       {/* ===== Header: centered ===== */}
       <section className="px-4 pb-10 pt-14 text-center sm:px-6 lg:pb-14 lg:pt-20">
         <div className="mx-auto max-w-3xl">

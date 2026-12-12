@@ -11,6 +11,8 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { useLanguage } from "@/src/context/LanguageContext";
+import { useCmsSection } from "@/src/context/CmsContext";
+import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 import content from "@/src/locales/resources/contact.json";
 import { siteConfig } from "@/src/constants/siteConfig";
 import RequestCareEmbed from "@/src/components/RequestCareEmbed";
@@ -60,7 +62,7 @@ function Field({
   children: ReactNode;
 }) {
   return (
-    <div className="space-y-2">
+    <div data-cms-section="contact.main" className="space-y-2">
       <label
         htmlFor={id}
         className="block text-sm font-semibold text-[#07162C]"
@@ -78,7 +80,7 @@ function Field({
 
 export default function ContactPage() {
   const { language } = useLanguage();
-  const t = content[language as "en" | "es"] || content.en;
+  const { data: t } = useCmsSection("contact", "main", content);
 
   const quickInfo = [
     {
@@ -299,6 +301,7 @@ export default function ContactPage() {
           </a>
         </div>
       </section>
+          <CmsCustomSections pageSlug="contact" />
     </main>
   );
 }

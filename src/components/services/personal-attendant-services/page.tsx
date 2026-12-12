@@ -13,6 +13,8 @@ import {
   Printer,
 } from "lucide-react";
 import { useLanguage } from "@/src/context/LanguageContext";
+import { useCmsSection } from "@/src/context/CmsContext";
+import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 
 /* Restyled to match Request Care UI:
    soft gray canvas #F4F4F2, pill badges with dot indicators, light serif headings,
@@ -43,6 +45,28 @@ export default function PersonalAttendantServicesPage() {
   const { language } = useLanguage();
   const isSpanish = language === "es";
   const t = (en: string, es: string) => (isSpanish ? es : en);
+  const { data: cms } = useCmsSection(
+    "services/personal-attendant-services",
+    "main",
+    {
+      en: {
+        badge: "Personal attendant services",
+        heading: "Personal attendant services at home",
+        subtitle:
+          "Hands-on help with bathing, dressing, grooming, meals, light housekeeping, and getting around safely at home.",
+        ctaCall: `Call intake: ${PHONE}`,
+        ctaRequest: "Request care",
+      },
+      es: {
+        badge: "Servicios de asistencia personal",
+        heading: "Servicios de asistencia personal en el hogar",
+        subtitle:
+          "Ayuda práctica y cotidiana para vivir con independencia, de alguien en quien puede confiar todos los días.",
+        ctaCall: `Llamar a Admisiones: ${PHONE}`,
+        ctaRequest: "Solicitar atención",
+      },
+    }
+  );
 
   const covered = [
     "STAR+PLUS",
@@ -206,7 +230,7 @@ export default function PersonalAttendantServicesPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#F4F4F2] pb-24 pt-14 text-[#07162C] sm:pt-20 lg:pb-28">
+    <main data-cms-section="services/personal-attendant-services.main" className="min-h-screen bg-[#F4F4F2] pb-24 pt-14 text-[#07162C] sm:pt-20 lg:pb-28">
       {/* ===== Hero ===== */}
       <section className="px-4 sm:px-6 lg:px-8 py-12">
         <div className={wrap}>
@@ -214,23 +238,14 @@ export default function PersonalAttendantServicesPage() {
             <div className="space-y-6 lg:col-span-7">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#07162C]/10 bg-[#E9EAE5] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#07162C]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#996515] animate-pulse" />
-                {t(
-                  "Personal attendant services",
-                  "Servicios de asistencia personal"
-                )}
+                {cms.badge}
               </span>
               <h1 className={`${heading} text-4xl sm:text-5xl lg:text-6xl`}>
-                {t(
-                  "Personal attendant services at home",
-                  "Servicios de asistencia personal en el hogar"
-                )}
+                {cms.heading}
               </h1>
               <div className="h-1 w-16 rounded-full bg-[#996515]" />
               <p className="max-w-xl text-sm leading-relaxed text-[#07162C]/75 sm:text-base">
-                {t(
-                  "Hands-on help with bathing, dressing, grooming, meals, light housekeeping, and getting around safely at home.",
-                  "Ayuda práctica y cotidiana para vivir con independencia, de alguien en quien puede confiar todos los días."
-                )}
+                {cms.subtitle}
               </p>
               <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
                 <a
@@ -238,13 +253,13 @@ export default function PersonalAttendantServicesPage() {
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-[#07162C] bg-[#07162C] px-7 py-3.5 text-sm font-semibold text-[#E4B95A] transition-colors hover:bg-[#0A2140]"
                 >
                   <Phone size={16} aria-hidden />
-                  {t(`Call intake: ${PHONE}`, `Llamar a Admisiones: ${PHONE}`)}
+                  {cms.ctaCall}
                 </a>
                 <Link
                   href="/request-care"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-[#07162C]/20 bg-white px-7 py-3.5 text-sm font-semibold text-[#07162C] transition-colors hover:border-[#07162C]"
                 >
-                  {t("Request care", "Solicitar atención")}
+                  {cms.ctaRequest}
                   <ArrowRight size={16} aria-hidden />
                 </Link>
               </div>
@@ -639,6 +654,7 @@ export default function PersonalAttendantServicesPage() {
           </div>
         </div>
       </section>
+      <CmsCustomSections pageSlug="services/personal-attendant-services" />
     </main>
   );
 }

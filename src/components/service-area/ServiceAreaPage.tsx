@@ -3,6 +3,8 @@
 import Link from "@/src/components/LocaleLink";
 import { ArrowRight, MapPin, Phone } from "lucide-react";
 import { useLanguage } from "@/src/context/LanguageContext";
+import { useCmsSection } from "@/src/context/CmsContext";
+import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 import { siteConfig } from "@/src/constants/siteConfig";
 import { COUNTIES, COUNTY_COUNT, cityPageHref } from "@/src/constants/serviceArea";
 import ZipConfirmation from "./ZipConfirmation";
@@ -55,11 +57,42 @@ const COPY = {
 export default function ServiceAreaPage() {
   const { language } = useLanguage();
   const lang = language === "es" ? "es" : "en";
-  const t = COPY[lang];
+  const baseCopy = COPY[lang];
+  const { data: cmsCopy } = useCmsSection("service-area", "main", {
+    en: {
+      badge: COPY.en.badge,
+      h1: COPY.en.h1,
+      intro: COPY.en.intro,
+      linkedNote: COPY.en.linkedNote,
+      medicaid: COPY.en.medicaid,
+      closeLead: COPY.en.closeLead,
+      closeRest: COPY.en.closeRest,
+      callPrefix: COPY.en.callPrefix,
+      request: COPY.en.request,
+      refer: COPY.en.refer,
+      office: COPY.en.office,
+      visitNote: COPY.en.visitNote,
+    },
+    es: {
+      badge: COPY.es.badge,
+      h1: COPY.es.h1,
+      intro: COPY.es.intro,
+      linkedNote: COPY.es.linkedNote,
+      medicaid: COPY.es.medicaid,
+      closeLead: COPY.es.closeLead,
+      closeRest: COPY.es.closeRest,
+      callPrefix: COPY.es.callPrefix,
+      request: COPY.es.request,
+      refer: COPY.es.refer,
+      office: COPY.es.office,
+      visitNote: COPY.es.visitNote,
+    },
+  });
+  const t = { ...baseCopy, ...cmsCopy };
   const { phone, phoneTel } = siteConfig.contact;
 
   return (
-    <div className="bg-[#F4F4F2] pb-24 pt-14 text-[#07162C] sm:pt-20 lg:pb-28">
+    <div data-cms-section="service-area.main" className="bg-[#F4F4F2] pb-24 pt-14 text-[#07162C] sm:pt-20 lg:pb-28">
       {/* Hero */}
       <section className="px-4 py-12 sm:px-6 lg:px-8">
         <div className={wrap}>
@@ -176,6 +209,7 @@ export default function ServiceAreaPage() {
           </div>
         </div>
       </section>
+      <CmsCustomSections pageSlug="service-area" />
     </div>
   );
 }

@@ -3,6 +3,8 @@
 import { useEffect } from "react";
 import { Mail, Printer, Phone } from "lucide-react";
 import { useLanguage } from "@/src/context/LanguageContext";
+import { useCmsSection, useSiteForms } from "@/src/context/CmsContext";
+import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 import content from "@/src/locales/resources/referrals.json";
 import { siteConfig } from "@/src/constants/siteConfig";
 
@@ -41,7 +43,14 @@ function Pill({ n, label }: { n?: string | number; label: string }) {
 
 export default function ReferralsPage() {
   const { language } = useLanguage();
-  const t = content[language as "en" | "es"] || content.en;
+  const forms = useSiteForms();
+  const referralsUrl =
+    forms.referralsFormUrl || "https://form.jotform.com/262856103710149";
+  const referralsHeight = forms.referralsFormHeight || "690px";
+  const referralsSrc = referralsUrl.includes("source_page=")
+    ? referralsUrl
+    : `${referralsUrl}${referralsUrl.includes("?") ? "&" : "?"}source_page=/referrals`;
+  const { data: t } = useCmsSection("referrals", "main", content);
 
   // Load Jotform embed script dynamically & track submissions via analytics event listener
   useEffect(() => {
@@ -87,7 +96,7 @@ export default function ReferralsPage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#F4F4F2] text-base leading-relaxed text-[#07162C]/80">
+    <main data-cms-section="referrals.main" className="min-h-screen bg-[#F4F4F2] text-base leading-relaxed text-[#07162C]/80">
       {/* ===== Header: centered ===== */}
       <section className="px-4 pb-10 pt-14 text-center sm:px-6 lg:pb-14 lg:pt-20">
         <div className="mx-auto max-w-3xl">
@@ -240,18 +249,19 @@ export default function ReferralsPage() {
             onLoad={() => window.parent.scrollTo(0, 0)}
             allowTransparency={true}
             allow="geolocation; microphone; camera; fullscreen; payment"
-            src="https://form.jotform.com/262856103710149?source_page=/referrals"
+            src={referralsSrc}
             frameBorder="0"
             style={{
               minWidth: "100%",
               maxWidth: "100%",
-              height: "690px",
+              height: referralsHeight,
               border: "none",
             }}
             scrolling="no"
           />
         </div>
       </section>
+          <CmsCustomSections pageSlug="referrals" />
     </main>
   );
 }

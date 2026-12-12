@@ -11,6 +11,8 @@ import {
   Phone,
 } from "lucide-react";
 import { useLanguage } from "@/src/context/LanguageContext";
+import { useCmsSection } from "@/src/context/CmsContext";
+import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 import content from "@/src/locales/services/daily-lifestyle.json";
 import { siteConfig } from "@/src/constants/siteConfig";
 
@@ -21,12 +23,12 @@ const card = "rounded-3xl border border-[#07162C]/10 bg-white p-6 sm:p-8";
 
 export default function DailyLifestyleSupportComp() {
   const { language } = useLanguage();
-  const t = content[language as "en" | "es"] || content.en;
+  const { data: t } = useCmsSection("services/daily-lifestyle-support", "main", content);
 
   const serviceIcons = [Utensils, Home, ClipboardList, Sparkles, Clock, Heart];
 
   return (
-    <main className="min-h-screen bg-[#F4F4F2] pb-24 pt-14 text-[#07162C] sm:pt-20 lg:pb-28">
+    <main data-cms-section="services/daily-lifestyle-support.main" className="min-h-screen bg-[#F4F4F2] pb-24 pt-14 text-[#07162C] sm:pt-20 lg:pb-28">
       {/* ========== HERO ========== */}
       <section className="px-4 sm:px-6 lg:px-8 py-12">
         <div className={wrap}>
@@ -172,6 +174,7 @@ export default function DailyLifestyleSupportComp() {
           </div>
         </div>
       </section>
+          <CmsCustomSections pageSlug="services/daily-lifestyle-support" />
     </main>
   );
 }

@@ -4,6 +4,8 @@ import Script from "next/script";
 import Link from "@/src/components/LocaleLink";
 import { FileText, ShieldCheck, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/src/context/LanguageContext";
+import { useCmsSection, useSiteForms } from "@/src/context/CmsContext";
+import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 import content from "@/src/locales/resources/cna-application.json";
 import { siteConfig } from "@/src/constants/siteConfig";
 
@@ -45,7 +47,7 @@ function SectionHead({
   desc?: string;
 }) {
   return (
-    <div className="mx-auto mb-12 max-w-2xl text-center">
+    <div data-cms-section="careers/cna-home-health-aide-application.main" className="mx-auto mb-12 max-w-2xl text-center">
       <Pill n={n} label={label} />
       <h2 className={`${heading} mt-5`}>{title}</h2>
       {desc && (
@@ -59,7 +61,12 @@ function SectionHead({
 
 export default function CNATalentNetworkPage() {
   const { language } = useLanguage();
-  const t = content[language as "en" | "es"] || content.en;
+  const { data: t } = useCmsSection("careers/cna-home-health-aide-application", "main", content);
+  const forms = useSiteForms();
+  const cnaFormUrl =
+    forms.cnaApplicationFormUrl ||
+    "https://api.leadconnectorhq.com/widget/form/CVmf48hEsjtgJ7Wim2tX";
+  const cnaFormHeight = forms.cnaApplicationFormHeight || "700px";
 
   const processSteps = [
     { title: t.step1Title, copy: t.step1Copy },
@@ -166,8 +173,8 @@ export default function CNATalentNetworkPage() {
               do not alter the form's fields or wording (carrier-reviewed consent text). */}
           <div className="w-full">
             <iframe
-              src="https://api.leadconnectorhq.com/widget/form/CVmf48hEsjtgJ7Wim2tX"
-              style={{ width: "100%", height: "100%", minHeight: "700px", border: "none", borderRadius: "8px" }}
+              src={cnaFormUrl}
+              style={{ width: "100%", height: "100%", minHeight: cnaFormHeight, border: "none", borderRadius: "8px" }}
               id="inline-CVmf48hEsjtgJ7Wim2tX"
               data-layout="{'id':'INLINE'}"
               data-trigger-type="alwaysShow"
@@ -226,6 +233,7 @@ export default function CNATalentNetworkPage() {
           </div>
         </div>
       </section>
+          <CmsCustomSections pageSlug="careers/cna-home-health-aide-application" />
     </main>
   );
 }

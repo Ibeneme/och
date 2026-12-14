@@ -17,41 +17,32 @@ declare global {
   var __ochSeeded: boolean | undefined;
 }
 
-const DEFAULT_CO_OWNERS = [
-  {
-    email: "admin@boringthinkers.com",
-    aliases: ["admin@borignthinkers.com"],
-    name: "Boring Thinkers Owner",
-  },
-  {
-    email: "jacophcs@gmail.com",
-    aliases: [],
-    name: "JACOP Owner",
-  },
-];
+const DEFAULT_ADMIN_EMAIL = (
+  process.env.SEED_ADMIN_EMAIL || "jacophcs@gmail.com"
+)
+  .trim()
+  .toLowerCase();
+const DEFAULT_ADMIN_NAME = process.env.SEED_ADMIN_NAME || "JACOP Owner";
 
 export async function runDatabaseSeed(options?: { forceResetPages?: boolean }) {
   await connectToDatabase();
 
-  // 1. Seed ONLY the two default co-owners when the admins collection is empty
-  // (So if one owner later removes the other, auto-seed will never re-add them!)
+  // 1. Seed the default owner (jacophcs@gmail.com) only when the admins collection is empty
   const adminCount = await AdminUser.countDocuments();
   if (adminCount === 0) {
     const initialPassword =
       process.env.SEED_ADMIN_PASSWORD || "OneCommunity#2026!";
+    const { hash, salt } = hashPassword(initialPassword);
 
-    for (const owner of DEFAULT_CO_OWNERS) {
-      const { hash, salt } = hashPassword(initialPassword);
-      await AdminUser.create({
-        email: owner.email,
-        aliases: owner.aliases,
-        name: owner.name,
-        role: "super_admin",
-        status: "active",
-        passwordHash: hash,
-        passwordSalt: salt,
-      });
-    }
+    await AdminUser.create({
+      email: DEFAULT_ADMIN_EMAIL,
+      aliases: [],
+      name: DEFAULT_ADMIN_NAME,
+      role: "super_admin",
+      status: "active",
+      passwordHash: hash,
+      passwordSalt: salt,
+    });
   }
 
   // 2. Seed Default Theme Config (Light & Dark Palettes)

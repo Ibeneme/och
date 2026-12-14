@@ -209,7 +209,7 @@ export default function AdminLoginPage() {
                       autoComplete="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="admin@boringthinkers.com"
+                      placeholder="jacophcs@gmail.com"
                       className="w-full rounded-xl border border-slate-300 bg-slate-50 pl-10 pr-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#07162C] focus:bg-white focus:ring-2 focus:ring-[#E4B95A]/40"
                     />
                   </div>
@@ -301,7 +301,7 @@ export default function AdminLoginPage() {
                       autoFocus
                       value={resetEmail}
                       onChange={(e) => setResetEmail(e.target.value)}
-                      placeholder="admin@boringthinkers.com"
+                      placeholder="jacophcs@gmail.com"
                       className="w-full rounded-xl border border-slate-300 bg-slate-50 pl-10 pr-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#07162C] focus:bg-white focus:ring-2 focus:ring-[#E4B95A]/40"
                     />
                   </div>

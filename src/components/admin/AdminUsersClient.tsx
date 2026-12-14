@@ -155,7 +155,7 @@ export default function AdminUsersClient({
     <AdminShell
       admin={currentAdmin}
       title="Admin & Owner Management"
-      subtitle="Both owners share full equal rights—add new administrators or remove/revoke access anytime."
+      subtitle="Manage CMS owners and administrators—add new admins or remove/revoke access anytime."
     >
       {toast && (
         <div
@@ -263,7 +263,7 @@ export default function AdminUsersClient({
             All Administrators ({admins.length})
           </h2>
           <span className="text-xs text-slate-500">
-            Co-owners share identical rights and can remove each other or add anyone
+            Owners hold full equal rights and can add, revoke, or remove other administrators
           </span>
         </div>
 

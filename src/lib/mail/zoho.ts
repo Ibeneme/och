@@ -147,6 +147,94 @@ export async function sendAdminOtpEmail(params: {
   });
 }
 
+export async function sendPasswordResetEmail(params: {
+  to: string;
+  name: string;
+  code: string;
+  resetUrl: string;
+  siteUrl?: string;
+  expiresMinutes: number;
+}) {
+  const { from } = getZohoConfig();
+  const transporter = getZohoTransporter();
+  const siteUrl = (
+    params.siteUrl ||
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    DEFAULT_MAIN_SITE_URL
+  ).replace(/\/$/, "");
+
+  const html = `
+    <!doctype html>
+    <html lang="en">
+      <body style="margin:0;padding:0;background-color:#F4F4F2;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#F4F4F2;padding:36px 16px;">
+          <tr>
+            <td align="center">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background-color:#FFFFFF;border-radius:20px;overflow:hidden;border:1px solid #E2E8F0;">
+                <tr>
+                  <td style="background-color:#07162C;padding:30px 34px;border-bottom:4px solid #E4B95A;">
+                    <p style="margin:0 0 6px;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#E4B95A;font-weight:700;">
+                      One Community Home Health · CMS Studio
+                    </p>
+                    <h1 style="margin:0;font-size:24px;line-height:1.25;color:#FFFFFF;font-weight:700;">
+                      Reset Your Admin Password
+                    </h1>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:32px 34px;">
+                    <p style="margin:0 0 14px;color:#07162C;font-size:15px;">
+                      Hello <strong>${escapeHtml(params.name)}</strong>,
+                    </p>
+                    <p style="margin:0 0 22px;color:#475569;font-size:14px;line-height:1.65;">
+                      We received a request to reset your password for the One Community Home Health CMS Studio. Use the 6-digit code below or click the button to choose a new password. Valid for <strong>${params.expiresMinutes} minutes</strong>.
+                    </p>
+                    <div style="background-color:#F4F4F2;border:1.5px dashed #07162C;border-radius:14px;padding:22px;text-align:center;margin:22px 0;">
+                      <span style="font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:36px;font-weight:800;letter-spacing:10px;color:#07162C;">
+                        ${params.code}
+                      </span>
+                    </div>
+                    <table role="presentation" cellspacing="0" cellpadding="0" style="margin:24px 0;">
+                      <tr>
+                        <td style="border-radius:999px;background-color:#E4B95A;">
+                          <a href="${escapeHtml(params.resetUrl)}" style="display:inline-block;padding:14px 28px;font-size:14px;font-weight:700;color:#07162C;text-decoration:none;border-radius:999px;">
+                            Reset Password Now &rarr;
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
+                    <p style="margin:0 0 14px;font-size:12px;color:#64748B;word-break:break-all;">
+                      Direct link: <a href="${escapeHtml(params.resetUrl)}" style="color:#07162C;font-weight:600;">${escapeHtml(params.resetUrl)}</a>
+                    </p>
+                    <p style="margin:0;color:#64748B;font-size:12px;line-height:1.55;">
+                      If you did not request a password reset, you can safely ignore this email—your current password remains unchanged.
+                    </p>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="background-color:#07162C;padding:18px 34px;text-align:center;">
+                    <p style="margin:0;font-size:12px;color:rgba(255,255,255,0.75);">
+                      One Community Home Health · <a href="${escapeHtml(siteUrl)}" style="color:#E4B95A;font-weight:600;text-decoration:none;">${escapeHtml(siteUrl)}</a>
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </body>
+    </html>
+  `;
+
+  await transporter.sendMail({
+    from,
+    to: params.to,
+    subject: `Password Reset Code: ${params.code} — One Community Home Health CMS`,
+    text: `Hello ${params.name},\n\nYour password reset code is: ${params.code} (valid for ${params.expiresMinutes} minutes).\n\nReset Password Link: ${params.resetUrl}\n\nMain Website: ${siteUrl}`,
+    html,
+  });
+}
+
 export async function sendAdminInviteEmail(params: {
   to: string;
   name: string;
@@ -154,6 +242,7 @@ export async function sendAdminInviteEmail(params: {
   role: string;
   siteUrl?: string;
   loginUrl: string;
+  temporaryPassword?: string;
   initialOtp?: string;
 }) {
   const { from } = getZohoConfig();
@@ -168,20 +257,33 @@ export async function sendAdminInviteEmail(params: {
     .replace(/_/g, " ")
     .replace(/\b\w/g, (c) => c.toUpperCase());
 
-  const otpSection = params.initialOtp
+  const otpSection = params.temporaryPassword
     ? `
       <div style="background-color:#FBF8F2;border:1px solid #E8DFC8;border-radius:14px;padding:20px 22px;margin:24px 0;">
         <p style="margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#996515;">
-          Quick-Start 6-Digit OTP (Valid for 10 Minutes)
+          Your Temporary Sign-In Password
+        </p>
+        <div style="background-color:#FFFFFF;border:1.5px dashed #07162C;border-radius:10px;padding:16px;text-align:center;margin:10px 0 12px;">
+          <span style="font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:24px;font-weight:800;letter-spacing:2px;color:#07162C;">
+            ${escapeHtml(params.temporaryPassword)}
+          </span>
+        </div>
+        <p style="margin:0;font-size:12px;color:#5B6B7C;line-height:1.5;">
+          Sign in using your email and this temporary password, then rename your password anytime inside <strong>CMS Studio → Password &amp; Security</strong>.
+        </p>
+      </div>
+    `
+    : params.initialOtp
+    ? `
+      <div style="background-color:#FBF8F2;border:1px solid #E8DFC8;border-radius:14px;padding:20px 22px;margin:24px 0;">
+        <p style="margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#996515;">
+          Quick-Start 6-Digit Code
         </p>
         <div style="background-color:#FFFFFF;border:1.5px dashed #07162C;border-radius:10px;padding:16px;text-align:center;margin:10px 0 12px;">
           <span style="font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:32px;font-weight:800;letter-spacing:9px;color:#07162C;">
             ${params.initialOtp}
           </span>
         </div>
-        <p style="margin:0;font-size:12px;color:#5B6B7C;line-height:1.5;">
-          You can sign in immediately with this code, or request a fresh 6-digit code anytime on the login page.
-        </p>
       </div>
     `
     : "";
@@ -245,7 +347,7 @@ export async function sendAdminInviteEmail(params: {
                         <a href="${escapeHtml(loginUrl)}" style="color:#07162C;font-weight:700;text-decoration:underline;">${escapeHtml(loginUrl)}</a>
                       </p>
                       <p style="margin:0;font-size:12px;color:#475569;">
-                        Sign-in Email: <strong style="color:#07162C;">${escapeHtml(params.to)}</strong> (Passwordless 6-digit email OTP)
+                        Sign-in Email: <strong style="color:#07162C;">${escapeHtml(params.to)}</strong> (Email &amp; Password Login)
                       </p>
                     </div>
 
@@ -293,7 +395,7 @@ export async function sendAdminInviteEmail(params: {
     from,
     to: params.to,
     subject: "Welcome to One Community Home Health — Admin CMS Studio Access",
-    text: `Hello ${params.name},\n\n${params.invitedBy} has invited you to the One Community Home Health CMS Studio as ${rolePretty}.\n\nAdmin Login Route: ${loginUrl}\nSign-in Email: ${params.to}${params.initialOtp ? `\nInitial 6-Digit OTP (valid 10 minutes): ${params.initialOtp}` : ""}\n\nMain Website: ${siteUrl}\n\nOnce signed in, you can edit pages & sections in English and Spanish with live preview, double-click text on the live site to edit inline, customize Light & Dark colors, and manage form embed URLs.`,
+    text: `Hello ${params.name},\n\n${params.invitedBy} has invited you to the One Community Home Health CMS Studio as ${rolePretty}.\n\nAdmin Login Route: ${loginUrl}\nSign-in Email: ${params.to}${params.temporaryPassword ? `\nTemporary Password: ${params.temporaryPassword}\n(You can change your password anytime under Password & Security after signing in.)` : ""}\n\nMain Website: ${siteUrl}`,
     html,
   });
 }

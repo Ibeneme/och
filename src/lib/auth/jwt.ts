@@ -3,6 +3,9 @@ import type { AdminRole } from "@/src/lib/db/models/AdminUser";
 
 export const ADMIN_COOKIE_NAME = "och_admin_session";
 
+/** Over 2 years (760 days = ~2.08 years) default token lifetime. */
+export const DEFAULT_SESSION_TTL_DAYS = 760;
+
 export interface AdminSessionPayload extends JWTPayload {
   sub: string;
   email: string;
@@ -18,8 +21,9 @@ function getSecretKey(): Uint8Array {
 }
 
 export function getSessionTtlSeconds(): number {
-  const days = Number(process.env.SESSION_TTL_DAYS || 7);
-  const validDays = Number.isFinite(days) && days > 0 ? days : 7;
+  const days = Number(process.env.SESSION_TTL_DAYS || DEFAULT_SESSION_TTL_DAYS);
+  const validDays =
+    Number.isFinite(days) && days >= 731 ? days : DEFAULT_SESSION_TTL_DAYS;
   return validDays * 24 * 60 * 60;
 }
 

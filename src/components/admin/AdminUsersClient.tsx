@@ -34,7 +34,10 @@ export default function AdminUsersClient({
   const [admins, setAdmins] = useState<AdminRecord[]>(initialAdmins);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [role, setRole] = useState<"super_admin" | "admin" | "editor">("admin");
+  const [password, setPassword] = useState("");
+  const [role, setRole] = useState<"super_admin" | "admin" | "editor">(
+    "super_admin"
+  );
   const [submitting, setSubmitting] = useState(false);
   const [toast, setToast] = useState<{ type: "ok" | "err"; msg: string } | null>(
     null
@@ -52,11 +55,16 @@ export default function AdminUsersClient({
       const res = await fetch("/api/admin/users", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name.trim(), email: email.trim(), role }),
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          role,
+          password: password.trim() || undefined,
+        }),
       });
       const data = await res.json();
       if (!res.ok) {
-        setToast({ type: "err", msg: data.error || "Failed to invite admin." });
+        setToast({ type: "err", msg: data.error || "Failed to add admin." });
       } else {
         setAdmins((prev) => {
           const exists = prev.some((x) => x.id === data.admin.id);
@@ -66,16 +74,17 @@ export default function AdminUsersClient({
         });
         setName("");
         setEmail("");
-        setRole("admin");
+        setPassword("");
+        setRole("super_admin");
         setToast({
           type: "ok",
           msg: data.emailSent
-            ? `Invited ${data.admin.email} and sent welcome OTP email via Zoho SMTP!`
-            : `Admin added, but Zoho email failed: ${data.emailError}`,
+            ? `Added ${data.admin.email} and emailed login link + temporary password (${data.temporaryPassword})!`
+            : `Added ${data.admin.email} (temporary password: ${data.temporaryPassword}), but email failed: ${data.emailError}`,
         });
       }
     } catch {
-      setToast({ type: "err", msg: "Network error while inviting admin." });
+      setToast({ type: "err", msg: "Network error while adding admin." });
     } finally {
       setSubmitting(false);
     }
@@ -138,15 +147,15 @@ export default function AdminUsersClient({
       setToast({ type: "err", msg: data.error || "Could not remove admin." });
     } else {
       setAdmins((prev) => prev.filter((a) => a.id !== target.id));
-      setToast({ type: "ok", msg: `Removed ${target.email} from Admin CMS.` });
+      setToast({ type: "ok", msg: `Removed ${target.email} from CMS Studio.` });
     }
   };
 
   return (
     <AdminShell
       admin={currentAdmin}
-      title="Admin User Management"
-      subtitle="Invite administrators via Zoho Mail OTP, manage roles, and revoke access securely."
+      title="Admin & Owner Management"
+      subtitle="Both owners share full equal rights—add new administrators or remove/revoke access anytime."
     >
       {toast && (
         <div
@@ -161,19 +170,19 @@ export default function AdminUsersClient({
         </div>
       )}
 
-      {/* Invite Form */}
+      {/* Add Admin Form */}
       {currentAdmin.role !== "editor" && (
         <div className="mb-8 rounded-2xl border border-slate-200 bg-white p-6">
           <div className="flex items-center gap-2 mb-4">
             <UserPlus size={18} className="text-[#07162C]" />
             <h2 className="text-base font-bold text-slate-900">
-              Invite New Administrator
+              Add New Owner / Administrator
             </h2>
           </div>
 
           <form
             onSubmit={handleInvite}
-            className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 items-end"
+            className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 items-end"
           >
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
@@ -205,6 +214,19 @@ export default function AdminUsersClient({
 
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                Initial Password (Optional)
+              </label>
+              <input
+                type="text"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Auto-generated if blank"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-[#07162C]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                 Role
               </label>
               <select
@@ -214,11 +236,11 @@ export default function AdminUsersClient({
                 }
                 className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-[#07162C]"
               >
-                <option value="admin">Admin (Pages, Theme, Users)</option>
-                <option value="editor">Editor (Pages & Theme)</option>
                 {currentAdmin.role === "super_admin" && (
-                  <option value="super_admin">Super Admin (Full Control)</option>
+                  <option value="super_admin">Owner (Full Rights)</option>
                 )}
+                <option value="admin">Admin</option>
+                <option value="editor">Editor</option>
               </select>
             </div>
 
@@ -228,7 +250,7 @@ export default function AdminUsersClient({
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#07162C] px-4 py-2.5 text-sm font-bold text-[#E4B95A] hover:bg-[#0D2342] disabled:opacity-60 cursor-pointer"
             >
               <Mail size={15} />
-              {submitting ? "Sending Invite..." : "Invite & Send OTP"}
+              {submitting ? "Adding..." : "Add & Send Email"}
             </button>
           </form>
         </div>
@@ -241,7 +263,7 @@ export default function AdminUsersClient({
             All Administrators ({admins.length})
           </h2>
           <span className="text-xs text-slate-500">
-            At least 1 active Super Admin is always protected
+            Co-owners share identical rights and can remove each other or add anyone
           </span>
         </div>
 
@@ -278,7 +300,7 @@ export default function AdminUsersClient({
                       <div className="text-xs text-slate-500">{a.email}</div>
                       {a.invitedBy && (
                         <div className="text-[11px] text-slate-400">
-                          Invited by {a.invitedBy}
+                          Added by {a.invitedBy}
                         </div>
                       )}
                     </td>
@@ -299,13 +321,13 @@ export default function AdminUsersClient({
                           }
                           className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-800"
                         >
-                          <option value="super_admin">Super Admin</option>
+                          <option value="super_admin">Owner (Super Admin)</option>
                           <option value="admin">Admin</option>
                           <option value="editor">Editor</option>
                         </select>
                       ) : (
                         <span className="inline-flex items-center gap-1 rounded-full bg-[#07162C] px-2.5 py-1 text-[11px] font-bold text-[#E4B95A]">
-                          <Shield size={11} /> {a.role.replace("_", " ")}
+                          <Shield size={11} /> Owner (Super Admin)
                         </span>
                       )}
                     </td>
@@ -327,7 +349,7 @@ export default function AdminUsersClient({
                     <td className="px-6 py-4 text-xs text-slate-600">
                       {a.lastLoginAt
                         ? new Date(a.lastLoginAt).toLocaleString()
-                        : "Never signed in"}
+                        : "Not signed in yet"}
                     </td>
 
                     <td className="px-6 py-4 text-right">
@@ -338,7 +360,7 @@ export default function AdminUsersClient({
                             disabled={isLastSuper}
                             title={
                               isLastSuper
-                                ? "Cannot revoke the last remaining Super Admin"
+                                ? "At least one active owner is required"
                                 : a.status === "revoked"
                                 ? "Restore access"
                                 : "Revoke access"
@@ -362,8 +384,8 @@ export default function AdminUsersClient({
                             disabled={isLastSuper}
                             title={
                               isLastSuper
-                                ? "Cannot delete the last remaining Super Admin"
-                                : "Delete administrator"
+                                ? "At least one active owner is required"
+                                : "Remove administrator"
                             }
                             onClick={() => handleDelete(a)}
                             className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"

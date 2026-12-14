@@ -64,7 +64,7 @@ export default async function AdminDashboardPage() {
     {
       label: "Admin Team",
       value: String(adminsCount),
-      sub: "Active OTP-authenticated admins",
+      sub: "Active CMS owners & admins",
       href: "/admin/users",
       icon: Users,
     },
@@ -195,7 +195,7 @@ export default async function AdminDashboardPage() {
               {
                 href: "/admin/users",
                 title: "Manage Administrators",
-                desc: "Invite admins via Zoho OTP email or revoke access",
+                desc: "Add or remove owners & admins with branded email invite",
               },
             ].map((item) => (
               <Link

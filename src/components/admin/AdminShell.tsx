@@ -10,6 +10,7 @@ import {
   Globe,
   Users,
   ClipboardList,
+  KeyRound,
   ExternalLink,
   LogOut,
   Menu,
@@ -31,6 +32,7 @@ const NAV_ITEMS = [
   { href: "/admin/theme", label: "Theme & Colors", icon: Palette, exact: false },
   { href: "/admin/languages", label: "Languages", icon: Globe, exact: false },
   { href: "/admin/users", label: "Admin Users", icon: Users, exact: false },
+  { href: "/admin/security", label: "Password & Security", icon: KeyRound, exact: false },
 ];
 
 export default function AdminShell({

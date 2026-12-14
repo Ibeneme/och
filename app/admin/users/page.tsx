@@ -13,7 +13,7 @@ export default async function AdminUsersPage() {
   await connectToDatabase();
 
   const docs = await AdminUser.find({})
-    .select("-otpHash -otpSalt")
+    .select("-otpHash -otpSalt -passwordHash -passwordSalt -resetCodeHash -resetCodeSalt")
     .sort({ createdAt: 1 })
     .lean();
 

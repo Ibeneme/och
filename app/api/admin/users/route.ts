@@ -4,16 +4,21 @@ import { requireAdminSession } from "@/src/lib/auth/session";
 import { connectToDatabase } from "@/src/lib/db/mongoose";
 import { AdminUser } from "@/src/lib/db/models/AdminUser";
 import {
-  generateSixDigitOtp,
-  getOtpTtlMinutes,
-  hashOtp,
-} from "@/src/lib/auth/otp";
+  generateTemporaryPassword,
+  hashPassword,
+} from "@/src/lib/auth/password";
 import { sendAdminInviteEmail } from "@/src/lib/mail/zoho";
 
 const InviteAdminSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters.").max(100),
   email: z.string().trim().email("Please enter a valid email address."),
-  role: z.enum(["super_admin", "admin", "editor"]).default("admin"),
+  role: z.enum(["super_admin", "admin", "editor"]).default("super_admin"),
+  password: z
+    .string()
+    .min(8, "Password must be at least 8 characters.")
+    .max(128)
+    .optional()
+    .or(z.literal("")),
 });
 
 export async function GET() {
@@ -22,7 +27,7 @@ export async function GET() {
 
   await connectToDatabase();
   const admins = await AdminUser.find({})
-    .select("-otpHash -otpSalt")
+    .select("-otpHash -otpSalt -passwordHash -passwordSalt -resetCodeHash -resetCodeSalt")
     .sort({ createdAt: 1 })
     .lean();
 
@@ -46,7 +51,7 @@ export async function POST(request: Request) {
 
   if (session.role === "editor") {
     return NextResponse.json(
-      { error: "Only Admins and Super Admins can invite new administrators." },
+      { error: "Only Owners and Admins can invite new administrators." },
       { status: 403 }
     );
   }
@@ -66,16 +71,19 @@ export async function POST(request: Request) {
 
     if (role === "super_admin" && session.role !== "super_admin") {
       return NextResponse.json(
-        { error: "Only a Super Admin can grant the Super Admin role." },
+        { error: "Only an Owner (Super Admin) can grant Owner access." },
         { status: 403 }
       );
     }
 
     await connectToDatabase();
 
-    const otp = generateSixDigitOtp();
-    const { hash, salt } = hashOtp(otp);
-    const expiresAt = new Date(Date.now() + getOtpTtlMinutes() * 60 * 1000);
+    const tempPassword =
+      parsed.data.password && parsed.data.password.trim().length >= 8
+        ? parsed.data.password.trim()
+        : generateTemporaryPassword();
+    const { hash: passwordHash, salt: passwordSalt } =
+      hashPassword(tempPassword);
 
     let admin = await AdminUser.findOne({ email });
     if (admin) {
@@ -87,24 +95,20 @@ export async function POST(request: Request) {
       }
       admin.name = name;
       admin.role = role;
-      admin.status = "invited";
+      admin.status = "active";
       admin.invitedBy = session.email;
-      admin.otpHash = hash;
-      admin.otpSalt = salt;
-      admin.otpExpiresAt = expiresAt;
-      admin.otpAttempts = 0;
+      admin.passwordHash = passwordHash;
+      admin.passwordSalt = passwordSalt;
       await admin.save();
     } else {
       admin = await AdminUser.create({
         email,
         name,
         role,
-        status: "invited",
+        status: "active",
         invitedBy: session.email,
-        otpHash: hash,
-        otpSalt: salt,
-        otpExpiresAt: expiresAt,
-        otpAttempts: 0,
+        passwordHash,
+        passwordSalt,
       });
     }
 
@@ -123,7 +127,7 @@ export async function POST(request: Request) {
         role: admin.role,
         siteUrl,
         loginUrl: `${siteUrl}/admin/login`,
-        initialOtp: otp,
+        temporaryPassword: tempPassword,
       });
     } catch (mailErr) {
       emailSent = false;
@@ -137,6 +141,7 @@ export async function POST(request: Request) {
         ok: true,
         emailSent,
         emailError,
+        temporaryPassword: tempPassword,
         admin: {
           id: String(admin._id),
           email: admin.email,

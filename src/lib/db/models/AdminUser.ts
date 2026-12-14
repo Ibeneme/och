@@ -9,10 +9,16 @@ export interface IAdminUser extends Document {
   name: string;
   role: AdminRole;
   status: AdminStatus;
+  passwordHash?: string | null;
+  passwordSalt?: string | null;
   otpHash?: string | null;
   otpSalt?: string | null;
   otpExpiresAt?: Date | null;
   otpAttempts: number;
+  resetCodeHash?: string | null;
+  resetCodeSalt?: string | null;
+  resetCodeExpiresAt?: Date | null;
+  resetCodeAttempts: number;
   lastLoginAt?: Date | null;
   invitedBy?: string | null;
   createdAt: Date;
@@ -42,17 +48,23 @@ const AdminUserSchema = new Schema<IAdminUser>(
     role: {
       type: String,
       enum: ["super_admin", "admin", "editor"],
-      default: "admin",
+      default: "super_admin",
     },
     status: {
       type: String,
       enum: ["active", "invited", "revoked"],
       default: "active",
     },
+    passwordHash: { type: String, default: null },
+    passwordSalt: { type: String, default: null },
     otpHash: { type: String, default: null },
     otpSalt: { type: String, default: null },
     otpExpiresAt: { type: Date, default: null },
     otpAttempts: { type: Number, default: 0 },
+    resetCodeHash: { type: String, default: null },
+    resetCodeSalt: { type: String, default: null },
+    resetCodeExpiresAt: { type: Date, default: null },
+    resetCodeAttempts: { type: Number, default: 0 },
     lastLoginAt: { type: Date, default: null },
     invitedBy: { type: String, default: null },
   },

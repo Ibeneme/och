@@ -347,10 +347,10 @@ export default function LiveInlineEditor() {
 
       const rect = anchorEl.getBoundingClientRect();
       const modalWidth = Math.min(540, window.innerWidth - 32);
-      const estimatedHeight = match.fields.length > 1 ? 340 : 250;
+      const estimatedHeight = match.fields.length > 1 ? 440 : 350;
       const top = Math.min(
         Math.max(16, rect.bottom + 12),
-        Math.max(16, window.innerHeight - estimatedHeight)
+        Math.max(16, window.innerHeight - estimatedHeight - 24)
       );
       const left = Math.min(
         Math.max(16, rect.left),
@@ -547,8 +547,13 @@ export default function LiveInlineEditor() {
       {editing && (
         <div
           data-och-live-editor="popover"
-          className="fixed z-[9999] w-[min(540px,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-[#07162C]/20 bg-white text-slate-900 shadow-2xl"
-          style={{ top: editing.rect.top, left: editing.rect.left }}
+          className="fixed z-[9999] w-[min(540px,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-[#07162C]/20 shadow-2xl"
+          style={{
+            top: editing.rect.top,
+            left: editing.rect.left,
+            backgroundColor: "#ffffff",
+            color: "#0f172a",
+          }}
         >
           <div className="flex items-center justify-between bg-[#07162C] px-4 py-3 text-white">
             <div className="min-w-0">
@@ -586,6 +591,11 @@ export default function LiveInlineEditor() {
                     ref={idx === 0 ? firstInputRef : undefined}
                     rows={computedRows}
                     value={val}
+                    style={{
+                      backgroundColor: "#f8fafc",
+                      color: "#0f172a",
+                      borderColor: "#cbd5e1",
+                    }}
                     onChange={(e) => {
                       const next = [...editing.drafts];
                       next[idx] = e.target.value;
@@ -599,7 +609,7 @@ export default function LiveInlineEditor() {
                         handleSaveInline();
                       }
                     }}
-                    className="w-full resize-y rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm leading-relaxed text-slate-900 outline-none focus:border-[#07162C] focus:bg-white focus:ring-2 focus:ring-[#E4B95A]/40"
+                    className="w-full resize-y rounded-xl border px-3.5 py-2.5 text-sm leading-relaxed outline-none focus:border-[#07162C] focus:ring-2 focus:ring-[#E4B95A]/40"
                   />
                 </div>
               );

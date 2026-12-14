@@ -8,6 +8,7 @@ import {
 import { Language } from "./models/Language";
 import { CmsPage } from "./models/CmsPage";
 import { buildSeedPages, DEFAULT_LANGUAGES } from "@/src/lib/cms/seedData";
+import { hashPassword } from "@/src/lib/auth/password";
 
 declare global {
   // eslint-disable-next-line no-var
@@ -16,49 +17,41 @@ declare global {
   var __ochSeeded: boolean | undefined;
 }
 
+const DEFAULT_CO_OWNERS = [
+  {
+    email: "admin@boringthinkers.com",
+    aliases: ["admin@borignthinkers.com"],
+    name: "Boring Thinkers Owner",
+  },
+  {
+    email: "jacophcs@gmail.com",
+    aliases: [],
+    name: "JACOP Owner",
+  },
+];
+
 export async function runDatabaseSeed(options?: { forceResetPages?: boolean }) {
   await connectToDatabase();
 
-  // 1. Seed Default Super Admin (admin@boringthinkers.com, active immediately)
-  // Also registers the common typo alias admin@borignthinkers.com so either works seamlessly
-  const seedEmail = (
-    process.env.SEED_ADMIN_EMAIL || "admin@boringthinkers.com"
-  )
-    .trim()
-    .toLowerCase();
-  const seedName = process.env.SEED_ADMIN_NAME || "Super Admin";
-  const defaultAliases =
-    seedEmail === "admin@boringthinkers.com"
-      ? ["admin@borignthinkers.com"]
-      : [];
+  // 1. Seed ONLY the two default co-owners when the admins collection is empty
+  // (So if one owner later removes the other, auto-seed will never re-add them!)
+  const adminCount = await AdminUser.countDocuments();
+  if (adminCount === 0) {
+    const initialPassword =
+      process.env.SEED_ADMIN_PASSWORD || "OneCommunity#2026!";
 
-  const existingAdmin = await AdminUser.findOne({ email: seedEmail });
-  if (!existingAdmin) {
-    await AdminUser.create({
-      email: seedEmail,
-      aliases: defaultAliases,
-      name: seedName,
-      role: "super_admin",
-      status: "active",
-    });
-  } else {
-    // Ensure the seeded super admin stays active and has its alias
-    let dirty = false;
-    if (existingAdmin.status === "revoked") {
-      existingAdmin.status = "active";
-      dirty = true;
+    for (const owner of DEFAULT_CO_OWNERS) {
+      const { hash, salt } = hashPassword(initialPassword);
+      await AdminUser.create({
+        email: owner.email,
+        aliases: owner.aliases,
+        name: owner.name,
+        role: "super_admin",
+        status: "active",
+        passwordHash: hash,
+        passwordSalt: salt,
+      });
     }
-    if (existingAdmin.role !== "super_admin") {
-      existingAdmin.role = "super_admin";
-      dirty = true;
-    }
-    for (const alias of defaultAliases) {
-      if (!existingAdmin.aliases?.includes(alias)) {
-        existingAdmin.aliases = [...(existingAdmin.aliases || []), alias];
-        dirty = true;
-      }
-    }
-    if (dirty) await existingAdmin.save();
   }
 
   // 2. Seed Default Theme Config (Light & Dark Palettes)
@@ -72,7 +65,7 @@ export async function runDatabaseSeed(options?: { forceResetPages?: boolean }) {
     });
   }
 
-  // 3. Seed Default Languages (en, es, fr enabled; de, zh, it, pt available)
+  // 3. Seed Default Languages (en, es)
   const existingLangs = await Language.find({}).select("code").lean();
   const existingCodes = new Set(existingLangs.map((l) => l.code));
   const missingLangs = DEFAULT_LANGUAGES.filter(
@@ -82,7 +75,7 @@ export async function runDatabaseSeed(options?: { forceResetPages?: boolean }) {
     await Language.insertMany(missingLangs, { ordered: false }).catch(() => {});
   }
 
-  // 4. Seed All CMS Pages (idempotent — only inserts missing slugs unless forceResetPages)
+  // 4. Seed All CMS Pages (idempotent)
   const blueprints = buildSeedPages();
   if (options?.forceResetPages) {
     for (const bp of blueprints) {

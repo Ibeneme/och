@@ -12,7 +12,7 @@ const COPY = {
       legalName:
         "JACOP Healthcare Services, Inc., doing business as One Community Home Health",
       address: "3560 Quannah Drive · Grand Prairie, TX 75052",
-      phone: "Phone 972-325-1598 · Fax 972-674-2923",
+      phone: "Phone (972) 325-1598 · Fax 972-674-2923",
       officer: "Privacy Officer: Blessing Obieze, Attorney at Law",
       officerPhone: "Privacy Phone: 972-848-7942",
       email: "Email: privacy@onechh.com",
@@ -44,7 +44,6 @@ const COPY = {
       "Provide disaster relief",
       "Provide mental health care",
       "Market our services and sell your information",
-      "Raise funds",
     ],
 
     usesSummaryH: "Our Uses and Disclosures",
@@ -119,7 +118,7 @@ const COPY = {
 
     compH: "File a complaint if you feel your rights are violated",
     compItems: [
-      "You can complain if you feel we have violated your rights by contacting us using the information on page 1.",
+      "You can complain if you feel we have violated your rights by contacting us using the contact information at the end of this notice.",
       "You can file a complaint with the U.S. Department of Health and Human Services Office for Civil Rights by sending a letter to 200 Independence Avenue, S.W., Washington, D.C. 20201, calling 1-877-696-6775, or visiting https://www.hhs.gov/hipaa/filing-a-complaint/index.html.",
       "We will not retaliate against you for filing a complaint.",
     ],
@@ -140,11 +139,6 @@ const COPY = {
       "Marketing purposes",
       "Sale of your information",
       "Most sharing of psychotherapy notes",
-    ],
-    s2Sub3: "In the case of fundraising:",
-    s2Sub3Items: [
-      "We may contact you for fundraising efforts, but you can tell us not to contact you again.",
-      "If we have your substance use disorder patient records, subject to 42 CFR part 2, we will give you clear and obvious notice in advance and a choice about whether to receive fundraising communications that use your Part 2 information.",
     ],
 
     s3H: "Our Uses and Disclosures",
@@ -249,7 +243,7 @@ const COPY = {
       "If you have questions about this notice, want a paper copy, or want to exercise any of the rights described above, please contact our Privacy Officer.",
     s8Address: [
       "Privacy Officer: Blessing Obieze, Attorney at Law",
-      "Phone: 972-848-7942 Main office: 972-325-1598",
+      "Phone: 972-848-7942 Main office: (972) 325-1598",
       "Email: privacy@onechh.com",
       "Mail: JACOP Healthcare Services, Inc., doing business as One Community Home Health, 3560 Quannah Drive, Grand Prairie, TX 75052",
     ],
@@ -267,7 +261,7 @@ const COPY = {
       legalName:
         "JACOP Healthcare Services, Inc., doing business as One Community Home Health",
       address: "3560 Quannah Drive · Grand Prairie, TX 75052",
-      phone: "Phone 972-325-1598 · Fax 972-674-2923",
+      phone: "Phone (972) 325-1598 · Fax 972-674-2923",
       officer: "Privacy Officer: Blessing Obieze, Attorney at Law",
       officerPhone: "Privacy Phone: 972-848-7942",
       email: "Email: privacy@onechh.com",
@@ -299,7 +293,6 @@ const COPY = {
       "Provide disaster relief",
       "Provide mental health care",
       "Market our services and sell your information",
-      "Raise funds",
     ],
 
     usesSummaryH: "Our Uses and Disclosures",
@@ -374,7 +367,7 @@ const COPY = {
 
     compH: "File a complaint if you feel your rights are violated",
     compItems: [
-      "You can complain if you feel we have violated your rights by contacting us using the information on page 1.",
+      "You can complain if you feel we have violated your rights by contacting us using the contact information at the end of this notice.",
       "You can file a complaint with the U.S. Department of Health and Human Services Office for Civil Rights by sending a letter to 200 Independence Avenue, S.W., Washington, D.C. 20201, calling 1-877-696-6775, or visiting https://www.hhs.gov/hipaa/filing-a-complaint/index.html.",
       "We will not retaliate against you for filing a complaint.",
     ],
@@ -395,11 +388,6 @@ const COPY = {
       "Marketing purposes",
       "Sale of your information",
       "Most sharing of psychotherapy notes",
-    ],
-    s2Sub3: "In the case of fundraising:",
-    s2Sub3Items: [
-      "We may contact you for fundraising efforts, but you can tell us not to contact you again.",
-      "If we have your substance use disorder patient records, subject to 42 CFR part 2, we will give you clear and obvious notice in advance and a choice about whether to receive fundraising communications that use your Part 2 information.",
     ],
 
     s3H: "Our Uses and Disclosures",
@@ -504,7 +492,7 @@ const COPY = {
       "If you have questions about this notice, want a paper copy, or want to exercise any of the rights described above, please contact our Privacy Officer.",
     s8Address: [
       "Privacy Officer: Blessing Obieze, Attorney at Law",
-      "Phone: 972-848-7942 Main office: 972-325-1598",
+      "Phone: 972-848-7942 Main office: (972) 325-1598",
       "Email: privacy@onechh.com",
       "Mail: JACOP Healthcare Services, Inc., doing business as One Community Home Health, 3560 Quannah Drive, Grand Prairie, TX 75052",
     ],
@@ -606,7 +594,18 @@ export default function NoticeOfPrivacyPracticesContent() {
   return (
     <LegalDocument
       title={c.title}
-      lang={L}
+      // The Spanish page still shows the English notice text (item 68):
+      // mark it as English and add the note.
+      lang="en"
+      notice={
+        L === "es" ? (
+          <p lang="es" className="mx-auto max-w-3xl">
+            Esta página está disponible en inglés. Si necesita ayuda para
+            entenderla en español, llame al (972) 325-1598 o escriba a
+            privacy@onechh.com.
+          </p>
+        ) : undefined
+      }
       lastUpdated={a.effectiveDate
         .replace("Effective date: ", "")
         .replace("Fecha de vigencia: ", "")}
@@ -754,11 +753,6 @@ export default function NoticeOfPrivacyPracticesContent() {
           <Card>
             <CardTitle>{c.s2Sub2}</CardTitle>
             <Bullets items={[...c.s2Sub2Items]} />
-          </Card>
-
-          <Card className="md:col-span-2">
-            <CardTitle>{c.s2Sub3}</CardTitle>
-            <Bullets items={[...c.s2Sub3Items]} />
           </Card>
         </div>
       </Section>

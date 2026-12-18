@@ -8,7 +8,7 @@ export const generateMetadata = pageMetadata("contact");
 const page = () => {
   return (
     <div>
-        <RequestCarePage />
+        <RequestCarePage sourcePage="/contact" />
       {/* <ContactPage /> */}
     </div>
   );

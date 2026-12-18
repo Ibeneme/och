@@ -129,7 +129,7 @@ const copy = {
     whoEyebrow: "Who we are",
     whoTitle: "A nurse-led agency with a simple job: keep people home",
     whoBody1:
-      "One Community Home Health is a DBA of JACOP Healthcare Services, Inc., based in Grand Prairie, Texas. Our care is led by a registered nurse, and it starts with a conversation about what a normal day looks like, not a form.",
+      "JACOP Healthcare Services, Inc., doing business as One Community Home Health, is based in Grand Prairie, Texas. Our care is led by a registered nurse, and it starts with a conversation about what a normal day looks like, not a form.",
     whoBody2:
       "From there we handle the parts that wear families out: confirming coverage, coordinating authorizations and paperwork, and keeping everyone who cares for the client on the same plan.",
     founderRole: "Founder, Administrator, and Director of Nursing",
@@ -202,7 +202,7 @@ const copy = {
     whoTitle:
       "Una agencia dirigida por una enfermera con una misión simple: mantener a las personas en casa",
     whoBody1:
-      "One Community Home Health es un nombre comercial (DBA) de JACOP Healthcare Services, Inc., con sede en Grand Prairie, Texas. Nuestra atención está dirigida por una enfermera registrada y comienza con una conversación sobre cómo es un día normal, no con un formulario.",
+      "JACOP Healthcare Services, Inc., haciendo negocios como One Community Home Health, tiene su sede en Grand Prairie, Texas. Nuestra atención está dirigida por una enfermera registrada y comienza con una conversación sobre cómo es un día normal, no con un formulario.",
     whoBody2:
       "A partir de ahí nos encargamos de lo que más cansa a las familias: confirmar la cobertura, coordinar autorizaciones y trámites, y mantener a todos los que cuidan al cliente con el mismo plan.",
     founderRole: "Fundadora, Administradora y Directora de Enfermería",

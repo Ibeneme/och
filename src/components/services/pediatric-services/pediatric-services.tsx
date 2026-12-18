@@ -12,6 +12,7 @@ import { useLanguage } from "@/src/context/LanguageContext";
 import { useCmsSection } from "@/src/context/CmsContext";
 import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 import content from "@/src/locales/services/pediatric-services.json";
+import { withLinks } from "@/src/components/legal/LegalDocument";
 
 const wrap = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
 const heading =
@@ -56,7 +57,7 @@ export default function PediatricServicesComp() {
                   <ArrowRight size={16} aria-hidden />
                 </Link>
                 <a
-                  href="tel:9728489174"
+                  href="tel:+19723251598,1"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-[#07162C]/20 bg-white px-7 py-3.5 text-sm font-semibold text-[#07162C] transition-colors hover:border-[#07162C]"
                 >
                   <Phone size={16} aria-hidden />
@@ -207,7 +208,10 @@ export default function PediatricServicesComp() {
               {t.familyPaidTitle}
             </h3>
             <p className="text-sm leading-relaxed text-[#07162C]/75 lg:col-span-7 sm:text-base">
-              {t.familyPaidDesc}
+              {withLinks(
+                t.familyPaidDesc,
+                "font-semibold text-[#996515] underline underline-offset-4 hover:text-[#07162C]"
+              )}
             </p>
           </div>
         </div>

@@ -277,11 +277,11 @@ export default function Scrollers(): React.JSX.Element | null {
 
             <div className="flex flex-wrap gap-3">
               <a
-                href={`tel:${site.phoneTel}`}
+                href={`tel:${site.intakePhoneTel}`}
                 className="inline-flex items-center gap-2 rounded-full border border-[#07162C] bg-[#07162C] px-6 py-3.5 text-sm font-semibold text-[#E4B95A] transition-colors hover:bg-[#0A2140] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#07162C]"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
-                {t.call} {site.phone}
+                {t.call} {site.intakePhone}
               </a>
               <Link
                 href={t.contactHref || "/contact"}

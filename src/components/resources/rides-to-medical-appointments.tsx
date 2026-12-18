@@ -512,12 +512,12 @@ export default function RidesResourcePage() {
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <a
-              href="tel:9728489174"
+              href="tel:+19723251598,1"
               className={`inline-flex items-center justify-center gap-2 rounded-full border border-[#E4B95A] bg-[#E4B95A] px-7 py-3.5 text-sm font-semibold text-[#07162C] ${focusRing}`}
             >
               <Phone size={16} aria-hidden />
               <span>
-                {lang === "es" ? "Llamar" : "Call"} (972) 848-9174
+                {lang === "es" ? "Llamar" : "Call"} (972) 325-1598, ext. 1
               </span>
             </a>
             <Link

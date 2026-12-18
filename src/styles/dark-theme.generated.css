@@ -71,7 +71,6 @@
 :where(.dark) .text-\[\#07162C\] { color: rgb(230 236 245); }
 :where(.dark) .text-\[\#07162C\]\/10 { color: rgb(230 236 245 / 0.1); }
 :where(.dark) .text-\[\#07162C\]\/20 { color: rgb(230 236 245 / 0.2); }
-:where(.dark) .text-\[\#07162C\]\/40 { color: rgb(230 236 245 / 0.4); }
 :where(.dark) .text-\[\#07162C\]\/50 { color: rgb(230 236 245 / 0.5); }
 :where(.dark) .text-\[\#07162C\]\/55 { color: rgb(230 236 245 / 0.55); }
 :where(.dark) .text-\[\#07162C\]\/60 { color: rgb(230 236 245 / 0.6); }
@@ -114,7 +113,6 @@
 :where(.dark) .bg-\[\#E4B95A\].text-\[\#07162C\]\/75 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\].text-\[\#07162C\]\/50 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\].text-\[\#07162C\]\/85 { color: #07162C; }
-:where(.dark) .bg-\[\#E4B95A\].text-\[\#07162C\]\/40 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\].text-\[\#07162C\]\/90 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\].text-\[\#07162C\]\/55 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\].text-\[\#07162C\]\/65 { color: #07162C; }
@@ -137,7 +135,6 @@
 :where(.dark) .bg-\[\#E4B95A\]\/20.text-\[\#07162C\]\/75 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/20.text-\[\#07162C\]\/50 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/20.text-\[\#07162C\]\/85 { color: #07162C; }
-:where(.dark) .bg-\[\#E4B95A\]\/20.text-\[\#07162C\]\/40 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/20.text-\[\#07162C\]\/90 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/20.text-\[\#07162C\]\/55 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/20.text-\[\#07162C\]\/65 { color: #07162C; }
@@ -160,7 +157,6 @@
 :where(.dark) .bg-\[\#E4B95A\]\/10.text-\[\#07162C\]\/75 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/10.text-\[\#07162C\]\/50 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/10.text-\[\#07162C\]\/85 { color: #07162C; }
-:where(.dark) .bg-\[\#E4B95A\]\/10.text-\[\#07162C\]\/40 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/10.text-\[\#07162C\]\/90 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/10.text-\[\#07162C\]\/55 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/10.text-\[\#07162C\]\/65 { color: #07162C; }
@@ -183,7 +179,6 @@
 :where(.dark) .bg-\[\#E4B95A\]\/60.text-\[\#07162C\]\/75 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/60.text-\[\#07162C\]\/50 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/60.text-\[\#07162C\]\/85 { color: #07162C; }
-:where(.dark) .bg-\[\#E4B95A\]\/60.text-\[\#07162C\]\/40 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/60.text-\[\#07162C\]\/90 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/60.text-\[\#07162C\]\/55 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/60.text-\[\#07162C\]\/65 { color: #07162C; }
@@ -206,7 +201,6 @@
 :where(.dark) .bg-\[\#E4B95A\]\/40.text-\[\#07162C\]\/75 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/40.text-\[\#07162C\]\/50 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/40.text-\[\#07162C\]\/85 { color: #07162C; }
-:where(.dark) .bg-\[\#E4B95A\]\/40.text-\[\#07162C\]\/40 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/40.text-\[\#07162C\]\/90 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/40.text-\[\#07162C\]\/55 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/40.text-\[\#07162C\]\/65 { color: #07162C; }
@@ -229,7 +223,6 @@
 :where(.dark) .bg-\[\#E4B95A\]\/15.text-\[\#07162C\]\/75 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/15.text-\[\#07162C\]\/50 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/15.text-\[\#07162C\]\/85 { color: #07162C; }
-:where(.dark) .bg-\[\#E4B95A\]\/15.text-\[\#07162C\]\/40 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/15.text-\[\#07162C\]\/90 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/15.text-\[\#07162C\]\/55 { color: #07162C; }
 :where(.dark) .bg-\[\#E4B95A\]\/15.text-\[\#07162C\]\/65 { color: #07162C; }
@@ -252,7 +245,6 @@
 :where(.dark) .bg-\[\#C89B3C\].text-\[\#07162C\]\/75 { color: #07162C; }
 :where(.dark) .bg-\[\#C89B3C\].text-\[\#07162C\]\/50 { color: #07162C; }
 :where(.dark) .bg-\[\#C89B3C\].text-\[\#07162C\]\/85 { color: #07162C; }
-:where(.dark) .bg-\[\#C89B3C\].text-\[\#07162C\]\/40 { color: #07162C; }
 :where(.dark) .bg-\[\#C89B3C\].text-\[\#07162C\]\/90 { color: #07162C; }
 :where(.dark) .bg-\[\#C89B3C\].text-\[\#07162C\]\/55 { color: #07162C; }
 :where(.dark) .bg-\[\#C89B3C\].text-\[\#07162C\]\/65 { color: #07162C; }
@@ -275,7 +267,6 @@
 :where(.dark) .bg-\[\#C89B3C\]\/15.text-\[\#07162C\]\/75 { color: #07162C; }
 :where(.dark) .bg-\[\#C89B3C\]\/15.text-\[\#07162C\]\/50 { color: #07162C; }
 :where(.dark) .bg-\[\#C89B3C\]\/15.text-\[\#07162C\]\/85 { color: #07162C; }
-:where(.dark) .bg-\[\#C89B3C\]\/15.text-\[\#07162C\]\/40 { color: #07162C; }
 :where(.dark) .bg-\[\#C89B3C\]\/15.text-\[\#07162C\]\/90 { color: #07162C; }
 :where(.dark) .bg-\[\#C89B3C\]\/15.text-\[\#07162C\]\/55 { color: #07162C; }
 :where(.dark) .bg-\[\#C89B3C\]\/15.text-\[\#07162C\]\/65 { color: #07162C; }
@@ -298,7 +289,6 @@
 :where(.dark) .bg-\[\#C79A3B\].text-\[\#07162C\]\/75 { color: #07162C; }
 :where(.dark) .bg-\[\#C79A3B\].text-\[\#07162C\]\/50 { color: #07162C; }
 :where(.dark) .bg-\[\#C79A3B\].text-\[\#07162C\]\/85 { color: #07162C; }
-:where(.dark) .bg-\[\#C79A3B\].text-\[\#07162C\]\/40 { color: #07162C; }
 :where(.dark) .bg-\[\#C79A3B\].text-\[\#07162C\]\/90 { color: #07162C; }
 :where(.dark) .bg-\[\#C79A3B\].text-\[\#07162C\]\/55 { color: #07162C; }
 :where(.dark) .bg-\[\#C79A3B\].text-\[\#07162C\]\/65 { color: #07162C; }
@@ -321,7 +311,6 @@
 :where(.dark) .bg-\[\#D9A93F\]\/50.text-\[\#07162C\]\/75 { color: #07162C; }
 :where(.dark) .bg-\[\#D9A93F\]\/50.text-\[\#07162C\]\/50 { color: #07162C; }
 :where(.dark) .bg-\[\#D9A93F\]\/50.text-\[\#07162C\]\/85 { color: #07162C; }
-:where(.dark) .bg-\[\#D9A93F\]\/50.text-\[\#07162C\]\/40 { color: #07162C; }
 :where(.dark) .bg-\[\#D9A93F\]\/50.text-\[\#07162C\]\/90 { color: #07162C; }
 :where(.dark) .bg-\[\#D9A93F\]\/50.text-\[\#07162C\]\/55 { color: #07162C; }
 :where(.dark) .bg-\[\#D9A93F\]\/50.text-\[\#07162C\]\/65 { color: #07162C; }
@@ -344,7 +333,6 @@
 :where(.dark) .bg-\[\#D4AF37\].text-\[\#07162C\]\/75 { color: #07162C; }
 :where(.dark) .bg-\[\#D4AF37\].text-\[\#07162C\]\/50 { color: #07162C; }
 :where(.dark) .bg-\[\#D4AF37\].text-\[\#07162C\]\/85 { color: #07162C; }
-:where(.dark) .bg-\[\#D4AF37\].text-\[\#07162C\]\/40 { color: #07162C; }
 :where(.dark) .bg-\[\#D4AF37\].text-\[\#07162C\]\/90 { color: #07162C; }
 :where(.dark) .bg-\[\#D4AF37\].text-\[\#07162C\]\/55 { color: #07162C; }
 :where(.dark) .bg-\[\#D4AF37\].text-\[\#07162C\]\/65 { color: #07162C; }

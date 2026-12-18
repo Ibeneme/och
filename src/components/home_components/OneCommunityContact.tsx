@@ -28,9 +28,9 @@ const defaultContact = {
     badge: "One Community Home Health",
     heading: "Reach a real person.",
     description:
-      "Our intake team answers referrals, scheduling questions, and general inquiries directly — every call is picked up by staff who know the DFW service area.",
+      "Our intake team answers referrals, scheduling questions, and general inquiries Monday through Friday, 9:00 a.m. to 5:00 p.m.",
     callLabel: "Call intake",
-    callNumber: "(972) 848-9174",
+    callNumber: "(972) 325-1598, ext. 1",
     faxLabel: "Fax a referral",
     faxNumber: "972-674-2923",
     emailLabel: "Email us",
@@ -46,16 +46,16 @@ const defaultContact = {
     seeAllCounties: `See all ${COUNTY_COUNT} counties we serve →`,
     teamTitle: "Join our care team",
     teamDesc:
-      "Licensed CNAs, nurses, and therapists are invited to join our rolling talent network for home health placements across the metroplex.",
+      "Certified nurse aides and home health aides are invited to join our talent network for home care assignments across the metroplex.",
     applyBtn: "Apply as a CNA",
   },
   es: {
     badge: "One Community Home Health",
     heading: "Comuníquese con una persona real.",
     description:
-      "Nuestro equipo de admisión responde directamente a referencias, preguntas de programación y consultas generales; cada llamada es atendida por personal que conoce el área de servicio de DFW.",
+      "Nuestro equipo de admisión responde a referencias, preguntas de programación y consultas generales de lunes a viernes, de 9:00 a.m. a 5:00 p.m.",
     callLabel: "Llamar a admisión",
-    callNumber: "(972) 848-9174",
+    callNumber: "(972) 325-1598, ext. 1",
     faxLabel: "Enviar referencia por fax",
     faxNumber: "972-674-2923",
     emailLabel: "Envíenos un correo electrónico",
@@ -71,7 +71,7 @@ const defaultContact = {
     seeAllCounties: `Ver los ${COUNTY_COUNT} condados que atendemos →`,
     teamTitle: "Únase a nuestro equipo de atención",
     teamDesc:
-      "Se invita a enfermeros, terapeutas y auxiliares de enfermería certificados (CNA) a unirse a nuestra red de talento para ubicaciones de salud en el hogar en todo el área metropolitana.",
+      "Se invita a auxiliares de enfermería certificados (CNA) y asistentes de salud en el hogar a unirse a nuestra red de talento para trabajos de atención en el hogar en todo el área metropolitana.",
     applyBtn: "Aplicar como CNA",
   },
 };
@@ -87,7 +87,11 @@ export default function OneCommunityContact() {
   if (!visible) return null;
 
   const fullAddress = `${site.addressStreet}, ${site.addressCity}, ${site.addressState} ${site.addressZip}`;
-  const cleanPhone = (t.callNumber || site.intakePhone).replace(/[^0-9]/g, "");
+  // "(972) 325-1598, ext. 1" -> "tel:+19723251598,1" (the comma makes the phone dial the extension)
+  const callText = t.callNumber || site.intakePhone;
+  const callDigits = callText.split(/ext/i)[0].replace(/[^0-9]/g, "").slice(-10);
+  const callExt = callText.match(/ext\.?\s*(\d+)/i)?.[1];
+  const callHref = `tel:+1${callDigits}${callExt ? `,${callExt}` : ""}`;
 
   return (
     <section
@@ -118,7 +122,7 @@ export default function OneCommunityContact() {
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <a
-            href={`tel:${cleanPhone}`}
+            href={callHref}
             className="group flex flex-col justify-between rounded-3xl border border-white/15 bg-white/5 p-7 transition-colors hover:border-[#E4B95A]"
           >
             <div className="mb-6 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E4B95A]/15 text-[#E4B95A]">
@@ -271,7 +275,7 @@ export default function OneCommunityContact() {
             </div>
 
             <Link
-              href="/careers"
+              href="/careers/cna-home-health-aide-application"
               className="group mt-8 flex w-full items-center justify-between rounded-full border border-[#E4B95A] bg-[#E4B95A] px-6 py-3.5 text-sm font-bold text-[#07162C] transition-colors hover:bg-[#EDC878]"
             >
               <span>{t.applyBtn}</span>

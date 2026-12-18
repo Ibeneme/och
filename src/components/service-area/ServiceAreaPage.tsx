@@ -26,7 +26,7 @@ const COPY = {
       "These eight counties line up with the two Texas Medicaid managed-care service areas we operate in: the Dallas service area (Collin, Dallas, Ellis, Kaufman, and Rockwall) and the Tarrant service area (Denton, Johnson, and Tarrant).",
     closeLead: "Don't see your city?",
     closeRest:
-      "— we serve the full DFW Metroplex and can confirm your address in one call.",
+      "— we serve all eight counties listed above and can confirm your address in one call.",
     callPrefix: "Call",
     request: "Request care",
     refer: "Refer a patient",
@@ -45,7 +45,7 @@ const COPY = {
       "Estos ocho condados coinciden con las dos áreas de servicio de atención administrada de Medicaid de Texas en las que operamos: el área de Dallas (Collin, Dallas, Ellis, Kaufman y Rockwall) y el área de Tarrant (Denton, Johnson y Tarrant).",
     closeLead: "¿No ve su ciudad?",
     closeRest:
-      "— atendemos todo el Metroplex de DFW y podemos confirmar su dirección en una sola llamada.",
+      "— atendemos los ocho condados mencionados arriba y podemos confirmar su dirección en una sola llamada.",
     callPrefix: "Llame al",
     request: "Solicitar atención",
     refer: "Referir a un paciente",

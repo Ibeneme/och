@@ -74,6 +74,10 @@ export default function Navbar() {
   const [headerH, setHeaderH] = useState(120);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  // Desktop dropdowns open on hover/focus (CSS). This flag force-closes them on Esc, scroll, or a click elsewhere.
+  const [menusClosed, setMenusClosed] = useState(false);
+  const desktopNavRef = useRef<HTMLDivElement>(null);
+  const quietFocusRef = useRef(false);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -133,6 +137,49 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
+    const closeMenus = (refocusTrigger: boolean) => {
+      const nav = desktopNavRef.current;
+      const active = document.activeElement as HTMLElement | null;
+      setMenusClosed(true);
+      if (!nav || !active || !nav.contains(active)) return;
+      const trigger = active
+        .closest(".group")
+        ?.querySelector<HTMLButtonElement>("[data-nav-trigger]");
+      if (refocusTrigger && trigger) {
+        quietFocusRef.current = true;
+        trigger.focus();
+      } else {
+        active.blur();
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeMenus(true);
+    };
+    const onScroll = () => closeMenus(false);
+    const onDown = (e: PointerEvent) => {
+      if (!desktopNavRef.current?.contains(e.target as Node)) closeMenus(false);
+    };
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, []);
+
+  // A trigger the visitor points at, clicks, or tabs to opens its menu again.
+  const reopenMenus = () => setMenusClosed(false);
+  const onTriggerFocus = () => {
+    if (quietFocusRef.current) {
+      quietFocusRef.current = false;
+      return;
+    }
+    setMenusClosed(false);
+  };
+
+  useEffect(() => {
     if (!langOpen) return;
     const onDown = (e: PointerEvent) => {
       const target = e.target as HTMLElement;
@@ -154,8 +201,11 @@ export default function Navbar() {
   const defaultNavCopy = {
     en: {
       banner:
-        "JACOP Healthcare Services, Inc., doing business as One Community Home Health. Serving Clients Since 2010",
+        "JACOP Healthcare Services, Inc., doing business as One Community Home Health",
       referPatient: "Refer a patient",
+      topCall: "Call",
+      topCallExt: "· Ext. 1 for new clients & referrals",
+      topCallExtShort: ", ext. 1",
       newPatients: "New clients & referrals:",
       newPatientsShort: "New clients:",
       mainOffice: "Main office:",
@@ -199,8 +249,11 @@ export default function Navbar() {
     },
     es: {
       banner:
-        "JACOP Healthcare Services, Inc., haciendo negocios como One Community Home Health. Sirviendo a clientes desde 2010",
+        "JACOP Healthcare Services, Inc., haciendo negocios como One Community Home Health",
       referPatient: "Referir a un paciente",
+      topCall: "Llame al",
+      topCallExt: "· Ext. 1 para clientes nuevos y referencias",
+      topCallExtShort: ", ext. 1",
       newPatients: "Clientes nuevos y referencias:",
       newPatientsShort: "Clientes nuevos:",
       mainOffice: "Oficina principal:",
@@ -219,7 +272,7 @@ export default function Navbar() {
       countySuffix: "Condado",
       resources: "Recursos",
       requestCare: "Solicitar atención",
-      evvHelp: "Ayuda de Reloj EVV",
+      evvHelp: "Ayuda con EVV",
       inHomeCare: "Cuidado en casa",
       clinicalCareTitle: "Opciones integrales de atención",
       clinicalCareDesc:
@@ -246,17 +299,6 @@ export default function Navbar() {
   const { data: t } = useCmsSection("global-navbar", "navbar", defaultNavCopy);
 
   const skilledServices = [
-    {
-      href: "/services/pediatric-services",
-      label:
-        language === "en"
-          ? "Pediatric Home Care"
-          : "Cuidado Pediátrico en el Hogar",
-      desc:
-        language === "en"
-          ? "Specialized pediatric nursing and respite care"
-          : "Enfermería pediátrica y cuidado de relevo",
-    },
     {
       href: "/services/skilled-nursing",
       label: language === "en" ? "Skilled Nursing" : "Enfermería Especializada",
@@ -319,7 +361,7 @@ export default function Navbar() {
       label:
         language === "en"
           ? "Get Paid to Care for a Loved One"
-          : "Gane dinero por cuidar a un ser querido",
+          : "Reciba un pago por cuidar a un ser querido",
       desc:
         language === "en"
           ? "Texas Medicaid family caregiver program"
@@ -359,6 +401,17 @@ export default function Navbar() {
         language === "en"
           ? "Assistance with routine household tasks"
           : "Asistencia con tareas domésticas rutinarias",
+    },
+    {
+      href: "/services/pediatric-services",
+      label:
+        language === "en"
+          ? "Pediatric Home Care"
+          : "Cuidado Pediátrico en el Hogar",
+      desc:
+        language === "en"
+          ? "Specialized pediatric nursing and respite care"
+          : "Enfermería pediátrica y cuidado de relevo",
     },
     {
       href: "/services/adults-with-disabilities",
@@ -467,7 +520,7 @@ export default function Navbar() {
   const resourceLinks = [
     {
       href: "/employee-resources/evv",
-      label: language === "en" ? "EVV Clock-In Help" : "Ayuda de Reloj EVV",
+      label: language === "en" ? "EVV Clock-In Help" : "Ayuda con EVV",
       icon: Clock,
       desc:
         language === "en"
@@ -647,36 +700,17 @@ export default function Navbar() {
             </Link>
 
             <div className="flex min-w-0 flex-wrap items-center justify-center gap-x-3 gap-y-1 md:justify-start">
-              <span className="inline-flex items-center gap-1">
-                <span className="font-medium text-white/60">
-                  <span className="hidden sm:inline">{t.newPatients}</span>
-                  <span className="sm:hidden">{t.newPatientsShort}</span>
-                </span>
-                <a
-                  href="tel:9728489174"
-                  className="whitespace-nowrap font-bold text-[#E4B95A] hover:underline"
-                >
-                  (972) 848-9174
-                </a>
-              </span>
-              <span
-                className="hidden text-white/30 sm:inline"
-                aria-hidden="true"
+              <a
+                href="tel:+19723251598,1"
+                className="group text-center font-medium text-white/80 md:text-left"
               >
-                |
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <span className="font-medium text-white/60">
-                  <span className="hidden sm:inline">{t.mainOffice}</span>
-                  <span className="sm:hidden">{t.mainOfficeShort}</span>
-                </span>
-                <a
-                  href="tel:9723251598"
-                  className="whitespace-nowrap font-semibold text-white hover:underline"
-                >
+                {t.topCall}{" "}
+                <span className="whitespace-nowrap font-bold text-[#E4B95A] group-hover:underline">
                   (972) 325-1598
-                </a>
-              </span>
+                </span>
+                <span className="hidden sm:inline">{" "}{t.topCallExt}</span>
+                <span className="sm:hidden">{t.topCallExtShort}</span>
+              </a>
             </div>
           </div>
         </div>
@@ -713,7 +747,10 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop links */}
-          <div className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex 2xl:gap-1">
+          <div
+            ref={desktopNavRef}
+            className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex 2xl:gap-1"
+          >
             <Link href="/" className={desktopLink}>
               {t.home}
             </Link>
@@ -722,6 +759,10 @@ export default function Navbar() {
             <div className="group">
               <button
                 type="button"
+                data-nav-trigger
+                onPointerEnter={reopenMenus}
+                onClick={reopenMenus}
+                onFocus={onTriggerFocus}
                 className={`flex cursor-pointer items-center gap-1.5 ${desktopLink}`}
               >
                 <span>{t.services}</span>
@@ -732,7 +773,7 @@ export default function Navbar() {
               </button>
 
               <div
-                className={`absolute left-1/2 top-full z-[60] -mt-2 w-[min(920px,calc(100vw-2rem))] -translate-x-1/2 pt-3 ${reveal}`}
+                className={`absolute left-1/2 top-full z-[60] -mt-2 w-[min(920px,calc(100vw-2rem))] -translate-x-1/2 pt-3 ${reveal} ${menusClosed ? "invisible! opacity-0! pointer-events-none!" : ""}`}
               >
                 <div className="grid max-h-[calc(100dvh-10rem)] w-full grid-cols-12 overflow-y-auto overscroll-contain rounded-3xl border border-[#07162C]/10 bg-white p-2 shadow-2xl shadow-[#07162C]/10">
                   <div className="col-span-3 flex min-w-0 flex-col justify-between rounded-2xl border border-[#07162C]/10 bg-[#E9EAE5] p-6">
@@ -838,6 +879,10 @@ export default function Navbar() {
             <div className="group relative">
               <button
                 type="button"
+                data-nav-trigger
+                onPointerEnter={reopenMenus}
+                onClick={reopenMenus}
+                onFocus={onTriggerFocus}
                 className={`flex cursor-pointer items-center gap-1.5 ${desktopLink}`}
               >
                 <span>{t.about}</span>
@@ -848,7 +893,7 @@ export default function Navbar() {
               </button>
 
               <div
-                className={`absolute left-0 top-full z-[60] w-[min(560px,calc(100vw-2rem))] pt-3 ${reveal}`}
+                className={`absolute left-0 top-full z-[60] w-[min(560px,calc(100vw-2rem))] pt-3 ${reveal} ${menusClosed ? "invisible! opacity-0! pointer-events-none!" : ""}`}
               >
                 <div className="grid max-h-[calc(100dvh-10rem)] w-full grid-cols-12 overflow-y-auto overscroll-contain rounded-3xl border border-[#07162C]/10 bg-white p-2 shadow-2xl shadow-[#07162C]/10">
                   <div className="col-span-4 flex min-w-0 flex-col justify-between rounded-2xl border border-[#07162C]/10 bg-[#E9EAE5] p-5">
@@ -909,6 +954,10 @@ export default function Navbar() {
             <div className="group relative">
               <button
                 type="button"
+                data-nav-trigger
+                onPointerEnter={reopenMenus}
+                onClick={reopenMenus}
+                onFocus={onTriggerFocus}
                 className={`flex cursor-pointer items-center gap-1.5 ${desktopLink}`}
               >
                 <span>{t.serviceArea}</span>
@@ -919,7 +968,7 @@ export default function Navbar() {
               </button>
 
               <div
-                className={`absolute left-1/2 top-full z-[60] w-[min(600px,calc(100vw-2rem))] -translate-x-1/2 pt-3 ${reveal}`}
+                className={`absolute left-1/2 top-full z-[60] w-[min(600px,calc(100vw-2rem))] -translate-x-1/2 pt-3 ${reveal} ${menusClosed ? "invisible! opacity-0! pointer-events-none!" : ""}`}
               >
                 <div className="grid max-h-[calc(100dvh-10rem)] w-full grid-cols-12 overflow-y-auto overscroll-contain rounded-3xl border border-[#07162C]/10 bg-white p-2 shadow-2xl shadow-[#07162C]/10">
                   <div className="col-span-4 flex min-w-0 flex-col justify-between rounded-2xl border border-[#07162C]/10 bg-[#E9EAE5] p-5">
@@ -981,6 +1030,10 @@ export default function Navbar() {
             <div className="group relative">
               <button
                 type="button"
+                data-nav-trigger
+                onPointerEnter={reopenMenus}
+                onClick={reopenMenus}
+                onFocus={onTriggerFocus}
                 className={`flex cursor-pointer items-center gap-1.5 ${desktopLink}`}
               >
                 <span>{t.resources}</span>
@@ -991,7 +1044,7 @@ export default function Navbar() {
               </button>
 
               <div
-                className={`absolute right-0 top-full z-[60] w-[min(560px,calc(100vw-2rem))] pt-3 ${reveal}`}
+                className={`absolute right-0 top-full z-[60] w-[min(560px,calc(100vw-2rem))] pt-3 ${reveal} ${menusClosed ? "invisible! opacity-0! pointer-events-none!" : ""}`}
               >
                 <div className="grid max-h-[calc(100dvh-10rem)] w-full grid-cols-12 overflow-y-auto overscroll-contain rounded-3xl border border-[#07162C]/10 bg-white p-2 shadow-2xl shadow-[#07162C]/10">
                   <div className="col-span-4 flex min-w-0 flex-col justify-between rounded-2xl border border-[#07162C]/10 bg-[#E9EAE5] p-5">
@@ -1315,10 +1368,10 @@ export default function Navbar() {
                     {t.newPatients}{" "}
                   </span>
                   <a
-                    href="tel:9728489174"
+                    href="tel:+19723251598,1"
                     className="whitespace-nowrap font-bold text-[#07162C]"
                   >
-                    (972) 848-9174
+                    (972) 325-1598, ext. 1
                   </a>
                 </div>
                 <div className="break-words">

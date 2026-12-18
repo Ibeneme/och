@@ -23,13 +23,6 @@ export default function AidAndAttendancePage() {
   const { language } = useLanguage();
   const { data: t } = useCmsSection("services/veteran-care/aid-and-attendance", "main", content);
 
-  const ratesTable = [
-    { label: t.rateVeteranNoDep, amount: "$29,093" },
-    { label: t.rateVeteranDep, amount: "$34,488" },
-    { label: t.rateTwoVeterans, amount: "$46,143" },
-    { label: t.rateSurvivingSpouse, amount: "$18,697" },
-  ];
-
   return (
     <main data-cms-section="services/veteran-care/aid-and-attendance.main" className="min-h-screen bg-[#F4F4F2] pb-24 pt-14 text-[#07162C] sm:pt-20 lg:pb-28">
       {/* ===== Hero Section ===== */}
@@ -60,11 +53,11 @@ export default function AidAndAttendancePage() {
                   <ArrowRight size={16} />
                 </Link>
                 <a
-                  href="tel:9728489174"
+                  href="tel:+19723251598,1"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-[#07162C]/20 bg-white px-7 py-3.5 text-sm font-semibold text-[#07162C] transition-colors hover:border-[#07162C]"
                 >
                   <Phone size={16} />
-                  <span>Call (972) 848-9174</span>
+                  <span>{t.callBtn}</span>
                 </a>
               </div>
             </div>
@@ -82,8 +75,7 @@ export default function AidAndAttendancePage() {
                 </p>
                 <div className="mt-4 border-t border-[#07162C]/10 pt-4">
                   <p className="text-xs font-medium text-[#07162C]/60">
-                    Net worth limit ($163,699 limit through Nov 30, 2026). Home
-                    & car excluded.
+                    {t.netWorthNote}
                   </p>
                 </div>
               </div>
@@ -169,47 +161,41 @@ export default function AidAndAttendancePage() {
           <div className={card}>
             <div className="space-y-3">
               <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#996515]">
-                {t.ratesTag}
+                {t.currentRatesTag}
               </span>
               <h2 className={`${heading} text-2xl sm:text-3xl font-medium`}>
-                {t.ratesTitle}
+                {t.currentRatesTitle}
               </h2>
               <p className="text-xs sm:text-sm text-[#07162C]/70">
-                {t.ratesSubtitle}{" "}
-                <a
-                  href="https://www.va.gov/pension/veterans-pension-rates/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-[#07162C] underline hover:text-[#996515]"
-                >
-                  va.gov/pension/veterans-pension-rates/
-                  <ExternalLink size={12} />
-                </a>
+                {t.currentRatesText}
               </p>
             </div>
 
-            <div className="my-6 divide-y divide-[#07162C]/10 border-y border-[#07162C]/10">
-              {ratesTable.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-4"
-                >
-                  <span className="text-sm font-semibold text-[#07162C]">
+            <ul className="my-6 divide-y divide-[#07162C]/10 border-y border-[#07162C]/10">
+              {[
+                { href: "https://www.va.gov/pension/veterans-pension-rates/", label: t.currentRatesVeteransLink },
+                { href: "https://www.va.gov/pension/survivors-pension-rates/", label: t.currentRatesSurvivorsLink },
+              ].map((item) => (
+                <li key={item.href} className="py-4">
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#07162C] underline underline-offset-4 hover:text-[#996515]"
+                  >
                     {item.label}
-                  </span>
-                  <span className="ohh-serif text-lg font-medium text-[#996515]">
-                    {item.amount}
-                  </span>
-                </div>
+                    <ExternalLink size={12} aria-hidden="true" />
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
 
             <div className="flex items-start gap-3 rounded-2xl bg-[#E9EAE5] p-4 text-xs text-[#07162C]/75">
               <AlertCircle
                 size={16}
                 className="mt-0.5 shrink-0 text-[#996515]"
               />
-              <p>{t.ratesDisclaimer}</p>
+              <p>{t.currentRatesNote}</p>
             </div>
           </div>
         </div>
@@ -307,17 +293,17 @@ export default function AidAndAttendancePage() {
             </div>
             <div className="relative z-10 flex flex-col sm:flex-row gap-4 shrink-0">
               <a
-                href="tel:9728489174"
+                href="tel:+19723251598,1"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E4B95A] bg-[#E4B95A] px-7 py-3.5 text-sm font-semibold text-[#07162C] transition-colors hover:bg-[#EDC878]"
               >
                 <Phone size={16} />
-                <span>Call (972) 848-9174</span>
+                <span>{t.callBtn}</span>
               </a>
               <Link
                 href="/request-care"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:border-[#E4B95A] hover:text-[#E4B95A]"
               >
-                <span>Request care</span>
+                <span>{t.requestCareBtn}</span>
                 <ArrowRight size={16} />
               </Link>
             </div>

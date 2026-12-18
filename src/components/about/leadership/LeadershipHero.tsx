@@ -136,6 +136,8 @@ export default function LeadershipHero() {
   const lang: "en" | "es" = language === "es" ? "es" : "en";
   const { data: t } = useCmsSection("about-us/leadership", "leadership", content);
   const c = copy[lang];
+  // Spanish for the lines listed in the edits (item 65).
+  const es = (en: string, spanish: string) => (lang === "es" ? spanish : en);
 
   return (
     <main data-cms-section="about-us/leadership.leadership" className="min-h-screen bg-[#F4F4F2] text-base leading-relaxed text-[#07162C]/80">
@@ -144,18 +146,22 @@ export default function LeadershipHero() {
         <div className="mx-auto max-w-3xl">
           <Pill label={t.eyebrow} />
           <h1 className={`${heading} mt-6 text-4xl sm:text-5xl lg:text-6xl`}>
-            Founder & Clinical Leadership
+            {es("Founder & Clinical Leadership", "Fundadora y liderazgo clínico")}
           </h1>
           <p className="mt-4 text-xl font-medium text-[#07162C]">
             Angela Ananti, BSN, RN
           </p>
           <p className="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-[#996515]">
-            Founder, Administrator, and Director of Nursing
+            {es(
+              "Founder, Administrator, and Director of Nursing",
+              "Fundadora, administradora y directora de enfermería"
+            )}
           </p>
           <p className="mx-auto mt-4 max-w-xl text-sm text-[#07162C]/70 sm:text-base">
-            Angela Ananti, BSN, RN, has practiced nursing since 2003. She brings
-            high standards for clinical accountability and client dignity to
-            families across the Dallas–Fort Worth Metroplex.
+            {es(
+              "Angela Ananti, BSN, RN, has practiced nursing since 2003. She brings high standards for clinical accountability and client dignity to families across the Dallas–Fort Worth Metroplex.",
+              "Angela Ananti, BSN, RN, ejerce la enfermería desde 2003. Aporta altos estándares de responsabilidad clínica y respeto por la dignidad del cliente a las familias de todo el Metroplex de Dallas–Fort Worth."
+            )}
           </p>
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
@@ -164,13 +170,15 @@ export default function LeadershipHero() {
               className={`inline-flex items-center justify-center gap-2 rounded-full border border-[#07162C] bg-[#07162C] px-7 py-3.5 text-sm font-semibold text-[#E4B95A] ${focusRing}`}
             >
               <Phone size={16} aria-hidden />
-              <span>Call Our Team: {MAIN_PHONE}</span>
+              <span>
+                {es("Call Our Team:", "Llame a nuestro equipo:")} {MAIN_PHONE}
+              </span>
             </a>
             <Link
               href="/referrals"
               className={`inline-flex items-center justify-center gap-2 rounded-full border border-[#07162C]/20 bg-white px-7 py-3.5 text-sm font-semibold text-[#07162C] ${focusRing}`}
             >
-              <span>Refer a Patient</span>
+              <span>{es("Refer a Patient", "Referir a un paciente")}</span>
               <ArrowRight size={16} aria-hidden />
             </Link>
           </div>

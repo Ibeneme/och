@@ -3,7 +3,8 @@
 import { useEffect } from "react";
 import { Phone } from "lucide-react";
 import { useLanguage } from "@/src/context/LanguageContext";
-import { useCmsSection, useSiteForms } from "@/src/context/CmsContext";
+import { useCmsSection, useSiteForms, useSiteIdentity } from "@/src/context/CmsContext";
+import FormSecurityNote from "@/src/components/FormSecurityNote";
 import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 
 /* Restyled Request Care page featuring the HIPAA Jotform embed.
@@ -37,15 +38,23 @@ function Pill({ n, label }: { n?: string | number; label: string }) {
   );
 }
 
-export default function RequestCarePage() {
+/** Also used for /contact, which passes sourcePage="/contact" so the two pages' submissions can be told apart. */
+export default function RequestCarePage({
+  sourcePage = "/request-care",
+}: {
+  sourcePage?: string;
+}) {
   const { language } = useLanguage();
+  const site = useSiteIdentity();
+  const isContact = sourcePage === "/contact";
+  const fullAddress = `${site.addressStreet}, ${site.addressCity}, ${site.addressState} ${site.addressZip}`;
   const forms = useSiteForms();
   const requestFormUrl =
     forms.requestCareFormUrl || "https://form.jotform.com/262855342857165";
   const requestFormHeight = forms.requestCareFormHeight || "690px";
   const requestFormSrc = requestFormUrl.includes("source_page=")
     ? requestFormUrl
-    : `${requestFormUrl}${requestFormUrl.includes("?") ? "&" : "?"}source_page=/request-care`;
+    : `${requestFormUrl}${requestFormUrl.includes("?") ? "&" : "?"}source_page=${sourcePage}`;
 
   // Load Jotform embed script dynamically & handle privacy-safe submission analytics events
   useEffect(() => {
@@ -181,15 +190,64 @@ export default function RequestCarePage() {
               <div>
                 <p className="text-sm text-white/75">{t.needNow}</p>
                 <a
-                  href="tel:+19728489174"
+                  href="tel:+19723251598,1"
                   className={`mt-1 inline-block rounded-sm text-2xl font-semibold text-[#E4B95A] ${focusGold}`}
                 >
-                  (972) 848-9174
+                  (972) 325-1598, ext. 1
                 </a>
                 <p className="mt-1 text-xs text-white/70">{t.hours}</p>
               </div>
             </div>
           </div>
+
+          {isContact && (
+            <div className="mt-4 rounded-3xl border border-[#07162C]/10 bg-white p-6 sm:p-8">
+              <h2 className={`${heading} text-2xl sm:text-3xl`}>
+                {language === "es" ? "Nuestra oficina" : "Our office"}
+              </h2>
+              <div className="mt-4 space-y-2 text-sm leading-relaxed text-[#07162C]/80">
+                <p>
+                  {language === "es"
+                    ? "3560 Quannah Drive, Grand Prairie, TX 75052. Visitas solo con cita previa."
+                    : "3560 Quannah Drive, Grand Prairie, TX 75052. Visits by appointment only."}{" "}
+                  <a
+                    href={`https://maps.google.com/?q=${encodeURIComponent(fullAddress)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`rounded-sm font-semibold text-[#996515] underline underline-offset-4 ${focusGold}`}
+                  >
+                    {language === "es" ? "Cómo llegar" : "Get directions"}
+                  </a>
+                </p>
+                <p>
+                  {language === "es" ? "Teléfono: " : "Phone: "}
+                  <a href="tel:+19723251598" className={`rounded-sm font-semibold text-[#07162C] underline underline-offset-4 ${focusGold}`}>
+                    (972) 325-1598
+                  </a>
+                  {language === "es"
+                    ? " — Ext. 1 Admisión y referencias · Ext. 2 Servicios al cliente (24 horas) · Ext. 3 Empleos · Ext. 4 Recursos humanos"
+                    : " — Ext. 1 Intake & referrals · Ext. 2 Client services (24 hours) · Ext. 3 Careers · Ext. 4 Human resources"}
+                </p>
+                <p>Fax: 972-674-2923</p>
+                <p>
+                  {language === "es" ? "Correo electrónico: " : "Email: "}
+                  <a href="mailto:info@onechh.com" className={`rounded-sm font-semibold text-[#07162C] underline underline-offset-4 ${focusGold}`}>
+                    info@onechh.com
+                  </a>
+                </p>
+                <p>
+                  {language === "es"
+                    ? "Horario de oficina: de lunes a viernes, de 9:00 a.m. a 5:00 p.m."
+                    : "Office hours: Monday through Friday, 9:00 a.m. to 5:00 p.m."}
+                </p>
+                <p>
+                  {language === "es"
+                    ? "Para solicitudes de expedientes, verificación de empleo u otras preguntas generales, llame al (972) 325-1598 o escriba a info@onechh.com."
+                    : "For records requests, employment verification, or other general questions, call (972) 325-1598 or email info@onechh.com."}
+                </p>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -212,6 +270,7 @@ export default function RequestCarePage() {
             }}
             scrolling="no"
           />
+          <FormSecurityNote />
         </div>
       </section>
       <CmsCustomSections pageSlug="request-care" />

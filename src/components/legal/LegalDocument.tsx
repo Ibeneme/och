@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "@/src/components/LocaleLink";
 
 export type TocItem = { id: string; label: string };
 
@@ -13,6 +14,8 @@ export default function LegalDocument({
   identity,
   actions,
   lang,
+  titleLang,
+  notice,
   lastUpdatedLabel = "Last updated:",
   contentsLabel = "Contents",
   children,
@@ -24,6 +27,10 @@ export default function LegalDocument({
   identity?: ReactNode;
   actions?: ReactNode;
   lang?: "en" | "es";
+  /** Language of the heading when it differs from the page text. */
+  titleLang?: "en" | "es";
+  /** Short note shown above everything else (e.g. "this page is in English"). */
+  notice?: ReactNode;
   lastUpdatedLabel?: string;
   contentsLabel?: string;
   children: ReactNode;
@@ -33,6 +40,15 @@ export default function LegalDocument({
       lang={lang}
       className="min-h-screen overflow-x-hidden bg-[#F4F4F2] text-[#07162C] antialiased selection:bg-[#E4B95A]/30 selection:text-[#07162C]"
     >
+      {notice && (
+        <div
+          role="note"
+          className="border-b border-[#E4B95A] bg-[#F6EBD2] px-4 py-4 text-center text-sm font-medium leading-relaxed text-[#07162C] sm:px-6 sm:text-base"
+        >
+          {notice}
+        </div>
+      )}
+
       {/* Header */}
       <header className="relative bg-[#07162C] text-white">
         <div className="mx-auto w-full max-w-6xl px-4 pb-12 pt-14 sm:px-6 sm:pb-16 sm:pt-20 lg:px-8 lg:pb-20">
@@ -42,7 +58,10 @@ export default function LegalDocument({
             </div>
           )}
 
-          <h1 className="ohh-serif max-w-3xl text-balance break-words text-3xl font-light leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h1
+            lang={titleLang}
+            className="ohh-serif max-w-3xl text-balance break-words text-3xl font-light leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl"
+          >
             {title}
           </h1>
 
@@ -220,3 +239,17 @@ export const Pending = ({ what }: { what: string }) => (
     PASTE VERBATIM: {what}
   </p>
 );
+
+/** Turns "[words](/path)" inside a text string into a real link. */
+export function withLinks(text: string, className?: string): ReactNode[] {
+  return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part, i) => {
+    const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    return m ? (
+      <Link key={i} href={m[2]} className={className}>
+        {m[1]}
+      </Link>
+    ) : (
+      part
+    );
+  });
+}

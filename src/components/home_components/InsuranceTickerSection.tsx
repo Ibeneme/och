@@ -19,7 +19,7 @@ const defaultTicker = {
     ],
   },
   es: {
-    heading: "Seguros y formas de pago que aceptamos",
+    heading: "Seguros y pagos que aceptamos",
     items: [
       "Medicare",
       "Texas Medicaid",

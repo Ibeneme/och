@@ -116,8 +116,8 @@ export function buildMetadata({
       images: [
         {
           url: OG_IMAGE,
-          width: 1200,
-          height: 630,
+          width: 2000,
+          height: 2000,
           alt: `${SITE_NAME} ${locale === "es" ? "vista previa" : "preview"}`,
         },
       ],

@@ -7,7 +7,7 @@
       "aidAndAttendancePrompt": "Looking for help paying for care? Learn about VA Aid and Attendance benefits",
       "requestCare": "Request veteran care",
       "cardTitle": "VA coordination",
-      "cardDesc": "Seamless clinical alignment with VA physicians and dedicated case managers.",
+      "cardDesc": "Coordination with VA Community Care and your VA care team.",
       "overviewTag": "Respect & excellence",
       "overviewTitle": "Dedicated care for veterans and their families",
       "overviewDesc": "We understand the unique needs of those who have served. Our team delivers high-quality clinical nursing, therapy, and personal care while coordinating closely with VA physicians and case managers.",
@@ -38,10 +38,6 @@
           "desc": "Guidance and administrative support navigating the necessary VA referral steps."
         },
         {
-          "title": "Respectful, Experienced Team",
-          "desc": "Caregivers trained to understand the unique experiences and needs of those who have served."
-        },
-        {
           "title": "Chronic Condition Management",
           "desc": "Ongoing monitoring and support for service-related and age-related health conditions."
         },
@@ -65,7 +61,7 @@
       "aidAndAttendancePrompt": "¿Busca ayuda para pagar el cuidado? Conozca los beneficios de VA Aid and Attendance",
       "requestCare": "Solicitar atención para veteranos",
       "cardTitle": "Coordinación con VA",
-      "cardDesc": "Alineación clínica fluida con médicos de VA y administradores de casos dedicados.",
+      "cardDesc": "Coordinación con VA Community Care y su equipo de atención del VA.",
       "overviewTag": "Respeto y excelencia",
       "overviewTitle": "Atención dedicada para veteranos y sus familias",
       "overviewDesc": "Entendemos las necesidades únicas de quienes han servido. Nuestro equipo ofrece enfermería clínica, terapia y cuidado personal de alta calidad coordinados estrechamente con la VA.",
@@ -94,10 +90,6 @@
         {
           "title": "Proceso de Referencia y Autorización",
           "desc": "Orientación y apoyo administrativo para navegar los pasos necesarios de referencia de VA."
-        },
-        {
-          "title": "Equipo Respetuoso y Experimentado",
-          "desc": "Cuidadores capacitados para comprender las experiencias únicas de quienes han servido."
         },
         {
           "title": "Manejo de Condiciones Crónicas",

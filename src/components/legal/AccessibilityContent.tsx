@@ -105,7 +105,7 @@ export default function AccessibilityContent({ lastUpdated }: { lastUpdated: str
         <p>{c.feedback}</p>
         <address className="space-y-1 not-italic">
           <p>
-            {c.call} <a href="tel:9723251598" className={link}>972-325-1598</a>
+            {c.call} <a href="tel:9723251598" className={link}>(972) 325-1598</a>
             {c.callRest}
           </p>
           <p>

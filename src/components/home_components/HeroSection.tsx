@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "@/src/components/LocaleLink";
-import { Phone, ArrowRight } from "lucide-react";
+import { Phone, ArrowRight, Pause, Play } from "lucide-react";
 import { useCmsSection } from "@/src/context/CmsContext";
 
 const defaultHero = {
@@ -17,10 +17,12 @@ const defaultHero = {
     requestCareHref: "/request-care",
     referPatient: "Refer a Patient",
     referPatientHref: "/referrals",
-    phoneLabel: "(972) 848-9174",
-    phoneHref: "tel:9728489174",
+    phoneLabel: "(972) 325-1598, ext. 1",
+    phoneHref: "tel:+19723251598,1",
     posterImage: "/assets/hero-poster.jpg",
     videoUrl: "/assets/hero.mp4",
+    pauseVideo: "Pause video",
+    playVideo: "Play video",
   },
   es: {
     badge: "AHORA SE ACEPTAN REFERENCIAS · DFW METROPLEX",
@@ -33,15 +35,20 @@ const defaultHero = {
     requestCareHref: "/request-care",
     referPatient: "Referir a un Paciente",
     referPatientHref: "/referrals",
-    phoneLabel: "(972) 848-9174",
-    phoneHref: "tel:9728489174",
+    phoneLabel: "(972) 325-1598, ext. 1",
+    phoneHref: "tel:+19723251598,1",
     posterImage: "/assets/hero-poster.jpg",
     videoUrl: "/assets/hero.mp4",
+    pauseVideo: "Pausar video",
+    playVideo: "Reproducir video",
   },
 };
 
 export default function HeroSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  // Once the visitor pauses the video, the auto-play retries below leave it paused.
+  const userPausedRef = useRef(false);
+  const [isPaused, setIsPaused] = useState(true);
   const { data: t, visible, sectionKey } = useCmsSection(
     "home",
     "hero",
@@ -64,6 +71,7 @@ export default function HeroSection() {
     if (!v) return;
 
     const attemptPlay = async () => {
+      if (userPausedRef.current) return;
       try {
         v.muted = true;
         await v.play();
@@ -71,6 +79,11 @@ export default function HeroSection() {
         // autoplay blocked – poster background is already visible
       }
     };
+
+    const syncPlaying = () => setIsPaused(v.paused);
+    v.addEventListener("play", syncPlaying);
+    v.addEventListener("pause", syncPlaying);
+    syncPlaying();
 
     v.addEventListener("canplay", attemptPlay, { once: true });
     if (v.readyState >= 2) attemptPlay();
@@ -93,11 +106,25 @@ export default function HeroSection() {
     document.addEventListener("visibilitychange", onVis);
 
     return () => {
+      v.removeEventListener("play", syncPlaying);
+      v.removeEventListener("pause", syncPlaying);
       window.removeEventListener("touchstart", onInteract);
       window.removeEventListener("scroll", onInteract);
       document.removeEventListener("visibilitychange", onVis);
     };
   }, []);
+
+  const toggleVideo = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      userPausedRef.current = false;
+      v.play().catch(() => {});
+    } else {
+      userPausedRef.current = true;
+      v.pause();
+    }
+  };
 
   if (!visible) return null;
 
@@ -167,14 +194,29 @@ export default function HeroSection() {
               {t.referPatient}
             </Link>
             <a
-              href={t.phoneHref || "tel:9728489174"}
+              href={t.phoneHref || "tel:+19723251598,1"}
               className="inline-flex items-center gap-2 text-[14.5px] font-semibold text-white/85 px-3 py-3.5 hover:text-white transition-colors"
             >
-              <Phone size={15} /> {t.phoneLabel || "(972) 848-9174"}
+              <Phone size={15} /> {t.phoneLabel || "(972) 325-1598, ext. 1"}
             </a>
           </div>
         </div>
       </div>
+
+      {t.videoUrl && (
+        <button
+          type="button"
+          onClick={toggleVideo}
+          className="absolute bottom-4 right-4 z-20 inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/40 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-sm transition-colors hover:bg-black/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E4B95A] sm:bottom-6 sm:right-6"
+        >
+          {isPaused ? (
+            <Play size={14} aria-hidden="true" />
+          ) : (
+            <Pause size={14} aria-hidden="true" />
+          )}
+          <span>{isPaused ? t.playVideo : t.pauseVideo}</span>
+        </button>
+      )}
     </section>
   );
 }

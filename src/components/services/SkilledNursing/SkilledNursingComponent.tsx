@@ -77,7 +77,7 @@ export default function SkilledNursingComponent() {
                   <ArrowRight size={16} />
                 </Link>
                 <a
-                  href="tel:9723251598"
+                  href="tel:+19723251598,1"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-[#07162C]/20 bg-white px-7 py-3.5 text-sm font-semibold text-[#07162C] transition-colors hover:border-[#07162C]"
                 >
                   <Phone size={16} />
@@ -103,9 +103,6 @@ export default function SkilledNursingComponent() {
                       <ShieldCheck size={20} />
                     </div>
                     <div>
-                      <h3 className={`${heading} text-lg font-medium`}>
-                        {t.cardTitle}
-                      </h3>
                       <p className="text-xs font-bold uppercase tracking-wider text-[#996515]">
                         {t.cardSub}
                       </p>
@@ -132,14 +129,6 @@ export default function SkilledNursingComponent() {
                   alt="Compassionate home healthcare nurse smiling with a senior client"
                   className="h-[380px] w-full rounded-2xl object-cover transition-transform duration-700 hover:scale-105"
                 />
-              </div>
-              <div className="absolute -bottom-6 -right-6 hidden sm:flex flex-col gap-1 rounded-3xl bg-[#07162C] p-6 max-w-[220px] text-white shadow-xl">
-                <span className="ohh-serif text-3xl font-light text-[#E4B95A]">
-                  10+
-                </span>
-                <span className="text-xs leading-relaxed text-white/70">
-                  Years of dependable, dedicated home health service excellence.
-                </span>
               </div>
             </div>
 
@@ -268,7 +257,7 @@ export default function SkilledNursingComponent() {
             </div>
             <div className="relative z-10 flex flex-col sm:flex-row gap-4 shrink-0">
               <a
-                href="tel:9723251598"
+                href="tel:+19723251598,1"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E4B95A] bg-[#E4B95A] px-7 py-3.5 text-sm font-semibold text-[#07162C] transition-colors hover:bg-[#EDC878]"
               >
                 <Phone size={16} />

@@ -16,7 +16,6 @@ import { useLanguage } from "@/src/context/LanguageContext";
 import { useCmsSection } from "@/src/context/CmsContext";
 import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 import content from "@/src/locales/services/adults-with-disabilities.json";
-import { siteConfig } from "@/src/constants/siteConfig";
 
 const wrap = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
 const heading =
@@ -59,11 +58,11 @@ export default function AdultsWithDisabilitiesComp() {
 
               <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
                 <a
-                  href={`tel:${siteConfig.contact.phoneTel}`}
+                  href="tel:+19723251598,1"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-[#07162C] bg-[#07162C] px-7 py-3.5 text-sm font-semibold text-[#E4B95A] transition-colors hover:bg-[#0A2140]"
                 >
                   <Phone size={16} />
-                  <span>Call {siteConfig.contact.phone}</span>
+                  <span>Call (972) 325-1598, ext. 1</span>
                 </a>
                 <Link
                   href="/request-care"
@@ -95,6 +94,26 @@ export default function AdultsWithDisabilitiesComp() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== Personal attendant services ===== */}
+      <section className="py-12">
+        <div className={wrap}>
+          <div className={`${card} space-y-4`}>
+            <h2 className={`${heading} text-2xl sm:text-3xl`}>
+              {t.pasTitle}
+            </h2>
+            <p className="max-w-3xl text-sm leading-relaxed text-[#07162C]/75 sm:text-base">
+              {t.pasDesc}
+            </p>
+            <Link
+              href="/services/personal-attendant-services"
+              className="inline-block text-sm font-semibold text-[#996515] underline underline-offset-4 transition-colors hover:text-[#07162C]"
+            >
+              {t.pasLink}
+            </Link>
           </div>
         </div>
       </section>

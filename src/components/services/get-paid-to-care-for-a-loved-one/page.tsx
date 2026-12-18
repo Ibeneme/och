@@ -16,8 +16,8 @@ import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
    gold-tint  #FBF6E6  quiet gold background
    line       #E6E9F0  dividers on white                               */
 
-const PHONE = "(972) 848-9174";
-const PHONE_HREF = "tel:9728489174";
+const PHONE = "(972) 325-1598, ext. 1";
+const PHONE_HREF = "tel:+19723251598,1";
 
 const container = "mx-auto w-full max-w-6xl px-4 sm:px-8";
 
@@ -171,8 +171,8 @@ export default function GetPaidToCarePage() {
             </p>
             <p className="text-base leading-relaxed text-[#07162C]/70 sm:text-lg">
               {t(
-                "We have been doing this for over a decade. The caregiver becomes our employee. We handle the hiring paperwork, the training, the payroll, and the state's visit-tracking requirements. The family keeps the person they trust.",
-                "Llevamos más de una década haciendo esto. El cuidador se convierte en nuestro empleado. Nosotros manejamos el papeleo de contratación, la capacitación, la nómina y los requisitos de seguimiento de visitas del estado. La familia conserva a la persona en la que confía."
+                "We have been doing this for over a decade.",
+                "Llevamos más de una década haciendo esto."
               )}
             </p>
           </div>

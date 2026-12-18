@@ -18,6 +18,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Old staging address: send it to the real domain (301). Exact host only, so Vercel preview links keep working.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "one-community-one\\.vercel\\.app" }],
+        destination: "https://www.onecommunityhomehealth.com/:path*",
+        statusCode: 301,
+      },
       { source: "/home", destination: "/", permanent: true },
       { source: "/es/home", destination: "/es", permanent: true },
       { source: "/privacypolicy", destination: "/privacy-policy", statusCode: 301 },

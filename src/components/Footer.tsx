@@ -7,7 +7,6 @@ import {
   MapPin,
   Clock,
   ShieldCheck,
-  Users,
   ArrowUpRight,
 } from "lucide-react";
 import { useLanguage } from "@/src/context/LanguageContext";
@@ -32,7 +31,7 @@ interface FooterCmsData extends Record<string, unknown> {
   bannerTitle: string;
   bannerSubtitle: string;
   requestConsultation: string;
-  privacyBannerText: string;
+  spanishCallback: string;
   privacyBannerLinkText: string;
   colNavigation: string;
   colSkilled: string;
@@ -43,13 +42,13 @@ interface FooterCmsData extends Record<string, unknown> {
   colOfficeInfo: string;
   areasHeading: string;
   allCountiesLabel: string;
+  officePhoneLabel: string;
+  officePhoneLines: string[];
   officeLocationLabel: string;
   officeHoursLabel: string;
   officeHoursNote: string;
   officeCoverageLabel: string;
   officeCoverageLines: string;
-  officePortalsLabel: string;
-  officePortalsLines: string;
   officeDirectionsLink: string;
   copyright: string;
   licenseLine: string;
@@ -68,10 +67,7 @@ function buildFallbackFooter(lang: "en" | "es"): FooterCmsData {
     bannerTitle: footerContent.banner.title[lang],
     bannerSubtitle: footerContent.banner.subtitle[lang],
     requestConsultation: footerContent.buttons.requestConsultation[lang],
-    privacyBannerText:
-      lang === "es"
-        ? "¿Tiene preguntas sobre nuestros servicios de atención o cobertura de seguro? Revise nuestro Aviso de Prácticas de Privacidad."
-        : "Have questions about our care services or insurance coverage? Review our Notice of Privacy Practices.",
+    spanishCallback: footerContent.banner.spanishCallback[lang],
     privacyBannerLinkText:
       lang === "es"
         ? "Ver Aviso de Prácticas de Privacidad"
@@ -91,13 +87,13 @@ function buildFallbackFooter(lang: "en" | "es"): FooterCmsData {
       lang === "es"
         ? `Los ${COUNTY_COUNT} condados`
         : `All ${COUNTY_COUNT} counties`,
+    officePhoneLabel: footerContent.office.phoneLabel[lang],
+    officePhoneLines: footerContent.office.phoneLines[lang],
     officeLocationLabel: footerContent.office.locationLabel[lang],
     officeHoursLabel: footerContent.office.hoursLabel[lang],
     officeHoursNote: footerContent.office.hoursNote[lang],
     officeCoverageLabel: footerContent.office.coverageLabel[lang],
     officeCoverageLines: footerContent.office.coverageLines[lang],
-    officePortalsLabel: footerContent.office.portalsLabel[lang],
-    officePortalsLines: footerContent.office.portalsLines[lang],
     officeDirectionsLink: footerContent.office.directionsLink[lang],
     copyright: footerContent.legal.copyright[lang],
     licenseLine:
@@ -110,7 +106,6 @@ function buildFallbackFooter(lang: "en" | "es"): FooterCmsData {
       label: l.label[lang],
     })),
     skilledLinks: [
-      { href: "/services/pediatric-services", label: lang === "es" ? "Cuidado Pediátrico en el Hogar" : "Pediatric Home Care" },
       { href: "/services/skilled-nursing", label: lang === "es" ? "Enfermería Especializada" : "Skilled Nursing" },
       { href: "/services/physical-therapy", label: lang === "es" ? "Fisioterapia" : "Physical Therapy" },
       { href: "/services/occupational-therapy", label: lang === "es" ? "Terapia Ocupacional" : "Occupational Therapy" },
@@ -119,11 +114,13 @@ function buildFallbackFooter(lang: "en" | "es"): FooterCmsData {
       { href: "/services/home-health-aide", label: lang === "es" ? "Asistente de Salud en el Hogar" : "Home Health Aide" },
     ],
     attendantLinks: [
-      { href: "/services/get-paid-to-care-for-a-loved-one", label: lang === "es" ? "Gane dinero por cuidar a un ser querido" : "Get Paid to Care for a Loved One" },
+      { href: "/services/get-paid-to-care-for-a-loved-one", label: lang === "es" ? "Reciba un pago por cuidar a un ser querido" : "Get Paid to Care for a Loved One" },
       { href: "/services/personal-attendant-services", label: lang === "es" ? "Servicios de Asistencia Personal" : "Personal Attendant Services" },
       { href: "/services/companion-care", label: lang === "es" ? "Cuidado de Acompañamiento" : "Companion Care" },
       { href: "/services/respite-care", label: lang === "es" ? "Cuidado de Relevo" : "Respite Care" },
       { href: "/services/daily-lifestyle-support", label: lang === "es" ? "Apoyo Diario" : "Daily Lifestyle Support" },
+      { href: "/services/pediatric-services", label: lang === "es" ? "Cuidado Pediátrico en el Hogar" : "Pediatric Home Care" },
+      { href: "/services/adults-with-disabilities", label: lang === "es" ? "Cuidado para adultos con discapacidades" : "Adults with Disabilities Care" },
     ],
     specialtyLinks: [
       { href: "/services/wound-care", label: lang === "es" ? "Cuidado de heridas" : "Wound care" },
@@ -142,7 +139,7 @@ function buildFallbackFooter(lang: "en" | "es"): FooterCmsData {
       { href: "/careers/cna-home-health-aide-application", label: lang === "es" ? "Solicitud CNA / Asistente" : "CNA / Home Health Aide Application" },
     ],
     resourceLinks: [
-      { href: "/employee-resources/evv", label: lang === "es" ? "Ayuda de Reloj EVV" : "EVV Clock-In Help" },
+      { href: "/employee-resources/evv", label: lang === "es" ? "Ayuda con EVV" : "EVV Clock-In Help" },
       { href: "/resources", label: lang === "es" ? "Recursos para Clientes" : "Client & Family Resources" },
       { href: "/employee-resources", label: lang === "es" ? "Recursos para Empleados" : "Employee Resources" },
       { href: "/contact", label: lang === "es" ? "Contáctenos" : "Contact us" },
@@ -205,6 +202,12 @@ export default function Footer() {
 
   const infoItems = [
     {
+      icon: Phone,
+      label: f.officePhoneLabel,
+      lines: f.officePhoneLines,
+      accent: "",
+    },
+    {
       icon: MapPin,
       label: f.officeLocationLabel,
       lines: [
@@ -223,12 +226,6 @@ export default function Footer() {
       icon: ShieldCheck,
       label: f.officeCoverageLabel,
       lines: [f.officeCoverageLines],
-      accent: "",
-    },
-    {
-      icon: Users,
-      label: f.officePortalsLabel,
-      lines: [f.officePortalsLines],
       accent: "",
     },
   ];
@@ -267,21 +264,26 @@ export default function Footer() {
           </h3>
         </div>
 
-        <div className="flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap lg:shrink-0 lg:flex-nowrap">
-          <a
-            href={`tel:${site.phoneTel}`}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3.5 text-center text-sm font-semibold text-white transition-colors hover:border-white/30 hover:bg-white/10 sm:w-auto sm:px-6"
-          >
-            <Phone size={16} className="shrink-0 text-[#E4B95A]" />
-            <span className="whitespace-nowrap">{site.phone}</span>
-          </a>
-          <Link
-            href="/request-care"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-yellow-400 px-5 py-3.5 text-center text-sm font-bold text-[#07162C] transition-colors hover:bg-[#D9A93F] sm:w-auto sm:px-6"
-          >
-            <HeartHandshake size={16} className="shrink-0" />
-            <span className="min-w-0">{f.requestConsultation}</span>
-          </Link>
+        <div className="flex w-full min-w-0 flex-col gap-3 sm:w-auto lg:shrink-0">
+          <div className="flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap lg:flex-nowrap">
+            <a
+              href={`tel:${site.phoneTel}`}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3.5 text-center text-sm font-semibold text-white transition-colors hover:border-white/30 hover:bg-white/10 sm:w-auto sm:px-6"
+            >
+              <Phone size={16} className="shrink-0 text-[#E4B95A]" />
+              <span className="whitespace-nowrap">{site.phone}</span>
+            </a>
+            <Link
+              href="/request-care"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-yellow-400 px-5 py-3.5 text-center text-sm font-bold text-[#07162C] transition-colors hover:bg-[#D9A93F] sm:w-auto sm:px-6"
+            >
+              <HeartHandshake size={16} className="shrink-0" />
+              <span className="min-w-0">{f.requestConsultation}</span>
+            </Link>
+          </div>
+          <p className="text-sm leading-relaxed text-white/75 lg:max-w-md">
+            {f.spanishCallback}
+          </p>
         </div>
       </div>
 
@@ -290,7 +292,6 @@ export default function Footer() {
         className={`${wrap} border-b border-white/10 py-5 text-center sm:text-left`}
       >
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-white/80">{f.privacyBannerText}</p>
           <Link
             href="/notice-of-privacy-practices"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#E4B95A] underline underline-offset-4 hover:text-white"

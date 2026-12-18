@@ -53,7 +53,7 @@ const defaultWhy = {
       "Liderazgo clínico dirigido por el fundador. Atendiendo a familias de DFW desde 2010.",
     card2Title: "Un Legado de Cuidado Comprobado",
     card2Desc:
-      "Un legado de atención que atiende a clientes desde 2010, ahora presentado bajo JACOP Healthcare Services, Inc., doing business as One Community Home Health.",
+      "Un legado de atención que atiende a clientes desde 2010, ahora presentado bajo JACOP Healthcare Services, Inc., haciendo negocios como One Community Home Health.",
     card3Title: "Coordinación Individualizada",
     card3Desc:
       "Cuidado individualizado estrechamente coordinado con médicos, familias y cuidadores.",

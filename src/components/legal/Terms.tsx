@@ -1,6 +1,6 @@
 "use client";
 
-import LegalDocument, { Section, Bullets, ExtLink } from "./LegalDocument";
+import LegalDocument, { Section, Bullets, ExtLink, withLinks } from "./LegalDocument";
 import { useLanguage } from "@/src/context/LanguageContext";
 
 const link = "text-[#0B4A8F] underline underline-offset-2 hover:text-[#07162C]";
@@ -19,10 +19,10 @@ const COPY = {
       "Content on this Site describes our home health services and related Texas programs for general information only. It is not medical advice, and it does not create a provider–patient relationship. Care decisions should always be made with qualified professionals based on an individual assessment. Program details, including Medicare, Texas Medicaid, and STAR+PLUS rules, can change; we work to keep descriptions current, but the administering agency's official materials control.",
     s2Title: "2. Not an emergency service",
     s2Text:
-      "Do not use this Site or its forms for emergencies. If you are experiencing a medical emergency, call 911.\n\nForms and messages submitted through this Site are reviewed during administrative hours and are not monitored continuously. Patients already receiving care from One Community have a separate 24/7 on-call number provided at the start of care.",
+      "Do not use this Site or its forms for emergencies. If you are experiencing a medical emergency, call 911.\n\nForms and messages submitted through this Site are reviewed during administrative hours and are not monitored continuously. Current clients can reach us 24 hours a day at (972) 325-1598, ext. 2.",
     s3Title: "3. Website forms and communications",
     s3Text:
-      "Forms on this Site are for contact, consultation requests, referral notification, and employment inquiries. Please do not submit detailed medical information, insurance policy numbers, Social Security numbers, or financial account information through them. To send clinical documentation, call 972-325-1598 or fax 972-674-2923.\n\nSubmitting a form does not establish services. Services begin only after eligibility and authorization are verified, physician orders are in place, and a separate service agreement is executed.",
+      "Forms on this Site are for care requests, provider referrals, and employment inquiries. Our Request Care and Refer a Patient forms are provided by a HIPAA-compliant form service that has signed a business associate agreement with us. You may include the health and insurance information those two forms ask for. Please do not send Social Security numbers or financial account information through any form, and do not send health information by regular email. Referring providers may also fax clinical documentation to 972-674-2923.\n\nSubmitting a form does not establish services. Services begin only after eligibility and authorization are verified, physician orders are in place, and a separate service agreement is executed.",
     s4Title: "4. Acceptable use",
     s4Text:
       "You agree not to misuse the Site, including attempting to gain unauthorized access, submitting automated or fraudulent form entries, scraping content, or interfering with the Site's operation.",
@@ -40,7 +40,7 @@ const COPY = {
       "These Terms are governed by the laws of the State of Texas. Any disputes arising from use of the Site will be resolved in the state or federal courts located in Dallas County, Texas.",
     s9Title: "9. Changes and contact",
     s9Text:
-      'We may update these Terms from time to time; the "Last updated" date above reflects the current version. Questions? Call 972-325-1598 or use our contact page.',
+      'We may update these Terms from time to time; the "Last updated" date above reflects the current version. Questions? Call (972) 325-1598 or use our contact page.',
     s10Title: "10. SMS Terms and Conditions",
     s10Intro:
       'These SMS Terms and Conditions govern text messages sent by JACOP Healthcare Services, Inc., doing business as One Community Home Health ("One Community," "we," "us," or "our"). By opting in to receive text messages from One Community, you agree to these SMS Terms and Conditions.',
@@ -90,7 +90,7 @@ const COPY = {
       "JACOP Healthcare Services, Inc. d/b/a One Community Home Health",
       "3560 Quannah Drive",
       "Grand Prairie, Texas 75052",
-      "Phone: 972-325-1598",
+      "Phone: (972) 325-1598",
       "Email: info@onechh.com",
     ],
   },
@@ -99,16 +99,16 @@ const COPY = {
     updated: "Última actualización:",
     contents: "Contenido",
     intro:
-      'Estos Términos de Servicio rigen su uso del sitio web onecommunityhomehealth.com (el "Sitio"), operado por JACOP Healthcare Services, Inc., doing business as One Community Home Health ("One Community," "nosotros," "nos"). Al utilizar el Sitio, usted acepta estos Términos. Si no está de acuerdo, por favor no utilice el Sitio.',
+      'Estos Términos de Servicio rigen su uso del sitio web onecommunityhomehealth.com (el "Sitio"), operado por JACOP Healthcare Services, Inc., haciendo negocios como One Community Home Health ("One Community," "nosotros," "nos"). Al utilizar el Sitio, usted acepta estos Términos. Si no está de acuerdo, por favor no utilice el Sitio.',
     s1Title: "1. El Sitio es informativo",
     s1Text:
       "El contenido de este Sitio describe nuestros servicios de salud en el hogar y programas relacionados de Texas únicamente con fines informativos generales. No constituye asesoramiento médico y no crea una relación entre proveedor y paciente. Las decisiones de atención siempre deben tomarse con profesionales calificados basándose en una evaluación individual. Los detalles de los programas, incluidas las reglas de Medicare, Medicaid de Texas y STAR+PLUS, pueden cambiar; trabajamos para mantener las descripciones actualizadas, pero rigen los materiales oficiales de la agencia administradora.",
     s2Title: "2. No es un servicio de emergencia",
     s2Text:
-      "No utilice este Sitio ni sus formularios para emergencias. Si está experimentando una emergencia médica, llame al 911.\n\nLos formularios y mensajes enviados a través de este Sitio se revisan durante las horas administrativas y no se monitorean continuamente. Los pacientes que ya reciben atención de One Community tienen un número de guardia independiente disponible las 24 horas, los 7 días de la semana, proporcionado al inicio de la atención.",
-    s3Title: "3. Formularios y comunicaciones del sitio web",
+      "No utilice este Sitio ni sus formularios para emergencias. Si está experimentando una emergencia médica, llame al 911.\n\nLos formularios y mensajes enviados a través de este Sitio se revisan durante las horas administrativas y no se monitorean continuamente. Los clientes actuales pueden comunicarse con nosotros las 24 horas del día al (972) 325-1598, ext. 2.",
+    s3Title: "3. Formularios del sitio web y comunicaciones",
     s3Text:
-      "Los formularios en este Sitio son para contacto, solicitudes de consulta, notificaciones de referencias y consultas de empleo. Por favor, no envíe información médica detallada, números de pólizas de seguro, números de Seguro Social o información de cuentas financieras a través de ellos. Para enviar documentación clínica, llame al 972-325-1598 o envíe un fax al 972-674-2923.\n\nEnviar un formulario no establece servicios. Los servicios comienzan solo después de que se verifican la elegibilidad y la autorización, se establecen las órdenes médicas y se ejecuta un acuerdo de servicio por separado.",
+      "Los formularios de este Sitio son para solicitudes de atención, referencias de proveedores y consultas de empleo. Nuestros formularios Solicitar Atención y Referir a un Paciente los proporciona un servicio de formularios que cumple con HIPAA y que ha firmado con nosotros un acuerdo de asociado comercial. Puede incluir la información de salud y de seguro que piden esos dos formularios. No envíe números de Seguro Social ni información de cuentas financieras por ningún formulario, y no envíe información de salud por correo electrónico regular. Los proveedores que hacen referencias también pueden enviar documentación clínica por fax al 972-674-2923.\n\nEnviar un formulario no establece servicios. Los servicios comienzan solo después de verificar la elegibilidad y la autorización, de contar con las órdenes del médico y de firmar un acuerdo de servicio por separado.",
     s4Title: "4. Uso aceptable",
     s4Text:
       "Usted acepta no hacer un uso indebido del Sitio, incluido intentar obtener acceso no autorizado, enviar entradas de formularios automatizadas o fraudulentas, extraer contenido (scraping) o interferir con el funcionamiento del Sitio.",
@@ -126,7 +126,7 @@ const COPY = {
       "Estos Términos se rigen por las leyes del Estado de Texas. Cualquier disputa derivada del uso del Sitio se resolverá en los tribunales estatales o federales ubicados en el condado de Dallas, Texas.",
     s9Title: "9. Cambios y contacto",
     s9Text:
-      'Podemos actualizar estos Términos periódicamente; la fecha de "Última actualización" indicada arriba refleja la versión actual. ¿Preguntas? Llame al 972-325-1598 o utilice nuestra página de contacto.',
+      'Podemos actualizar estos Términos periódicamente; la fecha de "Última actualización" indicada arriba refleja la versión actual. ¿Preguntas? Llame al (972) 325-1598 o utilice nuestra página de contacto.',
     s10Title: "10. Términos y Condiciones de SMS",
     s10Intro:
       'Estos Términos y Condiciones de SMS rigen los mensajes de texto enviados por JACOP Healthcare Services, Inc., doing business as One Community Home Health ("One Community," "nosotros," "nos" u "nuestro"). Al optar por recibir mensajes de texto de One Community, usted acepta estos Términos y Condiciones de SMS.',
@@ -173,10 +173,10 @@ const COPY = {
       'Podemos actualizar estos Términos y Condiciones de SMS a medida que cambien nuestras prácticas de mensajería, servicios u obligaciones legales. La fecha de "Última actualización" indicada arriba identifica la versión actual. Los cambios importantes se publicarán en esta página o se comunicarán según lo requiera la ley. Su participación continua en el programa de SMS después de una actualización constituye la aceptación de los términos revisados en la medida permitida por la ley.',
     s11Title: "11. Contáctenos",
     s11Address: [
-      "JACOP Healthcare Services, Inc. d/b/a One Community Home Health",
+      "JACOP Healthcare Services, Inc., haciendo negocios como One Community Home Health",
       "3560 Quannah Drive",
       "Grand Prairie, Texas 75052",
-      "Teléfono: 972-325-1598",
+      "Teléfono: (972) 325-1598",
       "Correo electrónico: info@onechh.com",
     ],
   },
@@ -299,7 +299,7 @@ export default function TermsOfServiceContent() {
 
           <div>
             <h3 className="font-semibold text-lg mb-2">{c.s10Sub7Title}</h3>
-            <p className="whitespace-pre-line">{c.s10Sub7Text}</p>
+            <p className="whitespace-pre-line">{withLinks(c.s10Sub7Text, link)}</p>
           </div>
 
           <div>

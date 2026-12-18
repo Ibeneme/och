@@ -5,7 +5,7 @@
       "titleHighlight": "at home",
       "description": "Caring for a child with medical needs or a disability is constant work, and most of it falls on a parent. One Community provides trained in-home caregivers so that work does not have to fall on one person alone. We are licensed by the Texas Health and Human Services Commission and accept STAR Kids, STAR, and CHIP, as well as private pay.",
       "contactBtn": "Request Care",
-      "callUs": "(972) 848-9174",
+      "callUs": "(972) 325-1598, ext. 1",
       "sidebarTitle": "Licensed Pediatric Care",
       "sidebarDesc": "State-licensed pediatric home care accepting STAR Kids, STAR, and CHIP across North Texas.",
       "respiteTag": "Primary support",
@@ -30,12 +30,12 @@
       "privateTitle": "Private pay",
       "privateDesc": "No insurance required. Call for an hourly rate and we will put a schedule together.",
       "familyPaidTitle": "A family member may be able to be the paid caregiver",
-      "familyPaidDesc": "In several Texas Medicaid programs, a relative or a trusted family friend can be hired, trained, and paid as your child's attendant. We have been doing this for over a decade. Read how that works.",
+      "familyPaidDesc": "In several Texas Medicaid programs, a relative or a trusted family friend can be hired, trained, and paid as your child's attendant. We have been doing this for over a decade. [Read how that works.](/services/get-paid-to-care-for-a-loved-one)",
       "talkTitle": "Talk to us",
       "talkDesc": "Call",
       "talkSubDesc": "Tell us your child's age, what a normal day looks like, and what kind of help would make the biggest difference. There is no charge for the conversation.",
       "requestCareBtn": "Request care",
-      "callIntakeBtn": "Call (972) 848-9174"
+      "callIntakeBtn": "Call (972) 325-1598, ext. 1"
     },
     "es": {
       "badge": "Cuidado Pediátrico en el Hogar",
@@ -43,7 +43,7 @@
       "titleHighlight": "en el hogar",
       "description": "Cuidar a un niño con necesidades médicas o una discapacidad es un trabajo constante. One Community ofrece cuidadores capacitados a domicilio para compartir esa responsabilidad. Contamos con licencia de la Comisión de Salud y Servicios Humanos de Texas y aceptamos STAR Kids, STAR, CHIP y pago privado.",
       "contactBtn": "Solicitar atención",
-      "callUs": "(972) 848-9174",
+      "callUs": "(972) 325-1598, ext. 1",
       "sidebarTitle": "Atención Pediátrica Licenciada",
       "sidebarDesc": "Cuidado pediátrico autorizado que acepta STAR Kids, STAR y CHIP en el norte de Texas.",
       "respiteTag": "Apoyo principal",
@@ -73,6 +73,6 @@
       "talkDesc": "Llame al",
       "talkSubDesc": "Díganos la edad de su hijo, cómo es un día normal y qué tipo de ayuda haría la mayor diferencia. La consulta no tiene costo.",
       "requestCareBtn": "Solicitar atención",
-      "callIntakeBtn": "Llamar al (972) 848-9174"
+      "callIntakeBtn": "Llamar al (972) 325-1598, ext. 1"
     }
   }

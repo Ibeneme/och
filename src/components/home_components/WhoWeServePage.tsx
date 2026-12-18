@@ -46,9 +46,10 @@ const carePathways: CarePathway[] = [
     titleKey: "seniorsTitle",
     descKey: "seniorsDesc",
     icon: Users,
+    badgeKey: "compassionateBadge",
     actionType: "button",
-    footerKey: "requestConsultation",
-    href: "/request-care",
+    footerKey: "learnMore",
+    href: "#support-0",
   },
   {
     titleKey: "veteransTitle",
@@ -56,7 +57,7 @@ const carePathways: CarePathway[] = [
     icon: ShieldCheck,
     badgeKey: "trustedBadge",
     actionType: "text",
-    footerKey: "vaIntegration",
+    footerKey: "learnMore",
     href: "/services/veteran-care",
   },
   {
@@ -65,16 +66,17 @@ const carePathways: CarePathway[] = [
     icon: HeartHandshake,
     badgeKey: "personalizedBadge",
     actionType: "text",
-    footerKey: "customSupport",
+    footerKey: "learnMore",
     href: "/services/personal-attendant-services",
   },
   {
     titleKey: "pediatricTitle",
     descKey: "pediatricDesc",
     icon: Bell,
+    badgeKey: "familyCenteredBadge",
     isDark: true,
     actionType: "cta",
-    footerKey: "explorePediatric",
+    footerKey: "learnMore",
     href: "/services/pediatric-services",
   },
 ];
@@ -93,20 +95,23 @@ export default function WhoWeServePage() {
         "Supporting safety, independence, recovery, and quality of life at home through specialized assistance and personalized care routines.",
       veteransTitle: "Veterans",
       veteransDesc:
-        "Respectful care and direct links to official VA resources for veterans and eligible families seeking dependable home assistance.",
+        "Respectful in-home care for veterans and eligible family members, coordinated with VA Community Care.",
       disabilitiesTitle: "Adults with Disabilities",
       disabilitiesDesc:
         "Person-centered support that promotes dignity, everyday independence, and tailored assistance structured around unique personal needs.",
-      pediatricTitle: "Pediatric Service",
+      pediatricTitle: "Pediatric Services",
       pediatricDesc:
         "In-home respite and attendant care for children with medical needs or disabilities. We accept STAR Kids, STAR, and CHIP, as well as private pay.",
+      compassionateBadge: "Compassionate",
       trustedBadge: "Trusted",
       personalizedBadge: "Personalized",
+      familyCenteredBadge: "Family-centered",
+      learnMore: "Learn more",
       requestConsultation: "Request consultation",
       vaIntegration: "Official VA Resource Integration",
       customSupport: "Customized Daily Support",
       explorePediatric: "Explore Pediatric Services",
-      callBtn: "Call 972-325-1598",
+      callBtn: "Call (972) 325-1598",
       contactBtn: "Contact our team",
       commitmentTitle: "Our commitment to you",
       commitmentSub: "Dedicated client-first philosophy",
@@ -121,7 +126,7 @@ export default function WhoWeServePage() {
         "Specialized in-home programs built around the unique needs of the people and families we serve across North Texas.",
       detailEyebrow: "How we support each group",
       detailHeading: "Care built around real lives",
-      pediatricEyebrow: "Pediatric care",
+      pediatricEyebrow: "04 · Supporting families",
       pediatricHeading: "Pediatric Home Health Services",
       pediatricPoints: [
         "Family-centered care planning",
@@ -144,20 +149,23 @@ export default function WhoWeServePage() {
         "Apoyando la seguridad, independencia, recuperación y calidad de vida en el hogar a través de asistencia especializada y rutinas personalizadas.",
       veteransTitle: "Veteranos",
       veteransDesc:
-        "Cuidado respetuoso y enlaces directos a recursos oficiales de VA para veteranos y familias elegibles que buscan asistencia confiable en el hogar.",
+        "Atención respetuosa en el hogar para veteranos y familiares elegibles, coordinada con VA Community Care.",
       disabilitiesTitle: "Adultos con Discapacidades",
       disabilitiesDesc:
         "Apoyo centrado en la persona que promueve la dignidad, la independencia diaria y asistencia personalizada estructurada según necesidades únicas.",
-      pediatricTitle: "Servicio Pediátrico",
+      pediatricTitle: "Servicios Pediátricos",
       pediatricDesc:
         "Cuidado de relevo y asistencia en el hogar para niños con necesidades médicas o discapacidades. Aceptamos STAR Kids, STAR y CHIP, además de pago privado.",
+      compassionateBadge: "Compasivo",
       trustedBadge: "De Confianza",
       personalizedBadge: "Personalizado",
+      familyCenteredBadge: "Centrado en la familia",
+      learnMore: "Más información",
       requestConsultation: "Solicitar consulta",
       vaIntegration: "Integración de Recursos Oficiales de VA",
       customSupport: "Apoyo Diario Personalizado",
       explorePediatric: "Explorar Servicios Pediátricos",
-      callBtn: "Llamar al 972-325-1598",
+      callBtn: "Llamar al (972) 325-1598",
       contactBtn: "Contactar a nuestro equipo",
       commitmentTitle: "Nuestro compromiso con usted",
       commitmentSub: "Filosofía dedicada a poner al cliente primero",
@@ -172,7 +180,7 @@ export default function WhoWeServePage() {
         "Programas especializados en el hogar construidos en torno a las necesidades únicas de las personas y familias a las que servimos en el norte de Texas.",
       detailEyebrow: "Cómo apoyamos a cada grupo",
       detailHeading: "Cuidado construido en torno a vidas reales",
-      pediatricEyebrow: "Cuidado pediátrico",
+      pediatricEyebrow: "04 · Apoyo a las familias",
       pediatricHeading: "Servicios de Salud en el Hogar Pediátrico",
       pediatricPoints: [
         "Planificación de atención centrada en la familia",
@@ -212,13 +220,13 @@ export default function WhoWeServePage() {
           ? [
               "Evaluaciones de prevención de caídas y seguridad en el hogar",
               "Asistencia con actividades de la vida diaria (ADLs)",
-              "Compañía y compromiso con el bienestar mental",
+              "Compañía y participación social",
               "Recordatorios de medicamentos y coordinación con médicos",
             ]
           : [
               "Fall prevention and home safety evaluations",
               "Assistance with activities of daily living (ADLs)",
-              "Companionship and mental wellness engagement",
+              "Companionship and social engagement",
               "Medication reminders and coordination with physicians",
             ],
     },
@@ -243,14 +251,10 @@ export default function WhoWeServePage() {
         language === "es"
           ? [
               "Apoyo de autorización para la Red de Atención Comunitaria de VA",
-              "Cuidado especializado para condiciones de salud de veteranos",
-              "Coordinación de enlace dedicada con trabajadores sociales de VA",
               "Asistencia domiciliaria respetuosa y confiable para familias",
             ]
           : [
               "VA Community Care Network authorization support",
-              "Specialized care for veteran health conditions",
-              "Dedicated liaison coordination with VA caseworkers",
               "Respectful, dependable home assistance for families",
             ],
     },
@@ -418,17 +422,7 @@ export default function WhoWeServePage() {
                         >
                           {badgeText}
                         </span>
-                      ) : (
-                        <span
-                          className={`text-xs font-bold uppercase tracking-widest font-mono ${
-                            pathway.isDark
-                              ? "text-white/40"
-                              : "text-[#07162C]/40"
-                          }`}
-                        >
-                          0{idx + 1}
-                        </span>
-                      )}
+                      ) : null}
                     </div>
 
                     <h3
@@ -448,34 +442,13 @@ export default function WhoWeServePage() {
                   </div>
 
                   <div className="pt-6 mt-6 border-t border-[#07162C]/10">
-                    {pathway.actionType === "button" ? (
-                      <Link
-                        href={pathway.href}
-                        className="inline-flex w-full items-center justify-between text-sm font-semibold text-[#07162C] transition-colors hover:text-[#996515]"
-                      >
-                        <span>{footerText}</span>
-                        <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#07162C] text-[#E4B95A]">
-                          <ArrowRight size={14} />
-                        </div>
-                      </Link>
-                    ) : pathway.actionType === "cta" ? (
-                      <Link
-                        href={pathway.href}
-                        className="block w-full rounded-full border border-[#E4B95A] bg-[#E4B95A] px-5 py-3 text-center text-sm font-semibold text-[#07162C] transition-colors hover:bg-[#EDC878]"
-                      >
-                        {footerText}
-                      </Link>
-                    ) : (
-                      <Link
-                        href={pathway.href}
-                        className={`inline-flex w-full items-center justify-between text-xs font-bold uppercase tracking-wider ${
-                          pathway.isDark ? "text-[#E4B95A]" : "text-[#996515]"
-                        }`}
-                      >
-                        <span>{footerText}</span>
-                        <ArrowRight size={14} />
-                      </Link>
-                    )}
+                    {/* All four cards use the same gold "Learn more" button. */}
+                    <Link
+                      href={pathway.href}
+                      className="block w-full rounded-full border border-[#E4B95A] bg-[#E4B95A] px-5 py-3 text-center text-sm font-semibold text-[#07162C] transition-colors hover:bg-[#EDC878]"
+                    >
+                      {footerText}
+                    </Link>
                   </div>
                 </div>
               );
@@ -500,7 +473,11 @@ export default function WhoWeServePage() {
             {detailSections.map((section, idx) => {
               const Icon = section.icon;
               return (
-                <div key={section.title} className={card}>
+                <div
+                  key={section.title}
+                  id={`support-${idx}`}
+                  className={`scroll-mt-28 ${card}`}
+                >
                   <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
                     <div className="space-y-4 lg:col-span-5">
                       <div className="flex items-center gap-3">

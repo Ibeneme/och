@@ -18,7 +18,6 @@ import { useLanguage } from "@/src/context/LanguageContext";
 import { useCmsSection } from "@/src/context/CmsContext";
 import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 import content from "@/src/locales/services/companion-care.json";
-import { siteConfig } from "@/src/constants/siteConfig";
 
 const wrap = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
 const heading =
@@ -72,11 +71,11 @@ export default function CompanionCareComp() {
                   <ArrowRight size={16} />
                 </Link>
                 <a
-                  href={`tel:${siteConfig.contact.phoneTel}`}
+                  href="tel:+19723251598,1"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-[#07162C]/20 bg-white px-7 py-3.5 text-sm font-semibold text-[#07162C] transition-colors hover:border-[#07162C]"
                 >
                   <Phone size={16} />
-                  <span>Call {siteConfig.contact.phone}</span>
+                  <span>Call (972) 325-1598, ext. 1</span>
                 </a>
               </div>
             </div>
@@ -116,15 +115,6 @@ export default function CompanionCareComp() {
                   alt="Friendly companion sharing conversation and support"
                   className="h-[380px] w-full rounded-2xl object-cover transition-transform duration-700 hover:scale-105"
                 />
-              </div>
-              <div className="absolute -bottom-6 -right-6 hidden sm:flex flex-col gap-1 rounded-3xl bg-[#07162C] p-6 max-w-[220px] text-white shadow-xl">
-                <span className="ohh-serif text-3xl font-light text-[#E4B95A]">
-                  100%
-                </span>
-                <span className="text-xs leading-relaxed text-white/70">
-                  Dedicated to fostering meaningful engagement and emotional
-                  well-being.
-                </span>
               </div>
             </div>
 
@@ -212,11 +202,11 @@ export default function CompanionCareComp() {
             </div>
             <div className="relative z-10 flex flex-col sm:flex-row gap-4 shrink-0">
               <a
-                href={`tel:${siteConfig.contact.phoneTel}`}
+                href="tel:+19723251598,1"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E4B95A] bg-[#E4B95A] px-7 py-3.5 text-sm font-semibold text-[#07162C] transition-colors hover:bg-[#EDC878]"
               >
                 <Phone size={16} />
-                <span>Call {siteConfig.contact.phone}</span>
+                <span>Call (972) 325-1598, ext. 1</span>
               </a>
               <Link
                 href="/contact"

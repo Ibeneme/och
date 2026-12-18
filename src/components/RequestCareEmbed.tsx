@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { useSiteForms } from "@/src/context/CmsContext";
+import FormSecurityNote from "@/src/components/FormSecurityNote";
 
 function appendSourcePage(baseUrl: string, sourcePath: string): string {
   if (!baseUrl) return "";
@@ -64,16 +65,19 @@ export default function RequestCareEmbed({ sourcePage }: { sourcePage?: string }
   }, [formId, iframeId]);
 
   return (
-    <iframe
-      id={iframeId}
-      title="Request Care"
-      onLoad={() => window.parent.scrollTo(0, 0)}
-      allowTransparency={true}
-      allow="geolocation; microphone; camera; fullscreen; payment"
-      src={appendSourcePage(baseUrl, path)}
-      frameBorder="0"
-      style={{ minWidth: "100%", maxWidth: "100%", height, border: "none" }}
-      scrolling="no"
-    />
+    <>
+      <iframe
+        id={iframeId}
+        title="Request Care"
+        onLoad={() => window.parent.scrollTo(0, 0)}
+        allowTransparency={true}
+        allow="geolocation; microphone; camera; fullscreen; payment"
+        src={appendSourcePage(baseUrl, path)}
+        frameBorder="0"
+        style={{ minWidth: "100%", maxWidth: "100%", height, border: "none" }}
+        scrolling="no"
+      />
+      <FormSecurityNote />
+    </>
   );
 }

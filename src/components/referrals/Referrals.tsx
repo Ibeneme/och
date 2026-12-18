@@ -7,6 +7,9 @@ import { useCmsSection, useSiteForms } from "@/src/context/CmsContext";
 import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 import content from "@/src/locales/resources/referrals.json";
 import { siteConfig } from "@/src/constants/siteConfig";
+import FormSecurityNote from "@/src/components/FormSecurityNote";
+import ServiceCoordinatorsBlock from "@/src/components/ServiceCoordinatorsBlock";
+import { withLinks } from "@/src/components/legal/LegalDocument";
 
 /* Restyled to match Request Care layout:
    soft gray page #F4F4F2, pill labels with a number chip, large light headings,
@@ -125,8 +128,9 @@ export default function ReferralsPage() {
                   Email intake
                 </h3>
                 <p className="mt-2 text-sm text-[#07162C]/70">
-                  intake@onechh.com — send documentation securely or coordinate
-                  directly.
+                  {language === "es"
+                    ? "intake@onechh.com — para avisos de referencia y coordinación. Envíe la documentación clínica por fax seguro al 972-674-2923."
+                    : "intake@onechh.com — for referral notification and coordination. Please send clinical documentation by secure fax to 972-674-2923."}
                 </p>
                 <a
                   href="mailto:intake@onechh.com"
@@ -150,7 +154,9 @@ export default function ReferralsPage() {
                   {siteConfig.contact.fax}
                 </div>
                 <p className="mt-1 text-xs text-[#07162C]/60">
-                  Available 24/7 for secure clinical records.
+                  {language === "es"
+                    ? "Disponible las 24 horas para expedientes clínicos seguros."
+                    : "Available 24/7 for secure clinical records."}
                 </p>
               </div>
             </div>
@@ -165,13 +171,15 @@ export default function ReferralsPage() {
                   {t.phoneIntakeTitle || "New patients & referrals"}
                 </h3>
                 <a
-                  href="tel:9728489174"
+                  href="tel:+19723251598,1"
                   className={`mt-2 inline-block font-mono text-xl font-semibold text-[#E4B95A] ${FOCUS_GOLD}`}
                 >
-                  (972) 848-9174
+                  (972) 325-1598, ext. 1
                 </a>
                 <p className="mt-1 text-xs text-white/70">
-                  Main office: (972) 325-1598
+                  {language === "es"
+                    ? "Oficina principal: (972) 325-1598"
+                    : "Main office: (972) 325-1598"}
                 </p>
               </div>
             </div>
@@ -207,6 +215,14 @@ export default function ReferralsPage() {
                 </span>
               ))}
             </div>
+            {t.familiesLine ? (
+              <p className="mt-5 text-sm text-[#07162C]/75 leading-relaxed">
+                {withLinks(
+                  t.familiesLine,
+                  "font-semibold text-[#996515] underline underline-offset-4 transition-colors hover:text-[#07162C]"
+                )}
+              </p>
+            ) : null}
           </div>
 
           {/* Scope of service */}
@@ -231,6 +247,9 @@ export default function ReferralsPage() {
           </div>
         </div>
       </section>
+
+      {/* ===== For service coordinators and case managers (same block as Personal Attendant Services) ===== */}
+      <ServiceCoordinatorsBlock />
 
       {/* ===== HIPAA Jotform Embed Section ===== */}
       <section id="referral-form" className="px-4 pb-16 pt-4 sm:px-6 lg:pb-24">
@@ -259,6 +278,7 @@ export default function ReferralsPage() {
             }}
             scrolling="no"
           />
+          <FormSecurityNote />
         </div>
       </section>
           <CmsCustomSections pageSlug="referrals" />

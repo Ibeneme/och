@@ -80,10 +80,7 @@ function normalizeFooterByLang(lang: "en" | "es") {
     bannerTitle: footerJson.banner.title[lang],
     bannerSubtitle: footerJson.banner.subtitle[lang],
     requestConsultation: footerJson.buttons.requestConsultation[lang],
-    privacyBannerText:
-      lang === "es"
-        ? "¿Tiene preguntas sobre nuestros servicios de atención o cobertura de seguro? Revise nuestro Aviso de Prácticas de Privacidad."
-        : "Have questions about our care services or insurance coverage? Review our Notice of Privacy Practices.",
+    spanishCallback: footerJson.banner.spanishCallback[lang],
     privacyBannerLinkText:
       lang === "es"
         ? "Ver Aviso de Prácticas de Privacidad"
@@ -103,13 +100,13 @@ function normalizeFooterByLang(lang: "en" | "es") {
       lang === "es"
         ? `Los ${COUNTY_COUNT} condados`
         : `All ${COUNTY_COUNT} counties`,
+    officePhoneLabel: footerJson.office.phoneLabel[lang],
+    officePhoneLines: footerJson.office.phoneLines[lang],
     officeLocationLabel: footerJson.office.locationLabel[lang],
     officeHoursLabel: footerJson.office.hoursLabel[lang],
     officeHoursNote: footerJson.office.hoursNote[lang],
     officeCoverageLabel: footerJson.office.coverageLabel[lang],
     officeCoverageLines: footerJson.office.coverageLines[lang],
-    officePortalsLabel: footerJson.office.portalsLabel[lang],
-    officePortalsLines: footerJson.office.portalsLines[lang],
     officeDirectionsLink: footerJson.office.directionsLink[lang],
     copyright: footerJson.legal.copyright[lang],
     licenseLine:
@@ -122,7 +119,6 @@ function normalizeFooterByLang(lang: "en" | "es") {
       label: l.label[lang],
     })),
     skilledLinks: [
-      { href: "/services/pediatric-services", label: lang === "es" ? "Cuidado Pediátrico en el Hogar" : "Pediatric Home Care" },
       { href: "/services/skilled-nursing", label: lang === "es" ? "Enfermería Especializada" : "Skilled Nursing" },
       { href: "/services/physical-therapy", label: lang === "es" ? "Fisioterapia" : "Physical Therapy" },
       { href: "/services/occupational-therapy", label: lang === "es" ? "Terapia Ocupacional" : "Occupational Therapy" },
@@ -131,11 +127,13 @@ function normalizeFooterByLang(lang: "en" | "es") {
       { href: "/services/home-health-aide", label: lang === "es" ? "Asistente de Salud en el Hogar" : "Home Health Aide" },
     ],
     attendantLinks: [
-      { href: "/services/get-paid-to-care-for-a-loved-one", label: lang === "es" ? "Gane dinero por cuidar a un ser querido" : "Get Paid to Care for a Loved One" },
+      { href: "/services/get-paid-to-care-for-a-loved-one", label: lang === "es" ? "Reciba un pago por cuidar a un ser querido" : "Get Paid to Care for a Loved One" },
       { href: "/services/personal-attendant-services", label: lang === "es" ? "Servicios de Asistencia Personal" : "Personal Attendant Services" },
       { href: "/services/companion-care", label: lang === "es" ? "Cuidado de Acompañamiento" : "Companion Care" },
       { href: "/services/respite-care", label: lang === "es" ? "Cuidado de Relevo" : "Respite Care" },
       { href: "/services/daily-lifestyle-support", label: lang === "es" ? "Apoyo Diario" : "Daily Lifestyle Support" },
+      { href: "/services/pediatric-services", label: lang === "es" ? "Cuidado Pediátrico en el Hogar" : "Pediatric Home Care" },
+      { href: "/services/adults-with-disabilities", label: lang === "es" ? "Cuidado para adultos con discapacidades" : "Adults with Disabilities Care" },
     ],
     specialtyLinks: [
       { href: "/services/wound-care", label: lang === "es" ? "Cuidado de heridas" : "Wound care" },
@@ -154,7 +152,7 @@ function normalizeFooterByLang(lang: "en" | "es") {
       { href: "/careers/cna-home-health-aide-application", label: lang === "es" ? "Solicitud CNA / Asistente" : "CNA / Home Health Aide Application" },
     ],
     resourceLinks: [
-      { href: "/employee-resources/evv", label: lang === "es" ? "Ayuda de Reloj EVV" : "EVV Clock-In Help" },
+      { href: "/employee-resources/evv", label: lang === "es" ? "Ayuda con EVV" : "EVV Clock-In Help" },
       { href: "/resources", label: lang === "es" ? "Recursos para Clientes" : "Client & Family Resources" },
       { href: "/employee-resources", label: lang === "es" ? "Recursos para Empleados" : "Employee Resources" },
       { href: "/contact", label: lang === "es" ? "Contáctenos" : "Contact us" },
@@ -374,7 +372,7 @@ export function buildSeedPages(): SeedPageBlueprint[] {
               countySuffix: "Condado",
               resources: "Recursos",
               requestCare: "Solicitar atención",
-              evvHelp: "Ayuda de Reloj EVV",
+              evvHelp: "Ayuda con EVV",
               inHomeCare: "Cuidado en casa",
               clinicalCareTitle: "Opciones integrales de atención",
               clinicalCareDesc: "Atención clínica especializada y servicios de asistencia personal adaptados para familias de DFW.",
@@ -1555,7 +1553,7 @@ export function buildSeedPages(): SeedPageBlueprint[] {
       slug: "employee-resources/evv",
       route: "/employee-resources/evv",
       category: "resources",
-      title: { en: "EVV Clock-In Help", es: "Ayuda de Reloj EVV" },
+      title: { en: "EVV Clock-In Help", es: "Ayuda con EVV" },
       seo: { en: PAGES.evv.en, es: PAGES.evv.es },
       status: "published",
       sections: [
@@ -1579,7 +1577,7 @@ export function buildSeedPages(): SeedPageBlueprint[] {
                 "Monday–Friday 9:00 a.m.–5:00 p.m. Do not leave the visit unrecorded — call us.",
             },
             es: {
-              badge: "Ayuda de Reloj EVV",
+              badge: "Ayuda con EVV",
               title: "Ayuda para registrar entrada y salida en EVV",
               subtitle:
                 "Cada visita debe registrarse mediante EVV. Si no se registra, es posible que la visita no se pague. Existen tres maneras de registrar su entrada y salida.",

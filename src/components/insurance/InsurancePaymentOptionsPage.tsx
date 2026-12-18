@@ -7,8 +7,9 @@ import { useCmsSection } from "@/src/context/CmsContext";
 import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 import { Phone, Check, ArrowRight } from "lucide-react";
 import { siteConfig } from "@/src/constants/siteConfig";
+import { phoneWithExt, telWithExt } from "@/src/constants/phone";
 
-const VERIFY_PHONE = { label: "(972) 848-9174", href: "tel:9728489174" };
+const VERIFY_PHONE = { label: phoneWithExt(1), href: telWithExt(1) };
 const HERO_IMAGE = "/images/services/ot_a.svg";
 
 type Program = { name: string; who: string; detail?: string; plans?: string[] };
@@ -65,6 +66,16 @@ const copy = {
             "Molina Healthcare of Texas",
             "Superior HealthPlan",
             "UnitedHealthcare Community Plan",
+          ],
+          links: [
+            {
+              label: "Learn about Personal Attendant Services →",
+              href: "/services/personal-attendant-services",
+            },
+            {
+              label: "Get paid to care for a loved one →",
+              href: "/services/get-paid-to-care-for-a-loved-one",
+            },
           ],
         },
         {
@@ -165,6 +176,16 @@ const copy = {
             "Molina Healthcare of Texas",
             "Superior HealthPlan",
             "UnitedHealthcare Community Plan",
+          ],
+          links: [
+            {
+              label: "Conozca los Servicios de Asistencia Personal →",
+              href: "/services/personal-attendant-services",
+            },
+            {
+              label: "Reciba un pago por cuidar a un ser querido →",
+              href: "/services/get-paid-to-care-for-a-loved-one",
+            },
           ],
         },
         {
@@ -283,6 +304,8 @@ function SectionHead({
   );
 }
 
+type ProgramLinks = { links?: { label: string; href: string }[] };
+
 export default function InsurancePaymentOptionsPage() {
   const { language } = useLanguage();
   const { data: t } = useCmsSection("insurance-payment-options", "main", copy);
@@ -354,11 +377,11 @@ export default function InsurancePaymentOptionsPage() {
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <a
-                    href={`tel:${siteConfig.contact.phoneTel}`}
+                    href={VERIFY_PHONE.href}
                     className={BTN_GOLD}
                   >
                     <Phone size={16} aria-hidden="true" />
-                    {t.call} {siteConfig.contact.phone}
+                    {t.call} {VERIFY_PHONE.label}
                   </a>
                   <Link href="/contact" className={BTN_GOLD_OUTLINE}>
                     {t.contact}
@@ -475,6 +498,19 @@ export default function InsurancePaymentOptionsPage() {
                       </li>
                     ))}
                   </ul>
+                )}
+                {(p as ProgramLinks).links && (
+                  <div className="mt-5 flex flex-col gap-2">
+                    {(p as ProgramLinks).links!.map((l) => (
+                      <Link
+                        key={l.href}
+                        href={l.href}
+                        className="text-sm font-semibold text-[#996515] underline underline-offset-4 transition-colors hover:text-[#07162C]"
+                      >
+                        {l.label}
+                      </Link>
+                    ))}
+                  </div>
                 )}
               </article>
             ))}

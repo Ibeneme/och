@@ -110,6 +110,7 @@ export default function EmployeeEVVHelpPage() {
       urgentBanner: "Having trouble right now? Call the office at ",
       urgentTime:
         "Monday–Friday 9:00 a.m.–5:00 p.m. Do not leave the visit unrecorded — call us.",
+      afterHours: "After hours, call ext. 2.",
       method1Tag: "Method 1",
       method1Title: "HHAeXchange+ mobile app",
       m1InTitle: "To clock in",
@@ -154,7 +155,7 @@ export default function EmployeeEVVHelpPage() {
       ],
       fobSubmitTitle: "Submit the codes by phone",
       fobSubmitSteps: [
-        "Call the EVV phone number your coordinator gave you (or call the office at (972) 325-1598).",
+        "Call the EVV phone number your coordinator gave you (or call the office at (972) 325-1598, ext. 4).",
         "Press 3 for FOB device.",
         "Press 3 again for FOB clock in or clock out.",
         "Enter your Time & Attendance PIN.",
@@ -162,10 +163,15 @@ export default function EmployeeEVVHelpPage() {
         "Enter the eight-digit clock-in passcode and clock-out passcode when prompted.",
         "Enter your duties one at a time and dial 000 to finish.",
       ],
+      fobMattersTitle: "Two things that matter",
+      fobMattersItems: [
+        "You have seven days. FOB codes expire seven days after the visit date. After that they will not go in and the visit may not be paid. Do not let them pile up.",
+        "You can call from any phone. Unlike the phone method below, FOB codes do not have to be called in from the member's home phone.",
+      ],
       method3Tag: "Method 3",
       method3Title: "Call in by phone",
       m3Desc:
-        "Call from the member's home phone. Use the EVV phone number your coordinator gave you. If you don't have it, call the office at (972) 325-1598.",
+        "Call from the member's home phone. Use the EVV phone number your coordinator gave you. There are two numbers — one for English, one for Spanish. Dial the one for the language you want the prompts in. If you don't have it, call the office at (972) 325-1598, ext. 4.",
       m3InTitle: "To clock in",
       m3InSteps: [
         "From the member's home phone, dial your EVV number.",
@@ -180,6 +186,11 @@ export default function EmployeeEVVHelpPage() {
         "Enter the ID number for each duty performed. If refused, press star (*) then the duty ID.",
         "Dial 00 (or 000) to finish and listen for confirmation.",
       ],
+      specialTitle: "Special situations",
+      specialItems: [
+        "Two members in the same home: clock in once and clock out once. At clock out, enter the first member's duties, dial 00, then the second member's duties, then dial 00 again. If you are not sure which member is primary, ask your coordinator first.",
+        "Live-in cases: clock in when you first arrive. Clock out each morning at the time your coordinator gave you, and enter that day's duties then. The system opens the next shift automatically.",
+      ],
       troubleTitle: "Troubleshooting when it doesn't work",
       troubleTh1: "What's happening",
       troubleTh2: "What to do",
@@ -190,7 +201,7 @@ export default function EmployeeEVVHelpPage() {
         },
         {
           q: "I never got a PIN / lost it",
-          a: "Call the office at (972) 325-1598. We can look it up or reissue it.",
+          a: "Call the office at (972) 325-1598, ext. 4. We can look it up or reissue it.",
         },
         {
           q: "The FOB window is blank",
@@ -204,10 +215,26 @@ export default function EmployeeEVVHelpPage() {
           q: "I forgot to clock in or out",
           a: "Call the office the same day so we can correct it promptly.",
         },
+        {
+          q: "I don't know my duty ID numbers",
+          a: "Your coordinator gives you a duty list for each case. Call the office if you don't have yours.",
+        },
+        {
+          q: "No cell signal",
+          a: "Clock in and out in the app as normal. It sends when you get back in coverage.",
+        },
+        {
+          q: "The member's phone isn't working",
+          a: "Call the office before you leave. Do not skip the clock-out.",
+        },
+        {
+          q: "I have FOB codes I haven't called in",
+          a: "Call them in now. They expire seven days after the visit date.",
+        },
       ],
       guidesTitle: "Official HHAeXchange guides",
       guidesDesc:
-        "These are HHAeXchange's own guides. The phone instructions are a blank template — the dial-in numbers are not printed in it. Use the steps above, and call the office at (972) 325-1598 if you need your number.",
+        "These are HHAeXchange's own guides. The phone instructions are a blank template — the dial-in numbers are not printed in it. Use the steps above, and call the office at (972) 325-1598, ext. 4 if you need your number.",
       guide1:
         "Clocking in and out with the HHAeXchange+ mobile app — Knowledge base",
       guide2: "Texas EVV phone instructions (PDF, ~1.2 MB) — Job aid",
@@ -217,7 +244,7 @@ export default function EmployeeEVVHelpPage() {
         "Video: Clocking in and out with the HHAeXchange+ mobile app (3:36) — Training video",
     },
     es: {
-      badge: "Ayuda de Reloj EVV",
+      badge: "Ayuda con EVV",
       title: "Cómo registrar entradas y salidas con EVV",
       subtitle:
         "Cada visita debe registrarse a través de EVV. Si no se registra, es posible que no se pague. Elija el método configurado para su caso:",
@@ -227,6 +254,7 @@ export default function EmployeeEVVHelpPage() {
       urgentBanner: "¿Tiene problemas ahora mismo? Llame a la oficina al ",
       urgentTime:
         "lunes a viernes de 9:00 a.m. a 5:00 p.m. No deje la visita sin registrar.",
+      afterHours: "Fuera del horario de oficina, llame a la ext. 2.",
       method1Tag: "Método 1",
       method1Title: "Aplicación móvil HHAeXchange+",
       m1InTitle: "Para registrar la entrada (Clock In)",
@@ -271,7 +299,7 @@ export default function EmployeeEVVHelpPage() {
       ],
       fobSubmitTitle: "Envío de códigos por teléfono",
       fobSubmitSteps: [
-        "Llame al número de teléfono EVV que le dio su coordinador (o llame a la oficina al (972) 325-1598).",
+        "Llame al número de teléfono EVV que le dio su coordinador (o llame a la oficina al (972) 325-1598, ext. 4).",
         "Presione 3 para dispositivo FOB.",
         "Presione 3 nuevamente para entrada o salida de FOB.",
         "Ingrese su PIN de Tiempo y Asistencia.",
@@ -279,10 +307,15 @@ export default function EmployeeEVVHelpPage() {
         "Ingrese el código de entrada y salida de ocho dígitos cuando se le solicite.",
         "Ingrese sus tareas una por una y marque 000 para terminar.",
       ],
+      fobMattersTitle: "Dos cosas importantes",
+      fobMattersItems: [
+        "Tiene siete días. Los códigos del FOB vencen siete días después de la fecha de la visita. Después de eso no se aceptan y es posible que la visita no se pague. No deje que se acumulen.",
+        "Puede llamar desde cualquier teléfono. A diferencia del método por teléfono, los códigos del FOB no tienen que registrarse desde el teléfono de la casa del miembro.",
+      ],
       method3Tag: "Método 3",
       method3Title: "Llamada telefónica (Call in by phone)",
       m3Desc:
-        "Llame desde el teléfono de la casa del miembro. Use el número de teléfono EVV que le dio su coordinador. Si no lo tiene, llame a la oficina al (972) 325-1598.",
+        "Llame desde el teléfono de la casa del miembro. Use el número de teléfono EVV que le dio su coordinador. Hay dos números: uno en inglés y otro en español. Marque el del idioma en que quiera escuchar las instrucciones. Si no lo tiene, llame a la oficina al (972) 325-1598, ext. 4.",
       m3InTitle: "Para registrar entrada",
       m3InSteps: [
         "Desde el teléfono de la casa del miembro, marque su número EVV.",
@@ -297,6 +330,11 @@ export default function EmployeeEVVHelpPage() {
         "Ingrese el número de ID para cada tarea realizada. Si fue rechazada, presione asterisco (*) y luego el ID de la tarea.",
         "Marque 00 (o 000) para terminar y escuchar la confirmación.",
       ],
+      specialTitle: "Situaciones especiales",
+      specialItems: [
+        "Dos miembros en la misma casa: registre la entrada una vez y la salida una vez. Al registrar la salida, ingrese las tareas del primer miembro, marque 00, luego las tareas del segundo miembro y marque 00 otra vez. Si no sabe cuál miembro es el principal, pregunte primero a su coordinador.",
+        "Casos con asistente que vive en la casa: registre la entrada cuando llegue por primera vez. Registre la salida cada mañana a la hora que le dio su coordinador e ingrese las tareas de ese día en ese momento. El sistema abre el siguiente turno automáticamente.",
+      ],
       troubleTitle: "Solución de problemas",
       troubleTh1: "Qué está pasando",
       troubleTh2: "Qué hacer",
@@ -307,7 +345,7 @@ export default function EmployeeEVVHelpPage() {
         },
         {
           q: "Nunca recibí un PIN / lo perdí",
-          a: "Llame a la oficina al (972) 325-1598. Podemos buscarlo o reemitirlo.",
+          a: "Llame a la oficina al (972) 325-1598, ext. 4. Podemos buscarlo o reemitirlo.",
         },
         {
           q: "La ventana del FOB está en blanco",
@@ -321,10 +359,26 @@ export default function EmployeeEVVHelpPage() {
           q: "Olvidé registrar la entrada o salida",
           a: "Llame a la oficina el mismo día para que podamos corregirlo a tiempo.",
         },
+        {
+          q: "No sé los números de identificación de mis tareas",
+          a: "Su coordinador le da una lista de tareas para cada caso. Llame a la oficina si no tiene la suya.",
+        },
+        {
+          q: "No hay señal de celular",
+          a: "Registre la entrada y la salida en la aplicación como siempre. Se envía cuando vuelva a tener señal.",
+        },
+        {
+          q: "El teléfono del miembro no funciona",
+          a: "Llame a la oficina antes de irse. No deje de registrar la salida.",
+        },
+        {
+          q: "Tengo códigos del FOB que no he registrado",
+          a: "Regístrelos ahora. Vencen siete días después de la fecha de la visita.",
+        },
       ],
       guidesTitle: "Guías oficiales de HHAeXchange",
       guidesDesc:
-        "Estas son guías propias de HHAeXchange. Las instrucciones telefónicas son una plantilla en blanco: los números de marcado no están impresos en ella. Use los pasos anteriores y llame a la oficina al (972) 325-1598 si necesita su número.",
+        "Estas son guías propias de HHAeXchange. Las instrucciones telefónicas son una plantilla en blanco: los números de marcado no están impresos en ella. Use los pasos anteriores y llame a la oficina al (972) 325-1598, ext. 4 si necesita su número.",
       guide1:
         "Registro de entrada y salida con la app móvil HHAeXchange+ — Base de conocimientos",
       guide2:
@@ -414,12 +468,12 @@ export default function EmployeeEVVHelpPage() {
             <p className="min-w-0 break-words leading-relaxed">
               {t.urgentBanner}
               <a
-                href="tel:9723251598"
+                href="tel:+19723251598,4"
                 className="whitespace-nowrap font-mono font-bold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07162C]"
               >
-                {PHONE}
+                {PHONE}, ext. 4
               </a>
-              , {t.urgentTime}
+              , {t.urgentTime} {t.afterHours}
             </p>
           </div>
         </div>
@@ -466,6 +520,12 @@ export default function EmployeeEVVHelpPage() {
             <H3>{t.fobSubmitTitle}</H3>
             <Steps items={t.fobSubmitSteps} />
           </div>
+          <aside className="rounded-2xl border border-[#07162C]/10 bg-[#F4F4F2] p-5 sm:p-6">
+            <h4 className="font-semibold text-[#07162C]">
+              {t.fobMattersTitle}
+            </h4>
+            <Bullets items={t.fobMattersItems} />
+          </aside>
         </Method>
 
         {/* ===== Method 3 ===== */}
@@ -479,6 +539,10 @@ export default function EmployeeEVVHelpPage() {
             <H3>{t.m3OutTitle}</H3>
             <Steps items={t.m3OutSteps} />
           </div>
+          <aside className="rounded-2xl border border-[#07162C]/10 bg-[#F4F4F2] p-5 sm:p-6">
+            <h4 className="font-semibold text-[#07162C]">{t.specialTitle}</h4>
+            <Bullets items={t.specialItems} />
+          </aside>
         </Method>
 
         {/* ===== Troubleshooting ===== */}

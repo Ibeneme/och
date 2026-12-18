@@ -5,11 +5,6 @@ import Link from "@/src/components/LocaleLink";
 import {
   Phone,
   ArrowRight,
-  ShieldCheck,
-  FileText,
-  Download,
-  Lock,
-  Users,
   AlertCircle,
   HelpCircle,
   ChevronDown,
@@ -20,6 +15,7 @@ import { useCmsSection } from "@/src/context/CmsContext";
 import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 import content from "@/src/locales/resources/resources.json";
 import { siteConfig } from "@/src/constants/siteConfig";
+import { withLinks } from "@/src/components/legal/LegalDocument";
 
 /* Restyled to match Request Care layout:
    soft gray canvas #F4F4F2, pill badges with number chips, large light headings,
@@ -67,33 +63,6 @@ export default function ResourcesPage() {
     { question: t.faq4Q, answer: t.faq4A },
     { question: t.faq5Q, answer: t.faq5A },
     { question: t.faq6Q, answer: t.faq6A },
-  ];
-
-  const categories = [
-    {
-      title: t.cat1Title,
-      items: [t.cat1Item1, t.cat1Item2, t.cat1Item3],
-    },
-    {
-      title: t.cat2Title,
-      items: [t.cat2Item1, t.cat2Item2, t.cat2Item3],
-    },
-    {
-      title: t.cat3Title,
-      items: [t.cat3Item1, t.cat3Item2, t.cat3Item3],
-    },
-    {
-      title: t.cat4Title,
-      items: [t.cat4Item1, t.cat4Item2, t.cat4Item3],
-    },
-    {
-      title: t.cat5Title,
-      items: [t.cat5Item1, t.cat5Item2, t.cat5Item3],
-    },
-    {
-      title: t.cat6Title,
-      items: [t.cat6Item1, t.cat6Item2, t.cat6Item3],
-    },
   ];
 
   return (
@@ -171,98 +140,11 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      {/* ===== Quick Facts Bento Grid ===== */}
-      <section className="px-4 pb-16 sm:px-6">
-        <div className={container}>
-          <div className="mb-5 text-center">
-            <Pill n="02" label="Core Pillars" />
-          </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { label: t.rightsLabel, sub: t.rightsSub, icon: ShieldCheck },
-              { label: t.educLabel, sub: t.educSub, icon: Users },
-              { label: t.formsLabel, sub: t.formsSub, icon: Download },
-              { label: t.privacyLabel, sub: t.privacySub, icon: Lock },
-            ].map((item, i) => {
-              const IconComponent = item.icon;
-              return (
-                <div
-                  key={item.label}
-                  className={`flex flex-col justify-between p-6 ${card}`}
-                >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#07162C] text-[#E4B95A]">
-                    <IconComponent size={18} />
-                  </div>
-                  <div className="mt-6">
-                    <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#996515]">
-                      {item.sub}
-                    </span>
-                    <span className="ohh-serif mt-1 block text-lg font-medium text-[#07162C]">
-                      {item.label}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ===== Knowledge Base Bento ===== */}
-      <section className="px-4 pb-16 sm:px-6">
-        <div className={container}>
-          <div className="mb-10 text-center">
-            <Pill n="03" label={t.knowledgeBadge} />
-            <h2 className={`${heading} mt-4 text-3xl sm:text-4xl`}>
-              {t.knowledgeTitle}
-            </h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm text-[#07162C]/70">
-              {t.knowledgeDesc}
-            </p>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {categories.map((cat) => (
-              <div
-                key={cat.title}
-                className={`flex flex-col justify-between p-7 ${card}`}
-              >
-                <div>
-                  <span className="inline-block rounded-full border border-[#07162C]/20 bg-white px-3 py-1 text-xs font-medium text-[#07162C]">
-                    {t.resourceGuideBadge || "Resource guide"}
-                  </span>
-                  <h3
-                    className={`${heading} mt-4 text-xl font-medium leading-snug`}
-                  >
-                    {cat.title}
-                  </h3>
-                  <ul className="mt-4 space-y-2.5">
-                    {cat.items.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 text-sm text-[#07162C]/75 leading-relaxed"
-                      >
-                        <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#996515]" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="mt-6 flex items-center justify-between border-t border-[#07162C]/10 pt-4 text-xs font-semibold text-[#996515]">
-                  <span>{t.availableNow}</span>
-                  <span>{t.freeAccess}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ===== FAQ Accordions ===== */}
       <section className="px-4 pb-16 sm:px-6">
         <div className="mx-auto max-w-3xl">
           <div className="mb-8 text-center">
-            <Pill n="04" label={t.faqBadge} />
+            <Pill n="02" label={t.faqBadge} />
             <h2 className={`${heading} mt-4 text-3xl sm:text-4xl`}>
               {t.faqTitle}
             </h2>
@@ -297,7 +179,10 @@ export default function ResourcesPage() {
                   </button>
                   {isOpen && (
                     <div className="px-6 pb-6 text-sm leading-relaxed text-[#07162C]/70 sm:text-base">
-                      {faq.answer}
+                      {withLinks(
+                        faq.answer,
+                        "font-semibold text-[#996515] underline underline-offset-4 hover:text-[#07162C]"
+                      )}
                     </div>
                   )}
                 </div>
@@ -309,7 +194,7 @@ export default function ResourcesPage() {
 
       {/* ===== Urgent + Legal Bento Row ===== */}
       <section className="px-4 pb-20 sm:px-6 lg:pb-24">
-        <div className={`${container} grid gap-4 lg:grid-cols-2`}>
+        <div className={`${container} grid gap-4`}>
           <div className="flex flex-col justify-between rounded-3xl bg-[#07162C] p-8 text-white sm:p-10">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3 py-1 text-xs font-medium text-[#E4B95A]">
@@ -327,34 +212,15 @@ export default function ResourcesPage() {
               <span className="text-xs font-bold uppercase tracking-wider text-white/50">
                 {t.emergencyProtocol}
               </span>
-              <span className="ohh-serif text-3xl font-normal text-[#E4B95A]">
+              <a
+                href="tel:911"
+                className={`ohh-serif text-3xl font-normal text-[#E4B95A] underline-offset-4 hover:underline ${focusRing}`}
+              >
                 {t.call911}
-              </span>
+              </a>
             </div>
           </div>
 
-          <div className={`flex flex-col justify-between p-8 sm:p-10 ${card}`}>
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#07162C]/15 px-3 py-1 text-xs font-medium text-[#07162C]">
-                <FileText size={14} />
-                <span>{t.legalBadge}</span>
-              </span>
-              <h3 className={`${heading} mt-5 text-2xl sm:text-3xl`}>
-                {t.legalTitle}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#07162C]/70 sm:text-base">
-                {t.legalDesc}
-              </p>
-            </div>
-            <div className="mt-8 flex items-end justify-between gap-4 border-t border-[#07162C]/10 pt-6">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#996515]">
-                {t.statusLabel}
-              </span>
-              <span className="ohh-serif text-xl font-medium text-[#07162C]">
-                {t.servingSince}
-              </span>
-            </div>
-          </div>
         </div>
       </section>
           <CmsCustomSections pageSlug="resources" />

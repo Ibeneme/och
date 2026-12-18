@@ -1,6 +1,6 @@
 "use client";
 
-import LegalDocument, { Section, Bullets, ExtLink } from "./LegalDocument";
+import LegalDocument, { Section, Bullets, ExtLink, withLinks } from "./LegalDocument";
 import { useLanguage } from "@/src/context/LanguageContext";
 
 const link = "text-[#0B4A8F] underline underline-offset-2 hover:text-[#07162C]";
@@ -18,14 +18,15 @@ const COPY = {
       "This policy covers our website and marketing communications. It is not our HIPAA Notice of Privacy Practices. If you receive care from One Community, our use of your health information is governed by HIPAA and our [Notice of Privacy Practices](/notice-of-privacy-practices), which we provide at the start of care and post on this website.",
     s1Title: "1. Information You Give Us",
     s1Items: [
-      "Contact and consultation forms: Name, phone number, email address, the service or location you are asking about, and anything you write in the message field. Form submissions are sent directly to our own website server and then to our staff by email. The analytics and advertising tags described in Section 3 do not receive the contents of what you type into our forms.",
-      "Referral forms: Patient and physician referral details submitted through our online referral forms, including patient name, contact details, clinical background information needed for intake, and referring provider details.",
-      "Caregiver and employment inquiries: Name, phone number, and email address submitted through our caregiver-interest forms. Full job applications are completed on separate hiring and application platforms that we link to; those platforms' own privacy terms also apply to what you enter there.",
+      "Care request form: your name, phone number, and email address; the name, date of birth (optional), county, and ZIP code of the person who needs care; insurance type, health plan, and member ID (optional); the help needed; and anything you write in the message field.",
+      "Referral form: the referral source's details and the clinical information needed for intake, including the patient's name, date of birth, contact details, insurance, diagnoses, ordering physician, and any documents you upload.",
+      "Both forms are provided by Jotform, a HIPAA-compliant form service that has signed a business associate agreement with us. Submissions go to our intake team. Information about a person's health or care submitted through these forms is protected health information, and we handle it under HIPAA and our Notice of Privacy Practices. The analytics and advertising tools described in Section 3 do not receive the contents of these forms.",
+      "Job applications: our CNA and home health aide application is provided by GoHighLevel and appears on our Careers pages. It collects your contact information and the answers you give about your experience and availability. We do not collect Social Security numbers, banking information, or copies of identification through it.",
       "Phone calls: Calls to the numbers on our Site are connected through our call-tracking provider (see Section 3). Calls may be recorded and transcribed for quality, training, staffing, and compliance purposes.",
       "Text messages: If you give us your mobile number, we may text you about your inquiry, scheduling, or employment. The full SMS terms are in Section 6.",
     ],
     s1Note:
-      "Please do not submit detailed medical information, Social Security numbers, or financial account numbers through general website forms. If care is established, we collect what is needed through secure channels covered by HIPAA.",
+      "Please do not include Social Security numbers or financial account numbers in any form, and do not send health information by regular email.",
     s2Title: "2. Information Collected Automatically",
     s2Intro:
       "When you browse the Site, we and the providers listed in Section 3 automatically receive standard technical data: your IP address, device and browser type, the pages you view, how you reached the Site (for example, a search result or an ad, including ad-click identifiers such as a Google click ID), and identifiers stored in cookies. The cookies currently set by the Site fall into four groups:",
@@ -140,7 +141,7 @@ const COPY = {
       "By providing your mobile number to One Community — on a website form, by phone, or in writing — you consent to receive text messages from us about your inquiry, care coordination, scheduling, or employment. Message frequency varies. Message and data rates may apply. Reply STOP at any time to stop receiving texts, or HELP for help; you can also call 972-325-1598. Consent to receive text messages is not a condition of receiving services or employment. No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging opt-in data and consent are not sold or shared with any third party except the messaging platform that delivers our texts.",
     s7Title: "7. Health Information and HIPAA",
     s7Text:
-      "One Community is a HIPAA covered entity. Protected health information we create or receive in providing care is used and disclosed only as permitted by HIPAA and as described in our [Notice of Privacy Practices](/notice-of-privacy-practices) — not under this website policy, and never for third-party advertising. Our website forms are intended for contact information only; the Site is not a channel for submitting medical records or detailed health information beyond secure referral intake, and our advertising and analytics tags are not connected to our clinical or patient record systems.",
+      "One Community is a HIPAA covered entity. Protected health information we create or receive in providing care, including information submitted through our Request Care and Refer a Patient forms, is used and disclosed only as permitted by HIPAA and as described in our [Notice of Privacy Practices](/notice-of-privacy-practices). It is never used for third-party advertising. Our analytics and advertising tools do not receive form contents and are not connected to our clinical or patient record systems.",
     s8Title: "8. When We Share Information",
     s8Items: [
       "Service providers: Service providers that operate parts of the Site and our communications for us, including website hosting and security, the analytics and advertising measurement tools listed in Section 3, our call and text platform, hiring and application platforms, and email. They may use the information only to provide those services to us.",
@@ -157,7 +158,7 @@ const COPY = {
       "The Site uses HTTPS encryption, and we limit access to submitted information to staff who need it. No website or transmission method is completely secure, which is one more reason not to submit sensitive details through unencrypted web forms.",
     s11Title: "11. Your Privacy Choices and Rights",
     s11Text:
-      "Regardless of where you live, you may contact us to request a copy of the information we hold about you from the Site, correct it, ask us to delete it, or opt out of marketing communications. Call 972-325-1598 or email privacy@onechh.com, and we will respond within a reasonable time. Depending on your state of residence, you may have additional rights under state privacy law; requests about protected health information are handled under HIPAA and our [Notice of Privacy Practices](/notice-of-privacy-practices) instead. We will never treat you differently for exercising a privacy right.",
+      "Regardless of where you live, you may contact us to request a copy of the information we hold about you from the Site, correct it, ask us to delete it, or opt out of marketing communications. Call (972) 325-1598 or email privacy@onechh.com, and we will respond within a reasonable time. Depending on your state of residence, you may have additional rights under state privacy law; requests about protected health information are handled under HIPAA and our [Notice of Privacy Practices](/notice-of-privacy-practices) instead. We will never treat you differently for exercising a privacy right.",
     s12Title: "12. Children",
     s12Text:
       "The Site is intended for adults — family members, caregivers, and prospective employees. It is not directed to children under 13, and we do not knowingly collect personal information from children online. Care we provide to pediatric patients is arranged with a parent or guardian and governed by HIPAA, not by this website policy.",
@@ -172,12 +173,12 @@ const COPY = {
       "JACOP Healthcare Services, Inc. d/b/a One Community Home Health",
       "3560 Quannah Drive",
       "Grand Prairie, Texas 75052",
-      "Phone: 972-325-1598",
+      "Phone: (972) 325-1598",
       "Email: privacy@onechh.com",
     ],
   },
   es: {
-    title: "Privacy Policy",
+    title: "Política de privacidad",
     updated: "Last updated:",
     contents: "Contents",
     intro1:
@@ -186,14 +187,15 @@ const COPY = {
       "This policy covers our website and marketing communications. It is not our HIPAA Notice of Privacy Practices. If you receive care from One Community, our use of your health information is governed by HIPAA and our [Notice of Privacy Practices](/notice-of-privacy-practices), which we provide at the start of care and post on this website.",
     s1Title: "1. Information You Give Us",
     s1Items: [
-      "Contact and consultation forms: Name, phone number, email address, the service or location you are asking about, and anything you write in the message field. Form submissions are sent directly to our own website server and then to our staff by email. The analytics and advertising tags described in Section 3 do not receive the contents of what you type into our forms.",
-      "Referral forms: Patient and physician referral details submitted through our online referral forms, including patient name, contact details, clinical background information needed for intake, and referring provider details.",
-      "Caregiver and employment inquiries: Name, phone number, and email address submitted through our caregiver-interest forms. Full job applications are completed on separate hiring and application platforms that we link to; those platforms' own privacy terms also apply to what you enter there.",
+      "Care request form: your name, phone number, and email address; the name, date of birth (optional), county, and ZIP code of the person who needs care; insurance type, health plan, and member ID (optional); the help needed; and anything you write in the message field.",
+      "Referral form: the referral source's details and the clinical information needed for intake, including the patient's name, date of birth, contact details, insurance, diagnoses, ordering physician, and any documents you upload.",
+      "Both forms are provided by Jotform, a HIPAA-compliant form service that has signed a business associate agreement with us. Submissions go to our intake team. Information about a person's health or care submitted through these forms is protected health information, and we handle it under HIPAA and our Notice of Privacy Practices. The analytics and advertising tools described in Section 3 do not receive the contents of these forms.",
+      "Job applications: our CNA and home health aide application is provided by GoHighLevel and appears on our Careers pages. It collects your contact information and the answers you give about your experience and availability. We do not collect Social Security numbers, banking information, or copies of identification through it.",
       "Phone calls: Calls to the numbers on our Site are connected through our call-tracking provider (see Section 3). Calls may be recorded and transcribed for quality, training, staffing, and compliance purposes.",
       "Text messages: If you give us your mobile number, we may text you about your inquiry, scheduling, or employment. The full SMS terms are in Section 6.",
     ],
     s1Note:
-      "Please do not submit detailed medical information, Social Security numbers, or financial account numbers through general website forms. If care is established, we collect what is needed through secure channels covered by HIPAA.",
+      "Please do not include Social Security numbers or financial account numbers in any form, and do not send health information by regular email.",
     s2Title: "2. Information Collected Automatically",
     s2Intro:
       "When you browse the Site, we and the providers listed in Section 3 automatically receive standard technical data: your IP address, device and browser type, the pages you view, how you reached the Site (for example, a search result or an ad, including ad-click identifiers such as a Google click ID), and identifiers stored in cookies. The cookies currently set by the Site fall into four groups:",
@@ -308,7 +310,7 @@ const COPY = {
       "By providing your mobile number to One Community — on a website form, by phone, or in writing — you consent to receive text messages from us about your inquiry, care coordination, scheduling, or employment. Message frequency varies. Message and data rates may apply. Reply STOP at any time to stop receiving texts, or HELP for help; you can also call 972-325-1598. Consent to receive text messages is not a condition of receiving services or employment. No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging opt-in data and consent are not sold or shared with any third party except the messaging platform that delivers our texts.",
     s7Title: "7. Health Information and HIPAA",
     s7Text:
-      "One Community is a HIPAA covered entity. Protected health information we create or receive in providing care is used and disclosed only as permitted by HIPAA and as described in our [Notice of Privacy Practices](/notice-of-privacy-practices) — not under this website policy, and never for third-party advertising. Our website forms are intended for contact information only; the Site is not a channel for submitting medical records or detailed health information beyond secure referral intake, and our advertising and analytics tags are not connected to our clinical or patient record systems.",
+      "One Community is a HIPAA covered entity. Protected health information we create or receive in providing care, including information submitted through our Request Care and Refer a Patient forms, is used and disclosed only as permitted by HIPAA and as described in our [Notice of Privacy Practices](/notice-of-privacy-practices). It is never used for third-party advertising. Our analytics and advertising tools do not receive form contents and are not connected to our clinical or patient record systems.",
     s8Title: "8. When We Share Information",
     s8Items: [
       "Service providers: Service providers that operate parts of the Site and our communications for us, including website hosting and security, the analytics and advertising measurement tools listed in Section 3, our call and text platform, hiring and application platforms, and email. They may use the information only to provide those services to us.",
@@ -325,7 +327,7 @@ const COPY = {
       "The Site uses HTTPS encryption, and we limit access to submitted information to staff who need it. No website or transmission method is completely secure, which is one more reason not to submit sensitive details through unencrypted web forms.",
     s11Title: "11. Your Privacy Choices and Rights",
     s11Text:
-      "Regardless of where you live, you may contact us to request a copy of the information we hold about you from the Site, correct it, ask us to delete it, or opt out of marketing communications. Call 972-325-1598 or email privacy@onechh.com, and we will respond within a reasonable time. Depending on your state of residence, you may have additional rights under state privacy law; requests about protected health information are handled under HIPAA and our [Notice of Privacy Practices](/notice-of-privacy-practices) instead. We will never treat you differently for exercising a privacy right.",
+      "Regardless of where you live, you may contact us to request a copy of the information we hold about you from the Site, correct it, ask us to delete it, or opt out of marketing communications. Call (972) 325-1598 or email privacy@onechh.com, and we will respond within a reasonable time. Depending on your state of residence, you may have additional rights under state privacy law; requests about protected health information are handled under HIPAA and our [Notice of Privacy Practices](/notice-of-privacy-practices) instead. We will never treat you differently for exercising a privacy right.",
     s12Title: "12. Children",
     s12Text:
       "The Site is intended for adults — family members, caregivers, and prospective employees. It is not directed to children under 13, and we do not knowingly collect personal information from children online. Care we provide to pediatric patients is arranged with a parent or guardian and governed by HIPAA, not by this website policy.",
@@ -340,7 +342,7 @@ const COPY = {
       "JACOP Healthcare Services, Inc. d/b/a One Community Home Health",
       "3560 Quannah Drive",
       "Grand Prairie, Texas 75052",
-      "Phone: 972-325-1598",
+      "Phone: (972) 325-1598",
       "Email: privacy@onechh.com",
     ],
   },
@@ -373,7 +375,19 @@ export default function PrivacyPolicyContent() {
   return (
     <LegalDocument
       title={c.title}
-      lang={L}
+      // The Spanish page still shows the English policy text (item 68):
+      // mark it as English, keep the Spanish heading, and add the note.
+      lang="en"
+      titleLang={L}
+      notice={
+        L === "es" ? (
+          <p lang="es" className="mx-auto max-w-3xl">
+            Esta página está disponible en inglés. Si necesita ayuda para
+            entenderla en español, llame al (972) 325-1598 o escriba a
+            privacy@onechh.com.
+          </p>
+        ) : undefined
+      }
       lastUpdated={LAST_UPDATED}
       lastUpdatedLabel={c.updated}
       contentsLabel={c.contents}
@@ -397,7 +411,7 @@ export default function PrivacyPolicyContent() {
     >
       <div className="space-y-4">
         <p>{c.intro1}</p>
-        <p>{c.intro2}</p>
+        <p>{withLinks(c.intro2, link)}</p>
       </div>
 
       <Section id={ids.s1} title={c.s1Title}>
@@ -431,7 +445,7 @@ export default function PrivacyPolicyContent() {
       </Section>
 
       <Section id={ids.s7} title={c.s7Title}>
-        <p>{c.s7Text}</p>
+        <p>{withLinks(c.s7Text, link)}</p>
       </Section>
 
       <Section id={ids.s8} title={c.s8Title}>
@@ -448,7 +462,7 @@ export default function PrivacyPolicyContent() {
       </Section>
 
       <Section id={ids.s11} title={c.s11Title}>
-        <p>{c.s11Text}</p>
+        <p>{withLinks(c.s11Text, link)}</p>
       </Section>
 
       <Section id={ids.s12} title={c.s12Title}>

@@ -24,6 +24,7 @@
       "Social Workers & Care Coordinators",
       "Patients, Family Members & Authorized Representatives"
     ],
+    "familiesLine": "Families: please use our [Request Care form](/request-care).",
     "scopeBadge": "Clinical Scope",
     "scopeTitle": "Conditions & Service Needs Commonly Referred",
     "scopeDesc": "Our multidisciplinary team provides physician-directed clinical support for various recovery and long-term management needs:",
@@ -32,7 +33,10 @@
       "Physical, occupational, and speech therapy",
       "Post-surgical rehabilitation & wound care management",
       "Chronic disease oversight (diabetes, cardiac, respiratory)",
-      "Medical social services and home health aide assistance"
+      "Medical social services and home health aide assistance",
+      "Personal attendant services and Community First Choice (STAR+PLUS)",
+      "Primary Home Care and Community Attendant Services",
+      "Respite care for family caregivers"
     ],
     "workflowBadge": "Workflow & Steps",
     "workflowTitle": "Referral Review & Insurance Verification Process",
@@ -108,6 +112,7 @@
       "Trabajadores Sociales y Coordinadores de Cuidado",
       "Pacientes, Familiares y Representantes Autorizados"
     ],
+    "familiesLine": "Familias: usen nuestro [formulario Solicitar Atención](/request-care).",
     "scopeBadge": "Alcance Clínico",
     "scopeTitle": "Condiciones y Necesidades Comúnmente Derivadas",
     "scopeDesc": "Nuestro equipo multidisciplinario brinda apoyo clínico dirigido por médicos:",
@@ -116,7 +121,10 @@
       "Terapia física, ocupacional y del habla",
       "Rehabilitación post-quirúrgica y manejo de heridas",
       "Supervisión de enfermedades crónicas (diabetes, cardíacas, respiratorias)",
-      "Servicios sociales médicos y asistencia de auxiliares de salud"
+      "Servicios sociales médicos y asistencia de auxiliares de salud",
+      "Servicios de asistencia personal y Community First Choice (STAR+PLUS)",
+      "Primary Home Care y Community Attendant Services",
+      "Cuidado de relevo para cuidadores familiares"
     ],
     "workflowBadge": "Flujo de Trabajo y Pasos",
     "workflowTitle": "Proceso de Revisión y Verificación de Seguros",

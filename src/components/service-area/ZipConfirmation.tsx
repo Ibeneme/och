@@ -2,7 +2,7 @@
 
 import { Phone } from "lucide-react";
 import { useLanguage } from "@/src/context/LanguageContext";
-import { siteConfig } from "@/src/constants/siteConfig";
+import { phoneWithExt, telWithExt } from "@/src/constants/phone";
 
 /**
  * "Not sure if we cover your address?" line (A4 #4). Render it everywhere the
@@ -16,7 +16,6 @@ export default function ZipConfirmation({
   className?: string;
 }) {
   const { language } = useLanguage();
-  const { phone, phoneTel } = siteConfig.contact;
   const dark = tone === "dark";
 
   const lead =
@@ -38,13 +37,13 @@ export default function ZipConfirmation({
     >
       <span>{lead}</span>
       <a
-        href={`tel:${phoneTel}`}
+        href={telWithExt(1)}
         className={`inline-flex items-center gap-1.5 font-semibold underline decoration-[#E4B95A] underline-offset-4 ${
           dark ? "text-[#E4B95A]" : "text-[#07162C]"
         }`}
       >
         <Phone size={14} aria-hidden="true" />
-        {call} {phone}
+        {call} {phoneWithExt(1)}
       </a>
       <span>{rest}</span>
     </p>

@@ -58,12 +58,12 @@ export const PAGES = {
     en: {
       title: "Leadership & Our Story",
       description:
-        "Meet the leadership behind One Community Home Health, formerly JACOP Healthcare Services, Inc., serving clients since 2010.",
+        "Meet the leadership of JACOP Healthcare Services, Inc., doing business as One Community Home Health, serving clients since 2010.",
     },
     es: {
       title: "Liderazgo y Nuestra Historia",
       description:
-        "Conozca al equipo directivo de One Community Home Health, antes JACOP Healthcare Services, Inc., al servicio de nuestros clientes desde 2010.",
+        "Conozca al equipo directivo de JACOP Healthcare Services, Inc., haciendo negocios como One Community Home Health, al servicio de nuestros clientes desde 2010.",
     },
   },
   whoWeServe: {
@@ -381,12 +381,12 @@ export const PAGES = {
     en: {
       title: "Pediatric Home Health Services",
       description:
-        "Compassionate in-home nursing and therapy for children, with family-centered support to help every child thrive.",
+        "In-home respite and attendant care for children with medical needs or disabilities in North Texas. We accept STAR Kids, STAR, CHIP, and private pay.",
     },
     es: {
       title: "Servicios Pediátricos a Domicilio",
       description:
-        "Enfermería y terapia compasivas en casa para niños, con apoyo centrado en la familia para ayudar a cada niño a prosperar.",
+        "Cuidado de relevo y asistencia en el hogar para niños con necesidades médicas o discapacidades en el norte de Texas. Aceptamos STAR Kids, STAR, CHIP y pago privado.",
     },
   },
   adultsWithDisabilities: {
@@ -522,12 +522,12 @@ export const PAGES = {
     en: {
       title: "Home Health Care in Grand Prairie, TX | One Community Home Health",
       description:
-        "Medicare-certified skilled nursing, physical therapy, and home health aide services in Grand Prairie, Texas. Call (972) 325-1598.",
+        "Medicare-certified skilled nursing, physical therapy, and home health aide services in Grand Prairie, Texas. Call (972) 325-1598, ext. 1.",
     },
     es: {
       title: "Atención Médica en el Hogar en Grand Prairie, TX | One Community Home Health",
       description:
-        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en Grand Prairie, Texas. Llame al (972) 325-1598.",
+        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en Grand Prairie, Texas. Llame al (972) 325-1598, ext. 1.",
     },
   },
   cityArlington: {
@@ -537,12 +537,12 @@ export const PAGES = {
     en: {
       title: "Home Health Care in Arlington, TX | One Community Home Health",
       description:
-        "Medicare-certified skilled nursing, physical therapy, and home health aide services in Arlington, Texas. Call (972) 325-1598.",
+        "Medicare-certified skilled nursing, physical therapy, and home health aide services in Arlington, Texas. Call (972) 325-1598, ext. 1.",
     },
     es: {
       title: "Atención Médica en el Hogar en Arlington, TX | One Community Home Health",
       description:
-        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en Arlington, Texas. Llame al (972) 325-1598.",
+        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en Arlington, Texas. Llame al (972) 325-1598, ext. 1.",
     },
   },
   cityFortWorth: {
@@ -552,12 +552,12 @@ export const PAGES = {
     en: {
       title: "Home Health Care in Fort Worth, TX | One Community Home Health",
       description:
-        "Medicare-certified skilled nursing, physical therapy, and home health aide services in Fort Worth, Texas. Call (972) 325-1598.",
+        "Medicare-certified skilled nursing, physical therapy, and home health aide services in Fort Worth, Texas. Call (972) 325-1598, ext. 1.",
     },
     es: {
       title: "Atención Médica en el Hogar en Fort Worth, TX | One Community Home Health",
       description:
-        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en Fort Worth, Texas. Llame al (972) 325-1598.",
+        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en Fort Worth, Texas. Llame al (972) 325-1598, ext. 1.",
     },
   },
   cityIrving: {
@@ -567,12 +567,12 @@ export const PAGES = {
     en: {
       title: "Home Health Care in Irving, TX | One Community Home Health",
       description:
-        "Medicare-certified skilled nursing, physical therapy, and home health aide services in Irving, Texas. Call (972) 325-1598.",
+        "Medicare-certified skilled nursing, physical therapy, and home health aide services in Irving, Texas. Call (972) 325-1598, ext. 1.",
     },
     es: {
       title: "Atención Médica en el Hogar en Irving, TX | One Community Home Health",
       description:
-        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en Irving, Texas. Llame al (972) 325-1598.",
+        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en Irving, Texas. Llame al (972) 325-1598, ext. 1.",
     },
   },
   cityDallas: {
@@ -582,12 +582,12 @@ export const PAGES = {
     en: {
       title: "Home Health Care in Dallas, TX | One Community Home Health",
       description:
-        "Medicare-certified skilled nursing, physical therapy, and home health aide services in Dallas, Texas. Call (972) 325-1598.",
+        "Medicare-certified skilled nursing, physical therapy, and home health aide services in Dallas, Texas. Call (972) 325-1598, ext. 1.",
     },
     es: {
       title: "Atención Médica en el Hogar en Dallas, TX | One Community Home Health",
       description:
-        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en Dallas, Texas. Llame al (972) 325-1598.",
+        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en Dallas, Texas. Llame al (972) 325-1598, ext. 1.",
     },
   },
   cityMansfield: {
@@ -597,12 +597,12 @@ export const PAGES = {
     en: {
       title: "Home Health Care in Mansfield, TX | One Community Home Health",
       description:
-        "Medicare-certified skilled nursing, physical therapy, and home health aide services in Mansfield, Texas. Call (972) 325-1598.",
+        "Medicare-certified skilled nursing, physical therapy, and home health aide services in Mansfield, Texas. Call (972) 325-1598, ext. 1.",
     },
     es: {
       title: "Atención Médica en el Hogar en Mansfield, TX | One Community Home Health",
       description:
-        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en Mansfield, Texas. Llame al (972) 325-1598.",
+        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en Mansfield, Texas. Llame al (972) 325-1598, ext. 1.",
     },
   },
   cityDesoto: {
@@ -612,12 +612,12 @@ export const PAGES = {
     en: {
       title: "Home Health Care in DeSoto, TX | One Community Home Health",
       description:
-        "Medicare-certified skilled nursing, physical therapy, and home health aide services in DeSoto, Texas. Call (972) 325-1598.",
+        "Medicare-certified skilled nursing, physical therapy, and home health aide services in DeSoto, Texas. Call (972) 325-1598, ext. 1.",
     },
     es: {
       title: "Atención Médica en el Hogar en DeSoto, TX | One Community Home Health",
       description:
-        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en DeSoto, Texas. Llame al (972) 325-1598.",
+        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en DeSoto, Texas. Llame al (972) 325-1598, ext. 1.",
     },
   },
   cityDuncanville: {
@@ -627,12 +627,12 @@ export const PAGES = {
     en: {
       title: "Home Health Care in Duncanville, TX | One Community Home Health",
       description:
-        "Medicare-certified skilled nursing, physical therapy, and home health aide services in Duncanville, Texas. Call (972) 325-1598.",
+        "Medicare-certified skilled nursing, physical therapy, and home health aide services in Duncanville, Texas. Call (972) 325-1598, ext. 1.",
     },
     es: {
       title: "Atención Médica en el Hogar en Duncanville, TX | One Community Home Health",
       description:
-        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en Duncanville, Texas. Llame al (972) 325-1598.",
+        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en Duncanville, Texas. Llame al (972) 325-1598, ext. 1.",
     },
   },
   cityCedarHill: {
@@ -642,12 +642,12 @@ export const PAGES = {
     en: {
       title: "Home Health Care in Cedar Hill, TX | One Community Home Health",
       description:
-        "Medicare-certified skilled nursing, physical therapy, and home health aide services in Cedar Hill, Texas. Call (972) 325-1598.",
+        "Medicare-certified skilled nursing, physical therapy, and home health aide services in Cedar Hill, Texas. Call (972) 325-1598, ext. 1.",
     },
     es: {
       title: "Atención Médica en el Hogar en Cedar Hill, TX | One Community Home Health",
       description:
-        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en Cedar Hill, Texas. Llame al (972) 325-1598.",
+        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en Cedar Hill, Texas. Llame al (972) 325-1598, ext. 1.",
     },
   },
   cityGarland: {
@@ -657,12 +657,12 @@ export const PAGES = {
     en: {
       title: "Home Health Care in Garland, TX | One Community Home Health",
       description:
-        "Medicare-certified skilled nursing, physical therapy, and home health aide services in Garland, Texas. Call (972) 325-1598.",
+        "Medicare-certified skilled nursing, physical therapy, and home health aide services in Garland, Texas. Call (972) 325-1598, ext. 1.",
     },
     es: {
       title: "Atención Médica en el Hogar en Garland, TX | One Community Home Health",
       description:
-        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en Garland, Texas. Llame al (972) 325-1598.",
+        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en Garland, Texas. Llame al (972) 325-1598, ext. 1.",
     },
   },
   cityMesquite: {
@@ -672,12 +672,12 @@ export const PAGES = {
     en: {
       title: "Home Health Care in Mesquite, TX | One Community Home Health",
       description:
-        "Medicare-certified skilled nursing, physical therapy, and home health aide services in Mesquite, Texas. Call (972) 325-1598.",
+        "Medicare-certified skilled nursing, physical therapy, and home health aide services in Mesquite, Texas. Call (972) 325-1598, ext. 1.",
     },
     es: {
       title: "Atención Médica en el Hogar en Mesquite, TX | One Community Home Health",
       description:
-        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en Mesquite, Texas. Llame al (972) 325-1598.",
+        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en Mesquite, Texas. Llame al (972) 325-1598, ext. 1.",
     },
   },
   cityPlano: {
@@ -687,12 +687,12 @@ export const PAGES = {
     en: {
       title: "Home Health Care in Plano, TX | One Community Home Health",
       description:
-        "Medicare-certified skilled nursing, physical therapy, and home health aide services in Plano, Texas. Call (972) 325-1598.",
+        "Medicare-certified skilled nursing, physical therapy, and home health aide services in Plano, Texas. Call (972) 325-1598, ext. 1.",
     },
     es: {
       title: "Atención Médica en el Hogar en Plano, TX | One Community Home Health",
       description:
-        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en Plano, Texas. Llame al (972) 325-1598.",
+        "Enfermería especializada, fisioterapia y asistentes de salud en el hogar certificados por Medicare en Plano, Texas. Llame al (972) 325-1598, ext. 1.",
     },
   },
   privacy: {
@@ -756,14 +756,13 @@ export const PAGES = {
   noticeOfPrivacyPractices: {
     path: "/notice-of-privacy-practices",
     priority: 0.1,
-    noindex: true,
     en: {
-      title: "Notice of Privacy Practices (Print Version)",
+      title: "Notice of Privacy Practices",
       description:
         "Printable version of the Notice of Privacy Practices for One Community Home Health.",
     },
     es: {
-      title: "Aviso de Prácticas de Privacidad (Versión para Imprimir)",
+      title: "Aviso de Prácticas de Privacidad",
       description:
         "Versión imprimible del Aviso de Prácticas de Privacidad de One Community Home Health.",
     },

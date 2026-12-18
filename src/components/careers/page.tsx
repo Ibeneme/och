@@ -91,28 +91,55 @@ function ArrowCircle() {
 export default function CareersPage() {
   const { language } = useLanguage();
   const { data: t } = useCmsSection("careers", "main", content);
+  // Spanish for the lines listed in the edits (item 65); other lines stay as they are.
+  const es = (en: string, spanish: string) =>
+    language === "es" ? spanish : en;
 
   const stats = [
-    { label: "Nurse-Founded Leadership", sub: "Clinical Excellence" },
-    { label: "Serving Clients Since 2010", sub: "Trusted Track Record" },
-    { label: "Individualized Care", sub: "Person-Centered Approach" },
-    { label: "Dignity & Independence", sub: "At-Home Living" },
+    {
+      label: es("Nurse-Founded Leadership", "Liderazgo fundado por una enfermera"),
+      sub: es("Clinical Excellence", "Excelencia clínica"),
+    },
+    {
+      label: es("Serving Clients Since 2010", "Sirviendo a clientes desde 2010"),
+      sub: "Trusted Track Record",
+    },
+    {
+      label: es("Individualized Care", "Atención individualizada"),
+      sub: "Person-Centered Approach",
+    },
+    {
+      label: "Dignity & Independence",
+      sub: es("At-Home Living", "Vida en el hogar"),
+    },
   ];
 
   const roles = [
     {
-      role: "Registered Nurses (RN)",
-      desc: "Skilled nursing visits, care coordination & clinical leadership",
-      tag: "Clinical",
+      role: es("Registered Nurses (RN)", "Enfermeras registradas (RN)"),
+      desc: es(
+        "Skilled nursing visits, care coordination & clinical leadership",
+        "Visitas de enfermería especializada, coordinación de la atención y liderazgo clínico"
+      ),
+      tag: es("Clinical", "Clínico"),
     },
     {
-      role: "Licensed Vocational / Practical Nurses (LVN/LPN)",
-      desc: "Hands-on clinical care under RN supervision",
-      tag: "Clinical",
+      role: es(
+        "Licensed Vocational / Practical Nurses (LVN/LPN)",
+        "Enfermeras vocacionales con licencia (LVN/LPN)"
+      ),
+      desc: es(
+        "Hands-on clinical care under RN supervision",
+        "Atención clínica directa bajo la supervisión de una RN"
+      ),
+      tag: es("Clinical", "Clínico"),
     },
     {
       role: "Physical Therapists",
-      desc: "Mobility, strength & functional recovery in the home",
+      desc: es(
+        "Mobility, strength & functional recovery in the home",
+        "Movilidad, fuerza y recuperación funcional en el hogar"
+      ),
       tag: "Therapy",
     },
     {
@@ -122,27 +149,39 @@ export default function CareersPage() {
     },
     {
       role: "Speech-Language Pathologists",
-      desc: "Communication, swallowing & cognitive support",
+      desc: es(
+        "Communication, swallowing & cognitive support",
+        "Apoyo en comunicación, deglución y cognición"
+      ),
       tag: "Therapy",
     },
     {
       role: "Medical Social Workers",
-      desc: "Psychosocial support & resource coordination",
-      tag: "Support",
+      desc: es(
+        "Psychosocial support & resource coordination",
+        "Apoyo psicosocial y coordinación de recursos"
+      ),
+      tag: es("Support", "Apoyo"),
     },
     {
-      role: "Home Health Aides / CNAs",
-      desc: "Personal care, companionship & daily assistance",
-      tag: "Care",
+      role: es("Home Health Aides / CNAs", "Asistentes de salud en el hogar / CNA"),
+      desc: es(
+        "Personal care, companionship & daily assistance",
+        "Cuidado personal, compañía y asistencia diaria"
+      ),
+      tag: es("Care", "Cuidado"),
     },
     {
-      role: "Intake & Office Support",
+      role: es("Intake & Office Support", "Admisión y apoyo de oficina"),
       desc: "Client onboarding & referral management",
       tag: "Operations",
     },
     {
       role: "Administrative Roles",
-      desc: "Operations, scheduling & team coordination",
+      desc: es(
+        "Operations, scheduling & team coordination",
+        "Operaciones, programación y coordinación del equipo"
+      ),
       tag: "Operations",
     },
   ];
@@ -150,18 +189,27 @@ export default function CareersPage() {
   const whyItems = [
     {
       title: "Compassion & Dignity",
-      desc: "Every interaction is grounded in respect for the client and family.",
+      desc: es(
+        "Every interaction is grounded in respect for the client and family.",
+        "Cada interacción se basa en el respeto por el cliente y su familia."
+      ),
     },
     {
-      title: "Clinical Accountability",
-      desc: "Nurse-led standards and professional growth opportunities.",
+      title: es("Clinical Accountability", "Responsabilidad clínica"),
+      desc: es(
+        "Nurse-led standards and professional growth opportunities.",
+        "Estándares dirigidos por enfermería y oportunidades de crecimiento profesional."
+      ),
     },
     {
-      title: "Reliable Support",
-      desc: "We support clients, families, caregivers—and our team members.",
+      title: es("Reliable Support", "Apoyo confiable"),
+      desc: es(
+        "We support clients, families, caregivers—and our team members.",
+        "Apoyamos a los clientes, las familias, los cuidadores y a los miembros de nuestro equipo."
+      ),
     },
     {
-      title: "Nurse-Founded Culture",
+      title: es("Nurse-Founded Culture", "Cultura fundada por una enfermera"),
       desc: "Led by Angela Ananti, BSN, RN. Serving DFW families since 2010.",
     },
   ];
@@ -276,7 +324,7 @@ export default function CareersPage() {
                   {r.desc}
                 </p>
                 <a
-                  href={phoneHref}
+                  href="tel:+19723251598,3"
                   className={`mt-6 inline-flex items-center justify-between gap-3 text-sm ${textLink} no-underline`}
                 >
                   <span className="underline decoration-[#E4B95A] decoration-2 underline-offset-4">

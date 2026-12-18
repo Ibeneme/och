@@ -3,7 +3,6 @@
 import Link from "@/src/components/LocaleLink";
 import Image from "next/image";
 import {
-  ArrowRight,
   Users,
   ShieldCheck,
   HeartHandshake,
@@ -34,19 +33,19 @@ const defaultPathways = {
       {
         title: "Seniors",
         desc: "Supporting safety, independence, recovery, and quality of life at home through specialized assistance and personalized care routines.",
-        badge: "",
+        badge: "Compassionate",
         image: "/images/home_e.jpg",
-        footerText: "Request consultation",
-        href: "/request-care",
+        footerText: "Learn more",
+        href: "/who-we-serve#support-0",
         actionType: "button",
         isDark: false,
       },
       {
         title: "Veterans",
-        desc: "Respectful care and direct links to official VA resources for veterans and eligible families seeking dependable home assistance.",
+        desc: "Respectful in-home care for veterans and eligible family members, coordinated with VA Community Care.",
         badge: "Trusted",
         image: "/images/home_b.jpg",
-        footerText: "Official VA Resource Integration",
+        footerText: "Learn more",
         href: "/services/veteran-care",
         actionType: "text",
         isDark: false,
@@ -56,17 +55,17 @@ const defaultPathways = {
         desc: "Person-centered support that promotes dignity, everyday independence, and tailored assistance structured around unique personal needs.",
         badge: "Personalized",
         image: "/images/home_c.jpg",
-        footerText: "Customized Daily Support",
+        footerText: "Learn more",
         href: "/services/personal-attendant-services",
         actionType: "text",
         isDark: false,
       },
       {
-        title: "Pediatric Service",
+        title: "Pediatric Services",
         desc: "In-home respite and attendant care for children with medical needs or disabilities. We accept STAR Kids, STAR, and CHIP, as well as private pay.",
-        badge: "",
+        badge: "Family-centered",
         image: "/images/paediatric-care.jpg",
-        footerText: "Explore Pediatric Services",
+        footerText: "Learn more",
         href: "/services/pediatric-services",
         actionType: "cta",
         isDark: true,
@@ -82,19 +81,19 @@ const defaultPathways = {
       {
         title: "Adultos Mayores",
         desc: "Apoyando la seguridad, independencia, recuperación y calidad de vida en el hogar a través de asistencia especializada y rutinas personalizadas.",
-        badge: "",
+        badge: "Compasivo",
         image: "/images/home_e.jpg",
-        footerText: "Solicitar consulta",
-        href: "/request-care",
+        footerText: "Más información",
+        href: "/who-we-serve#support-0",
         actionType: "button",
         isDark: false,
       },
       {
         title: "Veteranos",
-        desc: "Cuidado respetuoso y enlaces directos a recursos oficiales de VA para veteranos y familias elegibles que buscan asistencia confiable en el hogar.",
+        desc: "Atención respetuosa en el hogar para veteranos y familiares elegibles, coordinada con VA Community Care.",
         badge: "De Confianza",
         image: "/images/home_b.jpg",
-        footerText: "Integración de Recursos Oficiales de VA",
+        footerText: "Más información",
         href: "/services/veteran-care",
         actionType: "text",
         isDark: false,
@@ -104,17 +103,17 @@ const defaultPathways = {
         desc: "Apoyo centrado en la persona que promueve la dignidad, la independencia diaria y asistencia personalizada estructurada según necesidades únicas.",
         badge: "Personalizado",
         image: "/images/home_c.jpg",
-        footerText: "Apoyo Diario Personalizado",
+        footerText: "Más información",
         href: "/services/personal-attendant-services",
         actionType: "text",
         isDark: false,
       },
       {
-        title: "Servicio Pediátrico",
+        title: "Servicios Pediátricos",
         desc: "Cuidado de relevo y asistencia en el hogar para niños con necesidades médicas o discapacidades. Aceptamos STAR Kids, STAR y CHIP, además de pago privado.",
-        badge: "",
+        badge: "Centrado en la familia",
         image: "/images/paediatric-care.jpg",
-        footerText: "Explorar Servicios Pediátricos",
+        footerText: "Más información",
         href: "/services/pediatric-services",
         actionType: "cta",
         isDark: true,
@@ -194,11 +193,7 @@ export default function ServicesLandingPage() {
                         <span className="rounded-full bg-[#E4B95A] px-3.5 py-1.5 text-[11px] font-black uppercase tracking-wider text-[#07162C]">
                           {pathway.badge}
                         </span>
-                      ) : (
-                        <span className="font-mono text-xs font-bold uppercase tracking-widest text-white/40">
-                          0{idx + 1}
-                        </span>
-                      )}
+                      ) : null}
                     </div>
 
                     <div className="space-y-6">
@@ -226,32 +221,13 @@ export default function ServicesLandingPage() {
                     </div>
 
                     <div className="mt-8 pt-8">
-                      {pathway.actionType === "button" ? (
-                        <Link
-                          href={pathway.href || "/request-care"}
-                          className="group/link inline-flex w-full items-center justify-between text-sm font-bold text-white transition-colors hover:text-[#E4B95A]"
-                        >
-                          <span>{pathway.footerText}</span>
-                          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E4B95A] text-[#07162C] transition-transform duration-300 group-hover/link:translate-x-1">
-                            <ArrowRight className="h-4 w-4" />
-                          </div>
-                        </Link>
-                      ) : pathway.actionType === "cta" ? (
-                        <Link
-                          href={pathway.href || "/services/pediatric-services"}
-                          className="block w-full rounded-full border border-[#E4B95A] bg-[#E4B95A] px-6 py-3.5 text-center text-sm font-bold text-[#07162C] transition-all hover:bg-[#EDC878]"
-                        >
-                          {pathway.footerText}
-                        </Link>
-                      ) : (
-                        <Link
-                          href={pathway.href || "/request-care"}
-                          className="inline-flex w-full items-center justify-between text-xs font-black uppercase tracking-widest text-[#E4B95A] hover:underline"
-                        >
-                          <span>{pathway.footerText}</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
-                      )}
+                      {/* All four cards use the same gold "Learn more" button. */}
+                      <Link
+                        href={pathway.href || "/request-care"}
+                        className="block w-full rounded-full border border-[#E4B95A] bg-[#E4B95A] px-6 py-3.5 text-center text-sm font-bold text-[#07162C] transition-all hover:bg-[#EDC878]"
+                      >
+                        {pathway.footerText}
+                      </Link>
                     </div>
                   </div>
                 );

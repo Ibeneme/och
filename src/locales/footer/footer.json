@@ -7,6 +7,10 @@
     "subtitle": {
       "en": "Compassionate home care, right where family is.",
       "es": "Cuidado en casa compasivo, justo donde está la familia."
+    },
+    "spanishCallback": {
+      "en": "Se habla español. If you call and a Spanish-speaking team member isn't available right then, leave your name and number and we'll call you back the same business day.",
+      "es": "Hablamos español. Si llama y en ese momento no hay alguien disponible que hable español, deje su nombre y número de teléfono. Le devolveremos la llamada el mismo día hábil."
     }
   },
   "buttons": {
@@ -158,21 +162,24 @@
     }
   ],
   "office": {
+    "phoneLabel": {
+      "en": "Phone",
+      "es": "Teléfono"
+    },
+    "phoneLines": {
+      "en": ["(972) 325-1598", "Ext. 1 Intake & referrals", "Ext. 2 Client services (24 hours)", "Ext. 3 Careers", "Ext. 4 Human resources"],
+      "es": ["(972) 325-1598", "Ext. 1 Admisión y referencias", "Ext. 2 Servicios al cliente (24 horas)", "Ext. 3 Empleos", "Ext. 4 Recursos humanos"]
+    },
     "locationLabel": { "en": "Location & office", "es": "Ubicación y oficina" },
     "hoursLabel": { "en": "Admin hours", "es": "Horario administrativo" },
     "hoursNote": {
-      "en": "24/7 on-call for current clients",
-      "es": "Guardia 24/7 para clientes actuales"
+      "en": "24/7 for current clients: ext. 2",
+      "es": "Guardia 24/7 para clientes actuales: ext. 2"
     },
     "coverageLabel": { "en": "Care & coverage", "es": "Cobertura de cuidado" },
     "coverageLines": {
-      "en": "DFW Metroplex wide",
-      "es": "Todo el Metroplex DFW"
-    },
-    "portalsLabel": { "en": "Portals & careers", "es": "Portales y carreras" },
-    "portalsLines": {
-      "en": "HHAeXchange employee access",
-      "es": "Acceso de empleados HHAeXchange"
+      "en": "8 North Texas counties",
+      "es": "8 condados del norte de Texas"
     },
     "directionsLink": {
       "en": "Get directions & full contact info",

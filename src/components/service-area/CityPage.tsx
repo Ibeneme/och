@@ -15,7 +15,6 @@ import {
 } from "@/src/constants/serviceArea";
 import { CITY_CONTENT } from "@/src/content/cityPages";
 import { PAGES, type PageKey } from "@/src/seo/pages";
-import insurance from "@/src/locales/insurance/insurance-payment.json";
 import ZipConfirmation from "./ZipConfirmation";
 import RequestCareEmbed from "@/src/components/RequestCareEmbed";
 
@@ -33,12 +32,31 @@ const SERVICE_KEYS: PageKey[] = [
   "dailyLifestyle", "personalAttendant", "getPaidToCare",
 ];
 
-const INSURANCE_KEYS = [
-  "medicare", "medicaid", "molina", "superior", "wellpoint", "aetna", "va", "private",
-] as const;
-
-type Dict = Record<string, { en: string; es: string }>;
-const ins = insurance as unknown as Dict;
+/** Insurance rows (title, note), matching the Insurance page. */
+const INSURANCE_ROWS = {
+  en: [
+    ["Medicare", "Parts A and B"],
+    ["Texas Medicaid (STAR+PLUS, STAR, STAR Kids, CHIP)", "Accepted"],
+    ["Molina Healthcare of Texas", "Accepted"],
+    ["Superior HealthPlan", "Accepted"],
+    ["UnitedHealthcare Community Plan", "Accepted"],
+    ["Wellpoint Texas", "Accepted"],
+    ["Aetna Better Health of Texas", "Accepted"],
+    ["VA Community Care", "Requires VA referral and authorization"],
+    ["Private pay", "Accepted"],
+  ],
+  es: [
+    ["Medicare", "Partes A y B"],
+    ["Medicaid de Texas (STAR+PLUS, STAR, STAR Kids, CHIP)", "Aceptado"],
+    ["Molina Healthcare of Texas", "Aceptado"],
+    ["Superior HealthPlan", "Aceptado"],
+    ["UnitedHealthcare Community Plan", "Aceptado"],
+    ["Wellpoint Texas", "Aceptado"],
+    ["Aetna Better Health of Texas", "Aceptado"],
+    ["VA Community Care", "Requiere remisión y autorización del VA"],
+    ["Pago privado", "Aceptado"],
+  ],
+} as const;
 
 const COPY = {
   en: {
@@ -280,15 +298,13 @@ export default function CityPage({ slug }: { slug: CitySlug }) {
               </Link>
             </div>
             <ul className="grid content-start gap-2 sm:grid-cols-2 lg:col-span-7">
-              {INSURANCE_KEYS.map((k) => (
+              {INSURANCE_ROWS[lang].map(([title, note]) => (
                 <li
-                  key={k}
+                  key={title}
                   className="rounded-2xl border border-[#07162C]/10 bg-[#F4F4F2] p-3 text-sm"
                 >
-                  <span className="block font-semibold">{ins[`ins.${k}.title`][lang]}</span>
-                  <span className="block text-xs text-[#07162C]/60">
-                    {ins[`ins.${k}.badge`][lang]}
-                  </span>
+                  <span className="block font-semibold">{title}</span>
+                  <span className="block text-xs text-[#07162C]/60">{note}</span>
                 </li>
               ))}
             </ul>

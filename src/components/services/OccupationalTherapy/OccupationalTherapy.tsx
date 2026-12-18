@@ -58,7 +58,7 @@ export default function OccupationalTherapyComponent() {
                   <ArrowRight size={16} />
                 </Link>
                 <a
-                  href="tel:9723251598"
+                  href="tel:+19723251598,1"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-[#07162C]/20 bg-white px-7 py-3.5 text-sm font-semibold text-[#07162C] transition-colors hover:border-[#07162C]"
                 >
                   <Phone size={16} />

@@ -16,7 +16,7 @@ import {
   Coffee,
   Clock,
   Sparkles,
-  ShoppingBag,
+  Wallet,
   Medal,
   Accessibility,
   ArrowRight,
@@ -46,10 +46,20 @@ const ATTENDANT_ICONS = [
   Coffee,
   Clock,
   Sparkles,
-  ShoppingBag,
   Medal,
   Accessibility,
 ];
+
+/** Icon for each attendant card by the page it links to (position is only the fallback). */
+const ATTENDANT_ICON_BY_HREF: Record<string, typeof Coffee> = {
+  "/services/personal-attendant-services": Hand,
+  "/services/get-paid-to-care-for-a-loved-one": Wallet,
+  "/services/companion-care": Coffee,
+  "/services/respite-care": Clock,
+  "/services/daily-lifestyle-support": Sparkles,
+  "/services/veteran-care": Medal,
+  "/services/adults-with-disabilities": Accessibility,
+};
 
 interface ServiceCardItem {
   title: string;
@@ -82,15 +92,16 @@ const defaultCore = {
       { title: "Medical Social Services", description: "Guidance with resources, counseling, and care coordination to support emotional and social needs.", href: "/services/medical-social-services" },
       { title: "Home Health Aide", description: "Hands-on assistance with personal care, mobility, and daily living tasks under clinical supervision.", href: "/services/home-health-aide" },
       { title: "Wound Care", description: "Expert assessment and management of complex or chronic wounds to promote healing.", href: "/services/wound-care" },
-      { title: "Medication & Chronic Disease Management", description: "Support with medication adherence and ongoing management of chronic health conditions.", href: "/services/medication-management" },
+      { title: "Medication & Chronic Disease Management", description: "Support with medication adherence and ongoing management of chronic health conditions.", href: "/services/chronic-disease-management" },
       { title: "Post-Surgical / Post-Hospital Care", description: "Seamless recovery support after surgery or hospital discharge to reduce readmission risk.", href: "/services/post-surgical-care" },
       { title: "Fall Prevention & Home Safety", description: "Home evaluations and strategies designed to reduce fall risk and improve safety.", href: "/services/fall-prevention" },
     ] as ServiceCardItem[],
     attendantServices: [
+      { title: "Personal Attendant Services", description: "Hands-on help with bathing, dressing, meals, and getting around safely at home.", href: "/services/personal-attendant-services" },
+      { title: "Get Paid to Care for a Loved One", description: "A family member or friend may be able to be hired and paid as the attendant.", href: "/services/get-paid-to-care-for-a-loved-one" },
       { title: "Companion Care", description: "Friendly presence and engagement to reduce isolation and support emotional wellbeing.", href: "/services/companion-care" },
       { title: "Respite Care", description: "Temporary relief for family caregivers while ensuring continuous, reliable support.", href: "/services/respite-care" },
       { title: "Daily Lifestyle Support", description: "Assistance with routines, light household tasks, and maintaining independence at home.", href: "/services/daily-lifestyle-support" },
-      { title: "Approved Errand Support", description: "Help with essential errands such as prescription pickup and light shopping when approved.", href: "/services/personal-attendant-services" },
       { title: "Veteran Care", description: "Respectful, specialized support tailored for veterans and coordinated with available benefits.", href: "/services/veteran-care" },
       { title: "Adults with Disabilities", description: "Person-centered care that promotes dignity, autonomy, and individualized daily support.", href: "/services/adults-with-disabilities" },
     ] as ServiceCardItem[],
@@ -119,15 +130,16 @@ const defaultCore = {
       { title: "Servicios Sociales Médicos", description: "Orientación con recursos, asesoramiento y coordinación de cuidados para apoyar las necesidades emocionales y sociales.", href: "/services/medical-social-services" },
       { title: "Auxiliar de Salud en el Hogar", description: "Asistencia práctica con cuidado personal, movilidad y tareas de la vida diaria bajo supervisión clínica.", href: "/services/home-health-aide" },
       { title: "Cuidado de Heridas", description: "Evaluación y manejo experto de heridas complejas o crónicas para promover la cicatrización.", href: "/services/wound-care" },
-      { title: "Gestión de Medicamentos y Enfermedades Crónicas", description: "Apoyo con la adherencia a la medicación y manejo continuo de condiciones de salud crónicas.", href: "/services/medication-management" },
+      { title: "Gestión de Medicamentos y Enfermedades Crónicas", description: "Apoyo con la adherencia a la medicación y manejo continuo de condiciones de salud crónicas.", href: "/services/chronic-disease-management" },
       { title: "Cuidado Post-Quirúrgico / Post-Hospitalario", description: "Apoyo de recuperación sin interrupciones después de una cirugía o alta hospitalaria para reducir el riesgo de reingreso.", href: "/services/post-surgical-care" },
       { title: "Prevención de Caídas y Seguridad en el Hogar", description: "Evaluaciones del hogar y estrategias diseñadas para reducir el riesgo de caídas y mejorar la seguridad.", href: "/services/fall-prevention" },
     ] as ServiceCardItem[],
     attendantServices: [
+      { title: "Servicios de Asistencia Personal", description: "Ayuda práctica para bañarse, vestirse, comer y moverse con seguridad en casa.", href: "/services/personal-attendant-services" },
+      { title: "Reciba un Pago por Cuidar a un Ser Querido", description: "Un familiar o amigo puede ser contratado y recibir pago como asistente.", href: "/services/get-paid-to-care-for-a-loved-one" },
       { title: "Cuidado de Compañía", description: "Presencia amigable y compromiso para reducir el aislamiento y apoyar el bienestar emocional.", href: "/services/companion-care" },
       { title: "Cuidado de Respiro", description: "Alivio temporal para los cuidadores familiares asegurando un apoyo continuo y confiable.", href: "/services/respite-care" },
       { title: "Apoyo Diario de Estilo de Vida", description: "Asistencia con rutinas, tareas domésticas ligeras y mantenimiento de la independencia en el hogar.", href: "/services/daily-lifestyle-support" },
-      { title: "Apoyo en Mandados Aprobados", description: "Ayuda con diligencias esenciales como recogida de recetas y compras ligeras cuando esté aprobado.", href: "/services/personal-attendant-services" },
       { title: "Cuidado para Veteranos", description: "Apoyo respetuoso y especializado adaptado para veteranos y coordinado con los beneficios disponibles.", href: "/services/veteran-care" },
       { title: "Adultos con Discapacidades", description: "Cuidado centrado en la persona que promueve la dignidad, autonomía y apoyo diario individualizado.", href: "/services/adults-with-disabilities" },
     ] as ServiceCardItem[],
@@ -206,7 +218,8 @@ export default function CoreServicesPage() {
             const Icon =
               activeTab === "skilled"
                 ? SKILLED_ICONS[idx % SKILLED_ICONS.length]
-                : ATTENDANT_ICONS[idx % ATTENDANT_ICONS.length];
+                : (service.href && ATTENDANT_ICON_BY_HREF[service.href]) ||
+                  ATTENDANT_ICONS[idx % ATTENDANT_ICONS.length];
             const inner = (
               <div className="flex flex-col justify-between h-full">
                 <div>

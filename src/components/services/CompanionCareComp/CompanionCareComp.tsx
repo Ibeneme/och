@@ -82,7 +82,7 @@ export default function CompanionCareComp() {
 
             <div className="lg:col-span-5">
               <div className={card}>
-                <div className="relative mb-6 h-64 w-full overflow-hidden rounded-2xl">
+                <div className="relative mb-6 aspect-[2400/1792] max-h-64 w-full overflow-hidden rounded-2xl">
                   <img
                     src="/images/services/ot_f.svg"
                     alt="Warm companion care and friendly engagement at home"

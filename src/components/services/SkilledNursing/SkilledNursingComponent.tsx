@@ -89,7 +89,7 @@ export default function SkilledNursingComponent() {
             {/* Hero Feature Card */}
             <div className="lg:col-span-5">
               <div className={card}>
-                <div className="relative mb-6 h-64 w-full overflow-hidden rounded-2xl">
+                <div className="relative mb-6 aspect-[2400/1792] max-h-64 w-full overflow-hidden rounded-2xl">
                   <img
                     src="/images/home_a.jpg"
                     alt="Nurse caring for a client at home"

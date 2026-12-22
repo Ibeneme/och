@@ -374,7 +374,7 @@ export default function InsurancePaymentOptionsPage() {
                 src={HERO_IMAGE}
                 alt=""
                 aria-hidden="true"
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full! w-full object-cover"
               />
               <div
                 className="absolute inset-0 bg-[#07162C]/85"

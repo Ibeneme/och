@@ -127,7 +127,7 @@ export async function getLanguagesFromDb(onlyEnabled = true): Promise<LanguageDT
 
 /**
  * Saved copy of everything the public pages need, shared by all visitors, so a
- * page view never waits on the database (that used to take up to a minute).
+ * page view does not reload the whole site from the database.
  *  - Every CMS save calls revalidatePath("/", "layout"), which clears the copy.
  *  - After an hour it is refreshed in the background while visitors keep
  *    getting the current copy.

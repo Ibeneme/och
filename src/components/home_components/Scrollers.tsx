@@ -112,7 +112,7 @@ const defaultCoverage = {
     medicareBody:
       "Medicare covers skilled care at home: nursing, physical, occupational, and speech therapy, medical social services, and home health aide visits ordered as part of your plan of care.",
     medicareNote:
-      "You need both Medicare Part A and Part B. We can't accept Part A alone or Part B alone. Coverage depends on eligibility and documented medical necessity, and your physician must order the services.",
+      "To receive care from us, you need both Medicare Part A and Part B. We can't accept Part A alone or Part B alone. Coverage depends on eligibility and documented medical necessity, and your physician must order the services.",
     medicaidTitle: "Texas Medicaid",
     medicaidLead: "Managed care and traditional programs",
     medicaidBody:
@@ -154,7 +154,7 @@ const defaultCoverage = {
     medicareBody:
       "Medicare cubre la atención especializada en el hogar: enfermería, terapia física, ocupacional y del habla, servicios sociales médicos y visitas de auxiliares de salud en el hogar indicadas en su plan de atención.",
     medicareNote:
-      "Necesita tanto la Parte A como la Parte B de Medicare. No podemos aceptar solo la Parte A ni solo la Parte B. La cobertura depende de la elegibilidad y de la necesidad médica documentada, y su médico debe ordenar los servicios.",
+      "Para recibir atención con nosotros, necesita tanto la Parte A como la Parte B de Medicare. No podemos aceptar solo la Parte A ni solo la Parte B. La cobertura depende de la elegibilidad y de la necesidad médica documentada, y su médico debe ordenar los servicios.",
     medicaidTitle: "Medicaid de Texas",
     medicaidLead: "Atención administrada y programas tradicionales",
     medicaidBody:

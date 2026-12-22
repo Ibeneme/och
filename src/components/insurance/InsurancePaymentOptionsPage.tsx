@@ -49,7 +49,7 @@ const copy = {
       title: "Medicare-certified home health",
       body: "We are a Medicare-certified home health agency. Medicare covers skilled care at home: nursing, physical therapy, occupational therapy, speech therapy, medical social services, and home health aide visits ordered as part of your plan of care.",
       callout:
-        "You need both Medicare Part A and Part B. We are not able to accept Part A alone or Part B alone.",
+        "To receive care from us, you need both Medicare Part A and Part B. We are not able to accept Part A alone or Part B alone.",
       note: "Coverage is subject to eligibility and documented medical necessity, and your physician must order the services.",
     },
     medicaid: {
@@ -158,7 +158,7 @@ const copy = {
       title: "Salud en el hogar certificada por Medicare",
       body: "Somos una agencia de salud en el hogar certificada por Medicare. Medicare cubre la atención especializada en el hogar: enfermería, terapia física, terapia ocupacional, terapia del habla, servicios sociales médicos y visitas de auxiliares de salud en el hogar indicadas en su plan de atención.",
       callout:
-        "Necesita tanto la Parte A como la Parte B de Medicare. No podemos aceptar solo la Parte A ni solo la Parte B.",
+        "Para recibir atención con nosotros, necesita tanto la Parte A como la Parte B de Medicare. No podemos aceptar solo la Parte A ni solo la Parte B.",
       note: "La cobertura depende de la elegibilidad y de la necesidad médica documentada, y su médico debe ordenar los servicios.",
     },
     medicaid: {

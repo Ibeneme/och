@@ -74,7 +74,7 @@ export default function ChronicDiseaseManagementComp() {
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-[#07162C]/20 bg-white px-7 py-3.5 text-sm font-semibold text-[#07162C] transition-colors hover:border-[#07162C]"
                 >
                   <Phone size={16} />
-                  <span>Call (972) 325-1598, ext. 1</span>
+                  <span>{t.callUs}</span>
                 </a>
               </div>
             </div>
@@ -205,7 +205,7 @@ export default function ChronicDiseaseManagementComp() {
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E4B95A] bg-[#E4B95A] px-7 py-3.5 text-sm font-semibold text-[#07162C] transition-colors hover:bg-[#EDC878]"
               >
                 <Phone size={16} />
-                <span>Call (972) 325-1598, ext. 1</span>
+                <span>{t.callUs}</span>
               </a>
               <Link
                 href="/contact"

@@ -62,7 +62,7 @@ export default function AdultsWithDisabilitiesComp() {
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-[#07162C] bg-[#07162C] px-7 py-3.5 text-sm font-semibold text-[#E4B95A] transition-colors hover:bg-[#0A2140]"
                 >
                   <Phone size={16} />
-                  <span>Call (972) 325-1598, ext. 1</span>
+                  <span>{t.callUs}</span>
                 </a>
                 <Link
                   href="/request-care"

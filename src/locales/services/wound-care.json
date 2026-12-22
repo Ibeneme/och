@@ -3,13 +3,13 @@
     "badge": "Active clinical discipline",
     "titleMain": "Wound care",
     "titleHighlight": "at home",
-    "description": "Professional, clinical wound management and specialized dressing protocols delivered safely in your home to promote healing and prevent infection.",
+    "description": "Professional, clinical wound management and specialized dressing protocols delivered safely in your home to support healing and lower the risk of infection.",
     "requestCare": "Request care & consultation",
     "cardTitle": "Advanced treatment",
     "cardDesc": "Promoting optimal tissue recovery and infection prevention at home.",
     "overviewTag": "Advanced clinical treatment",
     "overviewTitle": "Promoting optimal healing and tissue recovery",
-    "overviewDesc": "Our skilled nursing team specializes in comprehensive wound care management. Working under physician direction, we provide thorough assessments, sterile dressing changes, and specialized support for surgical sites, pressure injuries, and diabetic wounds to ensure safe and rapid recovery at home.",
+    "overviewDesc": "Our skilled nursing team specializes in comprehensive wound care management. Working under physician direction, we provide thorough assessments, sterile dressing changes, and specialized support for surgical sites, pressure injuries, and diabetic wounds to support your recovery at home.",
     "features": [
       "Licensed Skilled Nurses",
       "Physician-Directed Protocols",
@@ -34,7 +34,7 @@
       },
       {
         "title": "Post-Surgical Support",
-        "desc": "Careful monitoring and maintenance of surgical incisions to ensure clean healing and reduce complications."
+        "desc": "Careful monitoring and maintenance of surgical incisions to watch for problems and support healing."
       },
       {
         "title": "Diabetic Wound Support",
@@ -56,7 +56,7 @@
     "badge": "Disciplina clínica activa",
     "titleMain": "Cuidado de heridas",
     "titleHighlight": "en el hogar",
-    "description": "Manejo clínico profesional de heridas y protocolos de apósitos especializados entregados de forma segura en su hogar para promover la curación y prevenir infecciones.",
+    "description": "Manejo clínico profesional de heridas y protocolos de apósitos especializados entregados de forma segura en su hogar para favorecer la curación y reducir el riesgo de infecciones.",
     "requestCare": "Solicitar atención y consulta",
     "cardTitle": "Tratamiento avanzado",
     "cardDesc": "Promoviendo la recuperación óptima de los tejidos y la prevención de infecciones en el hogar.",
@@ -87,7 +87,7 @@
       },
       {
         "title": "Apoyo Post-Quirúrgico",
-        "desc": "Monitoreo cuidadoso y mantenimiento de incisiones quirúrgicas para asegurar una curación limpia."
+        "desc": "Monitoreo cuidadoso y mantenimiento de incisiones quirúrgicas para detectar problemas y favorecer la curación."
       },
       {
         "title": "Apoyo para Heridas Diabéticas",

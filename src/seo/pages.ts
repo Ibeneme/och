@@ -28,12 +28,12 @@ export const PAGES = {
     path: "/",
     priority: 1,
     en: {
-      title: "One Community Home Health | Skilled Nursing & In-Home Care",
+      title: "Home Health Care in Dallas–Fort Worth | One Community Home Health",
       description:
         "One Community Home Health delivers skilled nursing, physical therapy, and daily assistance at home, so clients can recover and live well in familiar surroundings.",
     },
     es: {
-      title: "One Community Home Health | Enfermería Especializada y Cuidado en el Hogar",
+      title: "Salud en el Hogar en Dallas–Fort Worth | One Community Home Health",
       description:
         "One Community Home Health ofrece enfermería especializada, fisioterapia y asistencia diaria en casa para que los clientes se recuperen en un entorno familiar.",
     },
@@ -84,12 +84,12 @@ export const PAGES = {
     path: "/insurance-payment-options",
     priority: 0.8,
     en: {
-      title: "Insurance & Payment Options",
+      title: "Medicare, Medicaid & VA Home Health",
       description:
         "See the insurance plans and payment options accepted by One Community Home Health, and how to verify your coverage for home care.",
     },
     es: {
-      title: "Seguros y Opciones de Pago",
+      title: "Pago con Medicare, Medicaid y VA",
       description:
         "Consulte los planes de seguro y las opciones de pago que acepta One Community Home Health, y cómo verificar su cobertura de atención en el hogar.",
     },
@@ -98,12 +98,12 @@ export const PAGES = {
     path: "/referrals",
     priority: 0.8,
     en: {
-      title: "Referrals for Physicians & Care Partners",
+      title: "Refer a Home Health Patient",
       description:
         "Refer a patient to One Community Home Health. Hospitals, physicians, and care partners can send home health referrals quickly and easily.",
     },
     es: {
-      title: "Referidos para Médicos y Socios de Atención",
+      title: "Refiera a un Paciente",
       description:
         "Refiera un paciente a One Community Home Health. Hospitales, médicos y socios de atención pueden enviar referidos de atención domiciliaria de forma rápida y sencilla.",
     },
@@ -112,12 +112,12 @@ export const PAGES = {
     path: "/contact",
     priority: 0.9,
     en: {
-      title: "Contact Us",
+      title: "Contact Us in Grand Prairie, TX",
       description:
         "Contact One Community Home Health to request care, make a referral, or ask about services, coverage, and getting started.",
     },
     es: {
-      title: "Contáctenos",
+      title: "Contáctenos en Grand Prairie, TX",
       description:
         "Comuníquese con One Community Home Health para solicitar atención, hacer un referido o preguntar sobre servicios, cobertura y cómo comenzar.",
     },
@@ -141,12 +141,12 @@ export const PAGES = {
     path: "/careers",
     priority: 0.6,
     en: {
-      title: "Careers",
+      title: "Home Health Jobs in Dallas–Fort Worth",
       description:
         "Join the One Community Home Health team. Explore nursing, therapy, and caregiver opportunities and help care for clients at home.",
     },
     es: {
-      title: "Empleos",
+      title: "Empleos de Salud en el Hogar en DFW",
       description:
         "Únase al equipo de One Community Home Health. Explore oportunidades en enfermería, terapia y cuidado, y ayude a atender a clientes en casa.",
     },
@@ -211,12 +211,12 @@ export const PAGES = {
     path: "/resources/rides-to-medical-appointments",
     priority: 0.5,
     en: {
-      title: "How to Get a Ride to Medical Appointments in Texas",
+      title: "Rides to Medical Visits in Texas",
       description:
         "Learn how Texas Medicaid Medical Transportation Program (MTP) can provide free rides to doctor visits, and how to book one.",
     },
     es: {
-      title: "Cómo Obtener Transporte a Citas Médicas en Texas",
+      title: "Transporte a Citas Médicas en Texas",
       description:
         "Descubra cómo el Programa de Transporte Médico (MTP) de Medicaid de Texas puede ofrecer viajes gratuitos a citas médicas y cómo reservar uno.",
     },
@@ -311,12 +311,12 @@ export const PAGES = {
     en: {
       title: "In-Home Wound Care",
       description:
-        "Skilled wound care at home to support healing, prevent infection, and manage surgical, pressure, and chronic wounds.",
+        "Skilled wound care at home to support healing, lower infection risk, and manage surgical, pressure, and chronic wounds.",
     },
     es: {
       title: "Cuidado de Heridas en el Hogar",
       description:
-        "Cuidado especializado de heridas en casa para favorecer la cicatrización, prevenir infecciones y tratar heridas quirúrgicas, por presión y crónicas.",
+        "Cuidado especializado de heridas en casa para favorecer la cicatrización, reducir el riesgo de infección y tratar heridas quirúrgicas, por presión y crónicas.",
     },
   },
   postSurgical: {
@@ -421,12 +421,12 @@ export const PAGES = {
     path: "/services/veteran-care/aid-and-attendance",
     priority: 0.7,
     en: {
-      title: "VA Aid & Attendance Benefit for Home Care",
+      title: "VA Aid & Attendance for Home Care",
       description:
         "Learn how the VA Aid and Attendance benefit can help veterans and surviving spouses pay for in-home care, and how to get started.",
     },
     es: {
-      title: "Beneficio de Ayuda y Asistencia del VA para Cuidado en Casa",
+      title: "Beneficio de Ayuda y Asistencia del VA",
       description:
         "Conozca cómo el beneficio de Ayuda y Asistencia del VA puede ayudar a veteranos y cónyuges sobrevivientes a pagar el cuidado en el hogar, y cómo comenzar.",
     },

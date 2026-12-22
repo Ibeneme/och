@@ -51,6 +51,24 @@ const copy = {
       callout:
         "To receive care from us, you need both Medicare Part A and Part B. We are not able to accept Part A alone or Part B alone.",
       note: "Coverage is subject to eligibility and documented medical necessity, and your physician must order the services.",
+      faq: [
+        {
+          q: "Does Medicare cover home health care?",
+          a: "Yes, if you qualify. Medicare covers home health care when a doctor or other provider, such as a nurse practitioner, sees you in person, confirms you need it, and orders it. You must need part-time or intermittent skilled care, and you must be homebound, which generally means leaving home takes a lot of effort and help. The care must come from a Medicare-certified home health agency. One Community Home Health is Medicare-certified.",
+        },
+        {
+          q: "What does it cost?",
+          a: "Medicare says you pay nothing for covered home health services. For covered medical equipment, you pay 20% of the Medicare-approved amount after you meet the Part B deductible.",
+        },
+        {
+          q: "What doesn't Medicare cover?",
+          a: "Around-the-clock care at home, meal delivery, homemaker services unrelated to your care plan, or personal care when that is the only care you need.",
+        },
+      ],
+      source: {
+        label: "Source: Medicare.gov, home health services (checked December 22, 2026)",
+        href: "https://www.medicare.gov/coverage/home-health-services",
+      },
     },
     medicaid: {
       title: "Texas Medicaid managed care and traditional programs",
@@ -160,6 +178,24 @@ const copy = {
       callout:
         "Para recibir atención con nosotros, necesita tanto la Parte A como la Parte B de Medicare. No podemos aceptar solo la Parte A ni solo la Parte B.",
       note: "La cobertura depende de la elegibilidad y de la necesidad médica documentada, y su médico debe ordenar los servicios.",
+      faq: [
+        {
+          q: "¿Medicare cubre la atención médica en el hogar?",
+          a: "Sí, si cumple los requisitos. Medicare cubre la atención médica en el hogar cuando un médico u otro proveedor, como un enfermero practicante, lo ve en persona, confirma que la necesita y la ordena. Debe necesitar atención especializada a tiempo parcial o intermitente y estar confinado en el hogar, lo que por lo general significa que salir de casa le exige mucho esfuerzo y ayuda. La atención debe provenir de una agencia de salud en el hogar certificada por Medicare. One Community Home Health está certificada por Medicare.",
+        },
+        {
+          q: "¿Cuánto cuesta?",
+          a: "Medicare indica que usted no paga nada por los servicios de salud en el hogar cubiertos. Por el equipo médico cubierto, paga el 20 % de la cantidad aprobada por Medicare después de alcanzar el deducible de la Parte B.",
+        },
+        {
+          q: "¿Qué no cubre Medicare?",
+          a: "La atención en el hogar las 24 horas, la entrega de comidas, los servicios domésticos no relacionados con su plan de cuidado, ni el cuidado personal cuando es la única atención que necesita.",
+        },
+      ],
+      source: {
+        label: "Fuente: Medicare.gov, servicios de salud en el hogar (consultado el 22 de diciembre de 2026)",
+        href: "https://es.medicare.gov/coverage/home-health-services",
+      },
     },
     medicaid: {
       title:
@@ -449,6 +485,40 @@ export default function InsurancePaymentOptionsPage() {
             <div className={`flex items-end p-7 sm:p-8 md:col-span-5 ${CARD}`}>
               <p className="text-sm text-[#07162C]/75">{t.medicare.note}</p>
             </div>
+          </div>
+
+          <div className={`mt-4 p-7 sm:p-10 ${CARD}`}>
+            <div className="grid gap-8 md:grid-cols-2 lg:gap-x-12">
+              {t.medicare.faq.map((item, i) => (
+                <div
+                  key={item.q}
+                  className={
+                    i === 0
+                      ? "border-b border-[#07162C]/10 pb-8 md:col-span-2"
+                      : undefined
+                  }
+                >
+                  <h3
+                    className={`ohh-serif font-normal leading-snug text-[#07162C] ${
+                      i === 0 ? "text-2xl sm:text-3xl" : "text-2xl"
+                    }`}
+                  >
+                    {item.q}
+                  </h3>
+                  <p className="mt-3 max-w-[75ch] text-[#07162C]/75">{item.a}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-8 border-t border-[#07162C]/10 pt-5 text-sm">
+              <a
+                href={t.medicare.source.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`text-[#07162C] underline underline-offset-4 ${FOCUS_NAVY}`}
+              >
+                {t.medicare.source.label}
+              </a>
+            </p>
           </div>
         </div>
       </section>

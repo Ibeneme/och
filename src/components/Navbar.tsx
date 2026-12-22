@@ -784,9 +784,9 @@ export default function Navbar() {
                       <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#996515]">
                         {t.inHomeCare}
                       </span>
-                      <h3 className="ohh-serif mt-2.5 text-xl font-light leading-snug text-[#07162C]">
+                      <p className="ohh-serif mt-2.5 text-xl font-light leading-snug text-[#07162C]">
                         {t.clinicalCareTitle}
-                      </h3>
+                      </p>
                       <p className="mt-3 text-[13px] leading-relaxed text-[#07162C]/70">
                         {t.clinicalCareDesc}
                       </p>
@@ -904,9 +904,9 @@ export default function Navbar() {
                       <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#996515]">
                         {t.whoWeAre}
                       </span>
-                      <h3 className="ohh-serif mt-2.5 text-lg font-light leading-snug text-[#07162C]">
+                      <p className="ohh-serif mt-2.5 text-lg font-light leading-snug text-[#07162C]">
                         {t.getTeam}
-                      </h3>
+                      </p>
                       <p className="mt-3 text-[13px] leading-relaxed text-[#07162C]/70">
                         {t.getTeamDesc}
                       </p>
@@ -979,9 +979,9 @@ export default function Navbar() {
                       <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#996515]">
                         {t.areaTag}
                       </span>
-                      <h3 className="ohh-serif mt-2.5 text-lg font-light leading-snug text-[#07162C]">
+                      <p className="ohh-serif mt-2.5 text-lg font-light leading-snug text-[#07162C]">
                         {t.areaTitle}
-                      </h3>
+                      </p>
                       <p className="mt-3 text-[13px] leading-relaxed text-[#07162C]/70">
                         {t.areaDesc}
                       </p>
@@ -1055,9 +1055,9 @@ export default function Navbar() {
                       <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#996515]">
                         {t.support}
                       </span>
-                      <h3 className="ohh-serif mt-2.5 text-lg font-light leading-snug text-[#07162C]">
+                      <p className="ohh-serif mt-2.5 text-lg font-light leading-snug text-[#07162C]">
                         {t.guidesRes}
-                      </h3>
+                      </p>
                       <p className="mt-3 text-[13px] leading-relaxed text-[#07162C]/70">
                         {t.guidesResDesc}
                       </p>

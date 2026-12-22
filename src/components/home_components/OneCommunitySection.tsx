@@ -109,10 +109,10 @@ export default function OneCommunitySection() {
                 OC
               </div>
               <div>
-                <h4 className="text-sm font-bold text-[#07162C]">
+                <h3 className="text-sm font-bold text-[#07162C]">
                   {t.networkTitle}
-                </h4>
-                <p className="text-xs text-[#07162C]/60">{t.reviewLabel}</p>
+                </h3>
+                <p className="text-xs text-[#07162C]/75">{t.reviewLabel}</p>
               </div>
             </div>
           </div>

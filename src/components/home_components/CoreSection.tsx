@@ -194,7 +194,7 @@ export default function CoreServicesPage() {
               className={`rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer ${
                 activeTab === "skilled"
                   ? "bg-[#07162C] text-[#E4B95A] shadow-sm"
-                  : "text-[#07162C]/60 hover:text-[#07162C]"
+                  : "text-[#07162C]/75 hover:text-[#07162C]"
               }`}
             >
               {t.clinicalTabLabel} ({skilledServices.length})
@@ -205,7 +205,7 @@ export default function CoreServicesPage() {
               className={`rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer ${
                 activeTab === "attendant"
                   ? "bg-[#07162C] text-[#E4B95A] shadow-sm"
-                  : "text-[#07162C]/60 hover:text-[#07162C]"
+                  : "text-[#07162C]/75 hover:text-[#07162C]"
               }`}
             >
               {t.specialtyTabLabel} ({attendantServices.length})

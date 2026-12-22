@@ -37,7 +37,11 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
         bufferCommands: false,
         maxPoolSize: 10,
         serverSelectionTimeoutMS: 10000,
-        socketTimeoutMS: 20000,
+        socketTimeoutMS: 10000,
+        // Vercel pauses this server between visits, which kills idle database
+        // connections. Never reuse one that has sat idle: waiting on a dead
+        // connection held pages up for the full socket timeout.
+        maxIdleTimeMS: 5000,
       })
       .then((m) => m)
       .catch((err) => {

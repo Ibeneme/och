@@ -51,9 +51,9 @@ export default function InsuranceTickerSection() {
       className="relative w-full bg-[#051122] py-12 border-t border-b border-slate-800"
     >
       <div className="max-w-7xl mx-auto px-6 text-center space-y-6">
-        <h3 className="text-xs font-bold uppercase tracking-[0.25em] text-[#E4B95A]">
+        <h2 className="text-xs font-bold uppercase tracking-[0.25em] text-[#E4B95A]">
           {t.heading}
-        </h3>
+        </h2>
 
         <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 max-w-5xl mx-auto">
           {insuranceList.map((name, idx) => (

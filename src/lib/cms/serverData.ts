@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { ensureSeeded } from "@/src/lib/db/seed";
 import { connectToDatabase } from "@/src/lib/db/mongoose";
 import {
@@ -97,7 +98,8 @@ export async function getLanguagesFromDb(onlyEnabled = true): Promise<LanguageDT
   }
 }
 
-export async function getPublishedPagesMapFromDb(): Promise<Record<string, CmsPageDTO>> {
+// cache(): the layout and the page metadata both need this, so load it once per request.
+export const getPublishedPagesMapFromDb = cache(async (): Promise<Record<string, CmsPageDTO>> => {
   try {
     await ensureSeeded();
     await connectToDatabase();
@@ -126,16 +128,16 @@ export async function getPublishedPagesMapFromDb(): Promise<Record<string, CmsPa
     console.error("[CMS] Failed to load CMS pages from MongoDB, using defaults:", err);
     return fallbackPagesMap();
   }
-}
+});
 
-export async function getSiteBootstrapData(): Promise<SiteBootstrapDTO> {
+export const getSiteBootstrapData = cache(async (): Promise<SiteBootstrapDTO> => {
   const [theme, languages, pages] = await Promise.all([
     getThemeConfigFromDb(),
     getLanguagesFromDb(true),
     getPublishedPagesMapFromDb(),
   ]);
   return { theme, languages, pages };
-}
+});
 
 function fallbackPagesMap(): Record<string, CmsPageDTO> {
   const map: Record<string, CmsPageDTO> = {};

@@ -325,7 +325,7 @@ export default function Scrollers(): React.JSX.Element | null {
                     <h4 className="ohh-serif text-lg font-medium text-[#07162C]">
                       {p.name}
                     </h4>
-                    <span className="text-xs text-[#07162C]/60">{p.who}</span>
+                    <span className="text-xs text-[#07162C]/75">{p.who}</span>
                   </div>
                   {"detail" in p && p.detail && (
                     <p className="mb-3 text-xs sm:text-sm leading-relaxed text-[#07162C]/70">
@@ -386,7 +386,7 @@ export default function Scrollers(): React.JSX.Element | null {
             </article>
           </div>
 
-          <p className="max-w-prose text-xs sm:text-sm leading-relaxed text-[#07162C]/60 pt-2">
+          <p className="max-w-prose text-xs sm:text-sm leading-relaxed text-[#07162C]/75 pt-2">
             {t.footer}
           </p>
         </div>

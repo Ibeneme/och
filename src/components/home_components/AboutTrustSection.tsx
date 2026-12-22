@@ -153,9 +153,9 @@ export default function AboutTrustSection() {
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="font-semibold text-[#051122] text-sm mb-1">
+              <h3 className="font-semibold text-[#051122] text-sm mb-1">
                 {t.v1Title}
-              </h4>
+              </h3>
               <p className="text-[#5B6B7C] text-xs leading-relaxed">
                 {t.v1Desc}
               </p>
@@ -167,9 +167,9 @@ export default function AboutTrustSection() {
               <HeartHandshake className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="font-semibold text-[#051122] text-sm mb-1">
+              <h3 className="font-semibold text-[#051122] text-sm mb-1">
                 {t.v2Title}
-              </h4>
+              </h3>
               <p className="text-[#5B6B7C] text-xs leading-relaxed">
                 {t.v2Desc}
               </p>
@@ -181,9 +181,9 @@ export default function AboutTrustSection() {
               <Award className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="font-semibold text-[#051122] text-sm mb-1">
+              <h3 className="font-semibold text-[#051122] text-sm mb-1">
                 {t.v3Title}
-              </h4>
+              </h3>
               <p className="text-[#5B6B7C] text-xs leading-relaxed">
                 {t.v3Desc}
               </p>

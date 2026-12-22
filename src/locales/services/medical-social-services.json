@@ -9,9 +9,11 @@
     "callUs": "Call (972) 325-1598, ext. 1",
     "cardTitle": "Holistic care advocacy",
     "cardDesc": "Bridging medical treatments with essential emotional, financial, and community support networks.",
+    "cardImageAlt": "Social worker talking with an older adult and a family member on a couch",
     "overviewTag": "Psychosocial & community support",
     "overviewTitle": "Navigating health challenges with professional guidance",
     "overviewDesc": "Our licensed medical social workers assist clients and their families in coping with the emotional, social, and financial impacts of illness or injury. By offering customized counseling, resource coordination, and long-term care planning, we ensure comprehensive support throughout every step of your health journey.",
+    "overviewImageAlt": "Social worker going over paperwork with an older adult and a family member at a table",
     "features": [
       "Licensed Social Workers",
       "Community Resource Access",
@@ -58,9 +60,11 @@
     "callUs": "Llamar al (972) 325-1598, ext. 1",
     "cardTitle": "Defensa de la atención integral",
     "cardDesc": "Vinculando tratamientos médicos con redes esenciales de apoyo emocional, financiero y comunitario.",
+    "cardImageAlt": "Profesional de trabajo social conversa con un adulto mayor y un familiar en un sofá",
     "overviewTag": "Apoyo psicosocial y comunitario",
     "overviewTitle": "Navegando los retos de salud con orientación profesional",
     "overviewDesc": "Nuestros trabajadores sociales médicos licenciados ayudan a los clientes y a sus familias a lidiar con los impactos emocionales, sociales y financieros de una enfermedad o lesión. Ofrecemos asesoramiento personalizado y planificación de cuidados a largo plazo.",
+    "overviewImageAlt": "Profesional de trabajo social revisa documentos con un adulto mayor y un familiar en una mesa",
     "features": [
       "Trabajadores Sociales Licenciados",
       "Acceso a Recursos Comunitarios",

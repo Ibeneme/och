@@ -78,8 +78,8 @@ export default function MedicalSocialServicesComponent() {
               <div className={card}>
                 <div className="relative mb-6 h-64 w-full overflow-hidden rounded-2xl">
                   <img
-                    src="/images/services/ot_n.svg"
-                    alt="Professional social worker warmly consulting with a senior client at home"
+                    src="/images/services/ot_b.svg"
+                    alt={t.cardImageAlt}
                     className="h-full w-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#07162C]/70 via-transparent to-transparent" />
@@ -105,8 +105,8 @@ export default function MedicalSocialServicesComponent() {
             <div className="relative lg:col-span-6">
               <div className="overflow-hidden rounded-3xl border border-[#07162C]/10 bg-white p-3">
                 <img
-                  src="/images/services/ot_o.svg"
-                  alt="Family support session with healthcare professional"
+                  src="/images/services/ot_c.svg"
+                  alt={t.overviewImageAlt}
                   className="h-[380px] w-full rounded-2xl object-cover transition-transform duration-700 hover:scale-105"
                 />
               </div>

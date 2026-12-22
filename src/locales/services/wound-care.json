@@ -7,9 +7,11 @@
     "requestCare": "Request care & consultation",
     "cardTitle": "Advanced treatment",
     "cardDesc": "Promoting optimal tissue recovery and infection prevention at home.",
+    "cardImageAlt": "Nurse in gloves bandaging an older adult's leg at home",
     "overviewTag": "Advanced clinical treatment",
     "overviewTitle": "Promoting optimal healing and tissue recovery",
     "overviewDesc": "Our skilled nursing team specializes in comprehensive wound care management. Working under physician direction, we provide thorough assessments, sterile dressing changes, and specialized support for surgical sites, pressure injuries, and diabetic wounds to support your recovery at home.",
+    "overviewImageAlt": "Nurse washing hands at the kitchen sink while an older adult and a family member look on",
     "features": [
       "Licensed Skilled Nurses",
       "Physician-Directed Protocols",
@@ -60,9 +62,11 @@
     "requestCare": "Solicitar atención y consulta",
     "cardTitle": "Tratamiento avanzado",
     "cardDesc": "Promoviendo la recuperación óptima de los tejidos y la prevención de infecciones en el hogar.",
+    "cardImageAlt": "Personal de enfermería con guantes venda la pierna de un adulto mayor en su casa",
     "overviewTag": "Tratamiento clínico avanzado",
     "overviewTitle": "Promoviendo una curación óptima y recuperación de tejidos",
     "overviewDesc": "Nuestro equipo de enfermería especializada se especializa en la gestión integral de heridas, brindando evaluaciones exhaustivas, cambios de apósitos estériles y apoyo especializado.",
+    "overviewImageAlt": "Personal de enfermería se lava las manos en el fregadero de la cocina mientras un adulto mayor y un familiar observan",
     "features": [
       "Enfermeros Licenciados",
       "Protocolos Dirigidos por Médicos",

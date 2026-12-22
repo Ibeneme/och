@@ -9,9 +9,11 @@
       "callUs": "Call (972) 325-1598, ext. 1",
       "cardTitle": "Targeted rehabilitation",
       "cardDesc": "Rebuilding confidence, strength, and mobility through expert clinical sessions.",
+      "cardImageAlt": "Physical therapist guiding an older adult who is walking with a walker at home",
       "overviewTag": "Rehabilitation & mobility support",
       "overviewTitle": "Restoring independence through targeted movement",
       "overviewDesc": "Our licensed physical therapists work closely with your physician to evaluate physical limitations and create customized rehabilitation programs. Whether you are recovering from surgery, managing an injury, or striving to prevent falls, our in-home therapy plans focus on enhancing overall physical function and confidence.",
+      "overviewImageAlt": "Physical therapist helping an older adult stretch a leg with an exercise band",
       "features": [
         "Licensed Physical Therapists",
         "Customized Exercise Plans",
@@ -66,9 +68,11 @@
       "callUs": "Llamar al (972) 325-1598, ext. 1",
       "cardTitle": "Rehabilitación dirigida",
       "cardDesc": "Reconstruyendo confianza, fuerza y movilidad a través de sesiones clínicas expertas.",
+      "cardImageAlt": "Terapeuta físico guía a un adulto mayor que camina con un andador en su casa",
       "overviewTag": "Apoyo de rehabilitación y movilidad",
       "overviewTitle": "Restaurando la independencia a través del movimiento",
       "overviewDesc": "Nuestros fisioterapeutas licenciados trabajan en estrecha colaboración con su médico para evaluar limitaciones físicas y crear programas de rehabilitación personalizados. Ya sea que se esté recuperando de una cirugía o previniendo caídas.",
+      "overviewImageAlt": "Terapeuta físico ayuda a un adulto mayor a estirar la pierna con una banda de ejercicio",
       "features": [
         "Fisioterapeutas Licenciados",
         "Planes de Ejercicio Personalizados",

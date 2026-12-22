@@ -7,9 +7,11 @@
       "requestCare": "Request care & consultation",
       "cardTitle": "Mobility & protection",
       "cardDesc": "Proactive assessment and balance training for secure living.",
+      "cardImageAlt": "Therapist showing an older adult and a family member the grab bar and shower chair in a bathroom",
       "overviewTag": "Safety & mobility protection",
       "overviewTitle": "Maintaining independence through proactive fall prevention",
       "overviewDesc": "Falls are a primary risk to long-term independence, but many can be prevented through targeted environmental modifications and physical conditioning. Our therapy and nursing teams evaluate individual risk factors.",
+      "overviewImageAlt": "Therapist holding a safety belt while an older adult walks with a walker",
       "features": [
         "Thorough Fall-Risk Assessments",
         "Balance & Strength Exercises",
@@ -38,9 +40,11 @@
       "requestCare": "Solicitar atención y consulta",
       "cardTitle": "Movilidad y protección",
       "cardDesc": "Evaluación proactiva y entrenamiento de equilibrio para una vida segura.",
+      "cardImageAlt": "Terapeuta muestra a un adulto mayor y a un familiar la barra de apoyo y la silla de ducha en un baño",
       "overviewTag": "Protección de seguridad y movilidad",
       "overviewTitle": "Manteniendo la independencia a través de la prevención proactiva de caídas",
       "overviewDesc": "Las caídas son un riesgo principal para la independencia a largo plazo, pero muchas se pueden prevenir mediante modificaciones ambientales y acondicionamiento físico.",
+      "overviewImageAlt": "Terapeuta sostiene un cinturón de seguridad mientras un adulto mayor camina con un andador",
       "features": [
         "Evaluaciones Exhaustivas de Riesgo de Caída",
         "Ejercicios de Equilibrio y Fuerza",

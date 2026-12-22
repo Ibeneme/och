@@ -227,6 +227,8 @@ export default function ServicesLandingPage() {
                         className="block w-full rounded-full border border-[#E4B95A] bg-[#E4B95A] px-6 py-3.5 text-center text-sm font-bold text-[#07162C] transition-all hover:bg-[#EDC878]"
                       >
                         {pathway.footerText}
+                        {/* Says what the link is about, for screen readers and search engines. */}
+                        <span className="sr-only">: {pathway.title}</span>
                       </Link>
                     </div>
                   </div>

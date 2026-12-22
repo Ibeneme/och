@@ -448,6 +448,8 @@ export default function WhoWeServePage() {
                       className="block w-full rounded-full border border-[#E4B95A] bg-[#E4B95A] px-5 py-3 text-center text-sm font-semibold text-[#07162C] transition-colors hover:bg-[#EDC878]"
                     >
                       {footerText}
+                      {/* Says what the link is about, for screen readers and search engines. */}
+                      <span className="sr-only">: {titleText}</span>
                     </Link>
                   </div>
                 </div>

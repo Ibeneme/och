@@ -1,8 +1,11 @@
-import CityRoute from "@/src/components/service-area/CityRoute";
+import CityPage from "@/src/components/service-area/CityPage";
 import { pageMetadata } from "@/app/seo";
+import { withPageSchema } from "@/app/page-schema";
 
 export const generateMetadata = pageMetadata("cityMansfield");
 
-export default function Page({ params }: { params: Promise<{ locale: string }> }) {
-  return <CityRoute slug="mansfield" params={params} />;
+function Page() {
+  return <CityPage slug="mansfield" />;
 }
+
+export default withPageSchema("cityMansfield", Page);

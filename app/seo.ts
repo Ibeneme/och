@@ -8,13 +8,16 @@ import {
   type Locale,
   DEFAULT_LOCALE,
 } from "@/src/i18n/config";
+import { getPublishedPagesMap } from "@/src/lib/cms/serverData";
 import { PAGES, type PageKey, type PageSeo } from "@/src/seo/pages";
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.onecommunityhomehealth.com"
 ).replace(/\/$/, "");
 export const SITE_NAME = "One Community Home Health";
-export const OG_IMAGE = "/och.png";
+/** 1200x630, the shape link previews use (a square logo gets cropped). */
+export const OG_IMAGE = "/och-share.png";
+export const OG_IMAGE_SIZE = { width: 1200, height: 630 };
 
 export const SITE_TAGLINE: Record<Locale, string> = {
   en: "Skilled Nursing & In-Home Care",
@@ -116,8 +119,7 @@ export function buildMetadata({
       images: [
         {
           url: OG_IMAGE,
-          width: 2000,
-          height: 2000,
+          ...OG_IMAGE_SIZE,
           alt: `${SITE_NAME} ${locale === "es" ? "vista previa" : "preview"}`,
         },
       ],
@@ -135,24 +137,23 @@ export function buildMetadata({
   };
 }
 
-/** Metadata for a registered page in `src/seo/pages.ts`, in the right language. */
-export function buildPageMetadata(key: PageKey, locale: Locale): Metadata {
-  const page: PageSeo = PAGES[key];
-  const copy = page[locale];
-  return buildMetadata({
-    locale,
-    title: copy.title,
-    description: copy.description,
-    path: page.path,
-    absolute: key === "home" || page.absoluteTitle === true,
-    canonicalPath: page.canonicalPath,
-    noindex: page.noindex,
-  });
-}
-
 type LocaleParams = { params: Promise<{ locale: string }> };
 
-import { getPublishedPagesMapFromDb } from "@/src/lib/cms/serverData";
+/** Title and description for a registered page: CMS wording first, then `src/seo/pages.ts`. */
+export async function getPageCopy(
+  key: PageKey,
+  locale: string,
+): Promise<{ title: string; description: string }> {
+  const baseLocale = toLocale(locale);
+  const page: PageSeo = PAGES[key];
+  const cmsPages = await getPublishedPagesMap();
+  const cmsPage = Object.values(cmsPages).find((p) => p.route === page.path);
+  const cmsSeo = cmsPage?.seo?.[locale] || cmsPage?.seo?.[baseLocale] || cmsPage?.seo?.en;
+  return {
+    title: cmsSeo?.title || page[baseLocale].title,
+    description: cmsSeo?.description || page[baseLocale].description,
+  };
+}
 
 /**
  * One-liner for every page:
@@ -161,26 +162,14 @@ import { getPublishedPagesMapFromDb } from "@/src/lib/cms/serverData";
 export function pageMetadata(key: PageKey) {
   return async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
     const { locale } = await params;
-    const baseLocale = toLocale(locale);
     const page: PageSeo = PAGES[key];
-    try {
-      const cmsPages = await getPublishedPagesMapFromDb();
-      const cmsPage = Object.values(cmsPages).find((p) => p.route === page.path);
-      const cmsSeo = cmsPage?.seo?.[locale] || cmsPage?.seo?.[baseLocale] || cmsPage?.seo?.en;
-      if (cmsSeo && (cmsSeo.title || cmsSeo.description)) {
-        return buildMetadata({
-          locale: baseLocale,
-          title: cmsSeo.title || page[baseLocale].title,
-          description: cmsSeo.description || page[baseLocale].description,
-          path: page.path,
-          absolute: key === "home" || page.absoluteTitle === true,
-          canonicalPath: page.canonicalPath,
-          noindex: page.noindex,
-        });
-      }
-    } catch {
-      // fallback to static SEO registry
-    }
-    return buildPageMetadata(key, baseLocale);
+    return buildMetadata({
+      locale: toLocale(locale),
+      ...(await getPageCopy(key, locale)),
+      path: page.path,
+      absolute: key === "home" || page.absoluteTitle === true,
+      canonicalPath: page.canonicalPath,
+      noindex: page.noindex,
+    });
   };
 }

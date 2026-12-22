@@ -1,5 +1,6 @@
 import RequestCarePage from "@/src/components/request-care/page";
 import { pageMetadata } from "@/app/seo";
+import { withPageSchema } from "@/app/page-schema";
 
 export const generateMetadata = pageMetadata("requestCare");
 
@@ -10,5 +11,5 @@ const page = () => {
       </div>
     );
   };
-  
-  export default page;
+
+export default withPageSchema("requestCare", page);

@@ -177,14 +177,16 @@ export default function ResourcesPage() {
                       <ChevronDown size={14} />
                     </span>
                   </button>
-                  {isOpen && (
-                    <div className="px-6 pb-6 text-sm leading-relaxed text-[#07162C]/70 sm:text-base">
-                      {withLinks(
-                        faq.answer,
-                        "font-semibold text-[#996515] underline underline-offset-4 hover:text-[#07162C]"
-                      )}
-                    </div>
-                  )}
+                  {/* Always in the page source, so search engines and AI tools can read closed answers. */}
+                  <div
+                    hidden={!isOpen}
+                    className="px-6 pb-6 text-sm leading-relaxed text-[#07162C]/70 sm:text-base"
+                  >
+                    {withLinks(
+                      faq.answer,
+                      "font-semibold text-[#996515] underline underline-offset-4 hover:text-[#07162C]"
+                    )}
+                  </div>
                 </div>
               );
             })}

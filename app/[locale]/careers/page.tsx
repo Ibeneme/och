@@ -1,5 +1,6 @@
 import CareersPage from "@/src/components/careers/page";
 import { pageMetadata } from "@/app/seo";
+import { withPageSchema } from "@/app/page-schema";
 
 export const generateMetadata = pageMetadata("careers");
 
@@ -11,4 +12,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default withPageSchema("careers", page);

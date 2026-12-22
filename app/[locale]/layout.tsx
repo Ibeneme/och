@@ -12,6 +12,8 @@ import JsonLd from "../JsonLd";
 import { THEME_INIT_SCRIPT } from "@/src/components/ThemeToggle";
 import { buildLocalBusinessJsonLd } from "../local-business";
 import {
+  OG_IMAGE,
+  OG_IMAGE_SIZE,
   OG_TAGLINE,
   SITE_DESCRIPTION,
   SITE_KEYWORDS,
@@ -125,9 +127,8 @@ export async function generateMetadata({
       siteName,
       images: [
         {
-          url: "/och.png",
-          width: 2000,
-          height: 2000,
+          url: OG_IMAGE,
+          ...OG_IMAGE_SIZE,
           alt: `${siteName} ${locale === "es" ? "vista previa" : "preview"}`,
         },
       ],
@@ -139,7 +140,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: siteName,
       description: OG_TAGLINE[locale],
-      images: ["/och.png"],
+      images: [OG_IMAGE],
     },
   };
 }

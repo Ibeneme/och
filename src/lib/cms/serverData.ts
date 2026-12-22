@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { ensureSeeded } from "@/src/lib/db/seed";
 import { connectToDatabase } from "@/src/lib/db/mongoose";
 import {
@@ -46,98 +47,127 @@ export interface SiteBootstrapDTO {
   pages: Record<string, CmsPageDTO>;
 }
 
-export async function getThemeConfigFromDb(): Promise<ThemeConfigDTO> {
-  try {
-    await ensureSeeded();
-    await connectToDatabase();
-    const doc = await ThemeConfig.findOne({ key: "default" }).lean();
-    if (!doc) return DEFAULT_THEME_CONFIG;
-    return {
-      light: mergePalette(doc.light, DEFAULT_LIGHT_PALETTE),
-      dark: mergePalette(doc.dark, DEFAULT_DARK_PALETTE),
-      pageOverrides: Array.isArray(doc.pageOverrides) ? doc.pageOverrides : [],
+async function loadThemeConfig(): Promise<ThemeConfigDTO> {
+  await ensureSeeded();
+  await connectToDatabase();
+  const doc = await ThemeConfig.findOne({ key: "default" }).lean();
+  if (!doc) return DEFAULT_THEME_CONFIG;
+  return {
+    light: mergePalette(doc.light, DEFAULT_LIGHT_PALETTE),
+    dark: mergePalette(doc.dark, DEFAULT_DARK_PALETTE),
+    pageOverrides: Array.isArray(doc.pageOverrides) ? doc.pageOverrides : [],
+    updatedBy: doc.updatedBy ?? null,
+    updatedAt: doc.updatedAt ? new Date(doc.updatedAt).toISOString() : null,
+  };
+}
+
+async function loadLanguages(onlyEnabled: boolean): Promise<LanguageDTO[]> {
+  await ensureSeeded();
+  await connectToDatabase();
+  const query = onlyEnabled ? { enabled: true } : {};
+  const docs = await Language.find(query).sort({ sortOrder: 1, code: 1 }).lean();
+  if (!docs.length) return fallbackLanguages(onlyEnabled);
+  return docs.map((d) => ({
+    code: d.code,
+    name: d.name,
+    short: d.short,
+    flag: d.flag,
+    htmlLang: d.htmlLang,
+    og: d.og,
+    rtl: Boolean(d.rtl),
+    enabled: Boolean(d.enabled),
+    isDefault: Boolean(d.isDefault),
+    sortOrder: d.sortOrder ?? 10,
+  }));
+}
+
+async function loadPublishedPagesMap(): Promise<Record<string, CmsPageDTO>> {
+  await ensureSeeded();
+  await connectToDatabase();
+  const docs = await CmsPage.find({ status: "published" }).lean();
+  if (!docs.length) return fallbackPagesMap();
+  const map: Record<string, CmsPageDTO> = {};
+  for (const doc of docs) {
+    map[doc.slug] = {
+      slug: doc.slug,
+      route: doc.route,
+      category: doc.category,
+      title: (doc.title as Record<string, string>) || {},
+      seo: (doc.seo as Record<string, { title: string; description: string }>) || {},
+      status: doc.status,
+      sections: (doc.sections || [])
+        .slice()
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0)),
       updatedBy: doc.updatedBy ?? null,
       updatedAt: doc.updatedAt ? new Date(doc.updatedAt).toISOString() : null,
     };
+  }
+  return map;
+}
+
+/** Straight from the database (admin screens need the latest values). */
+export async function getThemeConfigFromDb(): Promise<ThemeConfigDTO> {
+  try {
+    return await loadThemeConfig();
   } catch (err) {
     console.error("[CMS] Failed to load theme config from MongoDB, using defaults:", err);
     return DEFAULT_THEME_CONFIG;
   }
 }
 
+/** Straight from the database (admin screens need the latest values). */
 export async function getLanguagesFromDb(onlyEnabled = true): Promise<LanguageDTO[]> {
   try {
-    await ensureSeeded();
-    await connectToDatabase();
-    const query = onlyEnabled ? { enabled: true } : {};
-    const docs = await Language.find(query)
-      .sort({ sortOrder: 1, code: 1 })
-      .lean();
-    if (!docs.length) {
-      return onlyEnabled
-        ? DEFAULT_LANGUAGES.filter((l) => l.enabled)
-        : DEFAULT_LANGUAGES;
-    }
-    return docs.map((d) => ({
-      code: d.code,
-      name: d.name,
-      short: d.short,
-      flag: d.flag,
-      htmlLang: d.htmlLang,
-      og: d.og,
-      rtl: Boolean(d.rtl),
-      enabled: Boolean(d.enabled),
-      isDefault: Boolean(d.isDefault),
-      sortOrder: d.sortOrder ?? 10,
-    }));
+    return await loadLanguages(onlyEnabled);
   } catch (err) {
     console.error("[CMS] Failed to load languages from MongoDB, using defaults:", err);
-    return onlyEnabled
-      ? DEFAULT_LANGUAGES.filter((l) => l.enabled)
-      : DEFAULT_LANGUAGES;
+    return fallbackLanguages(onlyEnabled);
   }
 }
 
-// cache(): the layout and the page metadata both need this, so load it once per request.
-export const getPublishedPagesMapFromDb = cache(async (): Promise<Record<string, CmsPageDTO>> => {
+/**
+ * Saved copy of everything the public pages need, shared by all visitors, so a
+ * page view never waits on the database (that used to take up to a minute).
+ *  - Every CMS save calls revalidatePath("/", "layout"), which clears the copy.
+ *  - After an hour it is refreshed in the background while visitors keep
+ *    getting the current copy.
+ *  - A database error is thrown, not returned, so backup text is never saved.
+ * Change the key when the shape of SiteBootstrapDTO changes.
+ */
+const loadCachedSiteBootstrap = unstable_cache(
+  async (): Promise<SiteBootstrapDTO> => {
+    const [theme, languages, pages] = await Promise.all([
+      loadThemeConfig(),
+      loadLanguages(true),
+      loadPublishedPagesMap(),
+    ]);
+    return { theme, languages, pages };
+  },
+  ["site-bootstrap-v1"],
+  { tags: ["site-content"], revalidate: 3600 },
+);
+
+// cache(): the layout and the page metadata both need this, so read it once per request.
+export const getSiteBootstrapData = cache(async (): Promise<SiteBootstrapDTO> => {
   try {
-    await ensureSeeded();
-    await connectToDatabase();
-    const docs = await CmsPage.find({ status: "published" }).lean();
-    if (!docs.length) {
-      return fallbackPagesMap();
-    }
-    const map: Record<string, CmsPageDTO> = {};
-    for (const doc of docs) {
-      map[doc.slug] = {
-        slug: doc.slug,
-        route: doc.route,
-        category: doc.category,
-        title: (doc.title as Record<string, string>) || {},
-        seo: (doc.seo as Record<string, { title: string; description: string }>) || {},
-        status: doc.status,
-        sections: (doc.sections || [])
-          .slice()
-          .sort((a, b) => (a.order ?? 0) - (b.order ?? 0)),
-        updatedBy: doc.updatedBy ?? null,
-        updatedAt: doc.updatedAt ? new Date(doc.updatedAt).toISOString() : null,
-      };
-    }
-    return map;
+    return await loadCachedSiteBootstrap();
   } catch (err) {
-    console.error("[CMS] Failed to load CMS pages from MongoDB, using defaults:", err);
-    return fallbackPagesMap();
+    console.error("[CMS] Failed to load site content from MongoDB, using defaults:", err);
+    return {
+      theme: DEFAULT_THEME_CONFIG,
+      languages: fallbackLanguages(true),
+      pages: fallbackPagesMap(),
+    };
   }
 });
 
-export const getSiteBootstrapData = cache(async (): Promise<SiteBootstrapDTO> => {
-  const [theme, languages, pages] = await Promise.all([
-    getThemeConfigFromDb(),
-    getLanguagesFromDb(true),
-    getPublishedPagesMapFromDb(),
-  ]);
-  return { theme, languages, pages };
-});
+export async function getPublishedPagesMap(): Promise<Record<string, CmsPageDTO>> {
+  return (await getSiteBootstrapData()).pages;
+}
+
+function fallbackLanguages(onlyEnabled: boolean): LanguageDTO[] {
+  return onlyEnabled ? DEFAULT_LANGUAGES.filter((l) => l.enabled) : DEFAULT_LANGUAGES;
+}
 
 function fallbackPagesMap(): Record<string, CmsPageDTO> {
   const map: Record<string, CmsPageDTO> = {};

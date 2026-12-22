@@ -22,8 +22,11 @@ for (const file of pages) {
   const route = file.slice(ROOT.length).replace(/\/?page\.tsx$/, "") || "/";
   if (!registered.has(route))
     errors.push(`${file}: route "${route}" is not in src/seo/pages.ts (no title/description/sitemap entry)`);
-  if (!/pageMetadata\(/.test(readFileSync(file, "utf8")))
+  const source = readFileSync(file, "utf8");
+  if (!/pageMetadata\(/.test(source))
     errors.push(`${file}: missing  export const generateMetadata = pageMetadata("...")`);
+  if (!/export default withPageSchema\(/.test(source))
+    errors.push(`${file}: missing  export default withPageSchema("...", page)`);
 }
 
 // every registered page needs a brand-bearing, non-empty title + description in both languages

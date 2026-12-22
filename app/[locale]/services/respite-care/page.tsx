@@ -1,6 +1,7 @@
 import React from "react";
 import RespiteCareComp from "@/src/components/services/RespiteCareComp/RespiteCareComp";
 import { pageMetadata } from "@/app/seo";
+import { withPageSchema } from "@/app/page-schema";
 
 export const generateMetadata = pageMetadata("respiteCare");
 
@@ -12,4 +13,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default withPageSchema("respiteCare", page);

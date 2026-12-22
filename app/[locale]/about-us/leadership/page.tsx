@@ -1,6 +1,7 @@
 import JourneyPhilosophySection from "@/src/components/about/leadership/JourneyPhilosophySection";
 import LeadershipHero from "@/src/components/about/leadership/LeadershipHero";
 import { pageMetadata, toLocale } from "@/app/seo";
+import { withPageSchema } from "@/app/page-schema";
 
 export const generateMetadata = pageMetadata("leadership");
 
@@ -19,4 +20,4 @@ const page = async ({ params }: { params: Promise<{ locale: string }> }) => {
   );
 };
 
-export default page;
+export default withPageSchema("leadership", page);

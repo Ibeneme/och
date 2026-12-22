@@ -1,8 +1,11 @@
 import ServiceAreaPage from "@/src/components/service-area/ServiceAreaPage";
 import { pageMetadata } from "@/app/seo";
+import { withPageSchema } from "@/app/page-schema";
 
 export const generateMetadata = pageMetadata("serviceArea");
 
-export default function Page() {
+function Page() {
   return <ServiceAreaPage />;
 }
+
+export default withPageSchema("serviceArea", Page);

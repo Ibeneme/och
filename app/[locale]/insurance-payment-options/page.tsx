@@ -1,6 +1,7 @@
 import React from "react";
 import InsurancePaymentOptionsPage from "@/src/components/insurance/InsurancePaymentOptionsPage";
 import { pageMetadata } from "@/app/seo";
+import { withPageSchema } from "@/app/page-schema";
 
 export const generateMetadata = pageMetadata("insurance");
 
@@ -14,4 +15,4 @@ const HomePage = (props: Props) => {
   );
 };
 
-export default HomePage;
+export default withPageSchema("insurance", HomePage);

@@ -163,8 +163,10 @@ export default function CoreServicesPage() {
   const attendantServices: ServiceCardItem[] = Array.isArray(t.attendantServices)
     ? t.attendantServices
     : [];
-  const displayedServices =
-    activeTab === "skilled" ? skilledServices : attendantServices;
+  const serviceTabs = [
+    { tab: "skilled", services: skilledServices },
+    { tab: "attendant", services: attendantServices },
+  ] as const;
 
   return (
     <section
@@ -213,55 +215,62 @@ export default function CoreServicesPage() {
           </div>
         </div>
 
-        <div className="sp-grid mb-20 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {displayedServices.map((service, idx) => {
-            const Icon =
-              activeTab === "skilled"
-                ? SKILLED_ICONS[idx % SKILLED_ICONS.length]
-                : (service.href && ATTENDANT_ICON_BY_HREF[service.href]) ||
-                  ATTENDANT_ICONS[idx % ATTENDANT_ICONS.length];
-            const inner = (
-              <div className="flex flex-col justify-between h-full">
-                <div>
-                  <div className="mb-6 flex items-start justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#07162C] text-[#E4B95A]">
-                      <Icon className="h-5 w-5" strokeWidth={1.75} />
+        {/* Both lists stay in the page source, so search engines and AI tools see every service. */}
+        {serviceTabs.map(({ tab, services }) => (
+          <div
+            key={tab}
+            hidden={activeTab !== tab}
+            className="sp-grid mb-20 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {services.map((service, idx) => {
+              const Icon =
+                tab === "skilled"
+                  ? SKILLED_ICONS[idx % SKILLED_ICONS.length]
+                  : (service.href && ATTENDANT_ICON_BY_HREF[service.href]) ||
+                    ATTENDANT_ICONS[idx % ATTENDANT_ICONS.length];
+              const inner = (
+                <div className="flex flex-col justify-between h-full">
+                  <div>
+                    <div className="mb-6 flex items-start justify-between">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#07162C] text-[#E4B95A]">
+                        <Icon className="h-5 w-5" strokeWidth={1.75} />
+                      </div>
+                      <span className="rounded-full border border-[#07162C]/10 bg-[#E9EAE5] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#07162C]/70">
+                        {tab === "skilled"
+                          ? t.clinicalBadge
+                          : t.specialtyBadge}
+                      </span>
                     </div>
-                    <span className="rounded-full border border-[#07162C]/10 bg-[#E9EAE5] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#07162C]/70">
-                      {activeTab === "skilled"
-                        ? t.clinicalBadge
-                        : t.specialtyBadge}
-                    </span>
+                    <h3 className="ohh-serif mb-2.5 text-xl font-medium text-[#07162C]">
+                      {service.title}
+                    </h3>
+                    <p className="mb-6 text-sm leading-relaxed text-[#07162C]/70">
+                      {service.description}
+                    </p>
                   </div>
-                  <h3 className="ohh-serif mb-2.5 text-xl font-medium text-[#07162C]">
-                    {service.title}
-                  </h3>
-                  <p className="mb-6 text-sm leading-relaxed text-[#07162C]/70">
-                    {service.description}
-                  </p>
+                  <div className="flex items-center justify-between border-t border-[#07162C]/10 pt-4 text-xs font-bold uppercase tracking-wider text-[#07162C]">
+                    <span>{t.learnMore}</span>
+                    <ArrowRight className="h-4 w-4 text-[#996515]" />
+                  </div>
                 </div>
-                <div className="flex items-center justify-between border-t border-[#07162C]/10 pt-4 text-xs font-bold uppercase tracking-wider text-[#07162C]">
-                  <span>{t.learnMore}</span>
-                  <ArrowRight className="h-4 w-4 text-[#996515]" />
-                </div>
-              </div>
-            );
+              );
 
-            return service.href ? (
-              <Link
-                key={`${service.title}-${idx}`}
-                href={service.href}
-                className={`${card} block transition-colors hover:border-[#07162C]/30`}
-              >
-                {inner}
-              </Link>
-            ) : (
-              <div key={`${service.title}-${idx}`} className={card}>
-                {inner}
-              </div>
-            );
-          })}
-        </div>
+              return service.href ? (
+                <Link
+                  key={`${service.title}-${idx}`}
+                  href={service.href}
+                  className={`${card} block transition-colors hover:border-[#07162C]/30`}
+                >
+                  {inner}
+                </Link>
+              ) : (
+                <div key={`${service.title}-${idx}`} className={card}>
+                  {inner}
+                </div>
+              );
+            })}
+          </div>
+        ))}
 
         <div className="relative overflow-hidden rounded-3xl bg-[#07162C] p-8 text-white sm:p-12">
           <div className="absolute -bottom-12 -right-12 h-64 w-64 rounded-full bg-[#E4B95A]/10 blur-3xl pointer-events-none" />

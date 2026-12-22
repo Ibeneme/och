@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getPublishedPagesMapFromDb } from "@/src/lib/cms/serverData";
+import { getPublishedPagesMap } from "@/src/lib/cms/serverData";
 import { DynamicSectionBlock } from "@/src/components/cms/DynamicSectionRenderer";
 import { SITE_NAME } from "@/app/seo";
 
@@ -11,7 +11,7 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const key = slug.join("/");
-  const pages = await getPublishedPagesMapFromDb();
+  const pages = await getPublishedPagesMap();
   const page = pages[key] || pages[`p/${key}`];
   if (!page) return { title: SITE_NAME };
 
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CustomCmsPage({ params }: Props) {
   const { slug } = await params;
   const key = slug.join("/");
-  const pages = await getPublishedPagesMapFromDb();
+  const pages = await getPublishedPagesMap();
   const page = pages[key] || pages[`p/${key}`];
 
   if (!page || page.status !== "published") {

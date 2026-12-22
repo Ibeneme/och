@@ -1,7 +1,7 @@
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, absoluteUrl } from "./seo";
+import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, absoluteUrl } from "./seo";
 import { siteConfig } from "@/src/constants/siteConfig";
 import { COUNTIES } from "@/src/constants/serviceArea";
-import { localizePath, type Locale } from "@/src/i18n/config";
+import type { Locale } from "@/src/i18n/config";
 
 /**
  * Single source of truth for LocalBusiness structured data (B14).
@@ -33,17 +33,20 @@ export const BUSINESS = {
   // The eight counties from A4 (single list: src/constants/serviceArea.ts).
   counties: COUNTIES.map((c) => `${c.name} County`),
   state: "Texas", // state name for AdministrativeArea.containedInPlace
+  // Must be members of https://schema.org/MedicalSpecialty.
   medicalSpecialty: [
     "Nursing",
     "Geriatric",
     "Pediatric",
-    "PhysicalMedicineRehabilitation",
+    "Physiotherapy",
+    "SpeechPathology",
   ],
 };
 
 // schema.org has no "HomeHealthcareService" type; MedicalBusiness is the
-// closest valid LocalBusiness subtype. Change here if that ever changes.
-const BUSINESS_TYPE = "MedicalBusiness";
+// closest valid LocalBusiness subtype. MedicalOrganization is what allows
+// `medicalSpecialty`. Change here if that ever changes.
+const BUSINESS_TYPE = ["MedicalBusiness", "MedicalOrganization"];
 const MAIN_ID = `${SITE_URL}/#localbusiness`;
 
 const county = (name: string) => ({
@@ -110,11 +113,17 @@ export function buildLocalBusinessJsonLd(locale: Locale = "en") {
     legalName: BUSINESS.legalName,
     alternateName: BUSINESS.legalName,
     url: absoluteUrl("/", locale),
-    inLanguage: locale === "es" ? "es-US" : "en-US",
     knowsLanguage: ["en", "es"],
     logo: `${SITE_URL}/och.png`,
-    image: `${SITE_URL}/och.png`,
+    image: `${SITE_URL}${OG_IMAGE}`,
     description: SITE_DESCRIPTION[locale],
+    // As shown on /about-us/leadership.
+    founder: {
+      "@type": "Person",
+      name: "Angela Ananti",
+      honorificSuffix: "BSN, RN",
+      url: absoluteUrl("/about-us/leadership", locale),
+    },
     telephone: BUSINESS.telephone,
     faxNumber: BUSINESS.faxNumber,
     email: BUSINESS.email,
@@ -127,34 +136,52 @@ export function buildLocalBusinessJsonLd(locale: Locale = "en") {
   });
 }
 
+/** The website itself, so Google shows the right site name. English homepage only. */
+export function buildWebSiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: SITE_NAME,
+    alternateName: new URL(SITE_URL).hostname.replace(/^www\./, ""),
+    url: `${SITE_URL}/`,
+    inLanguage: ["en-US", "es-US"],
+    publisher: { "@id": MAIN_ID },
+  };
+}
+
 /**
- * Scoped entity for a city landing page: same business, areaServed = that city.
- * Usage on a city page:
- *   <JsonLd data={buildCityLocalBusinessJsonLd({ city: "Katy", path: "/locations/katy", locale })} />
+ * A service page or city page: one service, provided by the one business above.
+ * (City pages must not declare their own business: that reads as 12 branches.)
  */
-export function buildCityLocalBusinessJsonLd({
-  city,
+export function buildServiceJsonLd({
+  name,
+  serviceType,
+  description,
   path,
-  county: countyName,
-  locale = "en",
+  locale,
+  city,
 }: {
-  city: string;
+  name: string;
+  serviceType: string;
+  description: string;
   path: string;
-  county?: string;
-  locale?: Locale;
+  locale: Locale;
+  /** Limits the area to one city; otherwise all counties we serve. */
+  city?: { name: string; county: string };
 }) {
-  const localized = localizePath(path, locale);
-  return compact({
-    ...buildLocalBusinessJsonLd(locale),
-    "@id": `${SITE_URL}${localized}#localbusiness`,
-    url: `${SITE_URL}${localized}`,
-    parentOrganization: { "@id": MAIN_ID },
-    areaServed: [
-      {
-        "@type": "City",
-        name: city,
-        ...(countyName ? { containedInPlace: county(countyName) } : {}),
-      },
-    ],
-  });
+  const url = absoluteUrl(path, locale);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name,
+    serviceType,
+    description,
+    url,
+    provider: { "@id": MAIN_ID },
+    areaServed: city
+      ? { "@type": "City", name: city.name, containedInPlace: county(city.county) }
+      : BUSINESS.counties.map(county),
+  };
 }

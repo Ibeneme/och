@@ -1,5 +1,6 @@
 import PersonalAttendantServicesPage from "@/src/components/services/personal-attendant-services/page";
 import { pageMetadata } from "@/app/seo";
+import { withPageSchema } from "@/app/page-schema";
 
 export const generateMetadata = pageMetadata("personalAttendant");
 
@@ -11,4 +12,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default withPageSchema("personalAttendant", page);

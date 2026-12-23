@@ -99,7 +99,7 @@ export default function PediatricServicesComp() {
               </div>
             </div>
             <ul className="flex flex-wrap gap-2 md:justify-end">
-              {["STAR Kids", "STAR", "CHIP", "HHSC Licensed"].map((b) => (
+              {["STAR Kids", "STAR", "CHIP", t.hhscLicensed].map((b) => (
                 <li
                   key={b}
                   className="rounded-full border border-[#07162C]/10 bg-[#E9EAE5] px-4 py-1.5 text-xs font-bold text-[#07162C]"

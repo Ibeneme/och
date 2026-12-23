@@ -55,7 +55,8 @@
       }
     ],
     "ctaTitle": "Looking for warm, dependable companionship?",
-    "ctaDesc": "Talk to our team about scheduling and how we can help."
+    "ctaDesc": "Talk to our team about scheduling and how we can help.",
+    "ctaContact": "Contact our team"
   },
   "es": {
     "badge": "Disciplina de atención de apoyo",
@@ -113,6 +114,7 @@
       }
     ],
     "ctaTitle": "¿Busca compañía cálida y confiable?",
-    "ctaDesc": "Hable con nuestro equipo sobre la programación y cómo podemos ayudar."
+    "ctaDesc": "Hable con nuestro equipo sobre la programación y cómo podemos ayudar.",
+    "ctaContact": "Contacte a nuestro equipo"
   }
 }

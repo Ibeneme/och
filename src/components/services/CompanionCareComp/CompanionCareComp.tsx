@@ -212,7 +212,7 @@ export default function CompanionCareComp() {
                 href="/contact"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:border-[#E4B95A] hover:text-[#E4B95A]"
               >
-                <span>Contact our team</span>
+                <span>{t.ctaContact}</span>
                 <ArrowRight size={16} />
               </Link>
             </div>

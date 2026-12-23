@@ -59,7 +59,8 @@
       }
     ],
     "ctaTitle": "Managing a long-term condition?",
-    "ctaDesc": "Talk to our team about a care plan tailored to your diagnosis."
+    "ctaDesc": "Talk to our team about a care plan tailored to your diagnosis.",
+    "ctaContact": "Contact our team"
   },
   "es": {
     "badge": "Disciplina clínica activa",
@@ -121,6 +122,7 @@
       }
     ],
     "ctaTitle": "¿Maneja una condición a largo plazo?",
-    "ctaDesc": "Hable con nuestro equipo sobre un plan de atención adaptado a su diagnóstico."
+    "ctaDesc": "Hable con nuestro equipo sobre un plan de atención adaptado a su diagnóstico.",
+    "ctaContact": "Contacte a nuestro equipo"
   }
 }

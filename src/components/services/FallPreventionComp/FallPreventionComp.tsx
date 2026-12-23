@@ -44,7 +44,7 @@ export default function FallPreventionComp() {
             <div className="space-y-6 lg:col-span-7">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#07162C]/10 bg-[#E9EAE5] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#07162C]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#996515] animate-pulse" />
-                Active clinical discipline
+                {t.badge}
               </span>
 
               <h1 className={`${heading} text-4xl sm:text-5xl lg:text-6xl`}>

@@ -37,6 +37,7 @@ export interface CmsPageDTO {
   seo: Record<string, { title: string; description: string }>;
   status: "published" | "draft";
   sections: ICmsSection[];
+  /** Editor's sign-in email: admin screens only, never in data sent to visitors. */
   updatedBy?: string | null;
   updatedAt?: string | null;
 }
@@ -56,7 +57,6 @@ async function loadThemeConfig(): Promise<ThemeConfigDTO> {
     light: mergePalette(doc.light, DEFAULT_LIGHT_PALETTE),
     dark: mergePalette(doc.dark, DEFAULT_DARK_PALETTE),
     pageOverrides: Array.isArray(doc.pageOverrides) ? doc.pageOverrides : [],
-    updatedBy: doc.updatedBy ?? null,
     updatedAt: doc.updatedAt ? new Date(doc.updatedAt).toISOString() : null,
   };
 }
@@ -98,7 +98,6 @@ async function loadPublishedPagesMap(): Promise<Record<string, CmsPageDTO>> {
       sections: (doc.sections || [])
         .slice()
         .sort((a, b) => (a.order ?? 0) - (b.order ?? 0)),
-      updatedBy: doc.updatedBy ?? null,
       updatedAt: doc.updatedAt ? new Date(doc.updatedAt).toISOString() : null,
     };
   }
@@ -132,6 +131,7 @@ export async function getLanguagesFromDb(onlyEnabled = true): Promise<LanguageDT
  *  - After an hour it is refreshed in the background while visitors keep
  *    getting the current copy.
  *  - A database error is thrown, not returned, so backup text is never saved.
+ * Everything in it is sent to every visitor, so keep editors' emails out of it.
  * Change the key when the shape of SiteBootstrapDTO changes.
  */
 const loadCachedSiteBootstrap = unstable_cache(
@@ -143,7 +143,7 @@ const loadCachedSiteBootstrap = unstable_cache(
     ]);
     return { theme, languages, pages };
   },
-  ["site-bootstrap-v1"],
+  ["site-bootstrap-v2"],
   { tags: ["site-content"], revalidate: 3600 },
 );
 
@@ -174,7 +174,6 @@ function fallbackPagesMap(): Record<string, CmsPageDTO> {
   for (const bp of buildSeedPages()) {
     map[bp.slug] = {
       ...bp,
-      updatedBy: null,
       updatedAt: null,
     };
   }

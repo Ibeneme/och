@@ -58,7 +58,7 @@ export async function GET(request: Request) {
       sections: (p.sections || [])
         .slice()
         .sort((a, b) => (a.order ?? 0) - (b.order ?? 0)),
-      updatedBy: p.updatedBy ?? null,
+      ...(session ? { updatedBy: p.updatedBy ?? null } : {}),
       updatedAt: p.updatedAt,
     })),
   });

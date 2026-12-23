@@ -10,7 +10,6 @@ export interface ThemeConfigDTO {
   light: ThemePalette;
   dark: ThemePalette;
   pageOverrides: PageThemeOverride[];
-  updatedBy?: string | null;
   updatedAt?: string | null;
 }
 

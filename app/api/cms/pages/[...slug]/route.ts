@@ -59,7 +59,7 @@ export async function GET(
       sections: (page.sections || [])
         .slice()
         .sort((a, b) => (a.order ?? 0) - (b.order ?? 0)),
-      updatedBy: page.updatedBy ?? null,
+      ...(session ? { updatedBy: page.updatedBy ?? null } : {}),
       updatedAt: page.updatedAt,
     },
   });

@@ -7,6 +7,7 @@ import {
   DEFAULT_LIGHT_PALETTE,
   ThemeConfig,
 } from "@/src/lib/db/models/ThemeConfig";
+import { currentLightPalette } from "./themeDefaults";
 import { Language } from "@/src/lib/db/models/Language";
 import { CmsPage, type ICmsSection, type PageCategory } from "@/src/lib/db/models/CmsPage";
 import { buildSeedPages, DEFAULT_LANGUAGES } from "./seedData";
@@ -54,7 +55,7 @@ async function loadThemeConfig(): Promise<ThemeConfigDTO> {
   const doc = await ThemeConfig.findOne({ key: "default" }).lean();
   if (!doc) return DEFAULT_THEME_CONFIG;
   return {
-    light: mergePalette(doc.light, DEFAULT_LIGHT_PALETTE),
+    light: currentLightPalette(mergePalette(doc.light, DEFAULT_LIGHT_PALETTE)),
     dark: mergePalette(doc.dark, DEFAULT_DARK_PALETTE),
     pageOverrides: Array.isArray(doc.pageOverrides) ? doc.pageOverrides : [],
     updatedAt: doc.updatedAt ? new Date(doc.updatedAt).toISOString() : null,
@@ -132,7 +133,8 @@ export async function getLanguagesFromDb(onlyEnabled = true): Promise<LanguageDT
  *    getting the current copy.
  *  - A database error is thrown, not returned, so backup text is never saved.
  * Everything in it is sent to every visitor, so keep editors' emails out of it.
- * Change the key when the shape of SiteBootstrapDTO changes.
+ * Change the key when SiteBootstrapDTO or the theme conversion changes: the saved
+ * copy outlives a deployment.
  */
 const loadCachedSiteBootstrap = unstable_cache(
   async (): Promise<SiteBootstrapDTO> => {
@@ -143,7 +145,7 @@ const loadCachedSiteBootstrap = unstable_cache(
     ]);
     return { theme, languages, pages };
   },
-  ["site-bootstrap-v2"],
+  ["site-bootstrap-v3"],
   { tags: ["site-content"], revalidate: 3600 },
 );
 

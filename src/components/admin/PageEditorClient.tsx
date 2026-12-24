@@ -23,8 +23,6 @@ import {
   Tablet,
   Smartphone,
   RefreshCw,
-  Sun,
-  Moon,
   PanelRightClose,
   PanelRightOpen,
   Loader2,
@@ -43,7 +41,7 @@ const SECTION_TEMPLATES: Array<{
   {
     type: "hero",
     label: "Hero Banner",
-    desc: "Full-width dark banner with badge, headline, subtitle, image & CTAs",
+    desc: "Full-width banner with badge, headline, subtitle, image & CTAs",
     defaultData: {
       badge: "New Announcement",
       title: "Compassionate care tailored to your family",
@@ -424,7 +422,6 @@ export default function PageEditorClient({
   // Split-screen live preview controls
   const [showPreview, setShowPreview] = useState(true);
   const [viewport, setViewport] = useState<"desktop" | "tablet" | "mobile">("desktop");
-  const [previewColorMode, setPreviewColorMode] = useState<"light" | "dark">("light");
   const [iframeLoading, setIframeLoading] = useState(true);
   const [iframeNonce, setIframeNonce] = useState(0);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
@@ -447,7 +444,7 @@ export default function PageEditorClient({
       : `/${activeLang}${page.route === "/" ? "" : page.route}`;
 
   const postLiveStateToIframe = useCallback(
-    (nextPage: CmsPageDTO, colorMode?: "light" | "dark") => {
+    (nextPage: CmsPageDTO) => {
       const win = iframeRef.current?.contentWindow;
       if (!win) return;
       try {
@@ -455,12 +452,6 @@ export default function PageEditorClient({
           { type: "OCH_CMS_PREVIEW_PAGE", page: nextPage },
           window.location.origin
         );
-        if (colorMode) {
-          win.postMessage(
-            { type: "OCH_CMS_SET_COLOR_MODE", mode: colorMode },
-            window.location.origin
-          );
-        }
       } catch {}
     },
     []
@@ -481,7 +472,7 @@ export default function PageEditorClient({
 
       if (msg.type === "OCH_CMS_PREVIEW_READY") {
         setIframeLoading(false);
-        postLiveStateToIframe(page, previewColorMode);
+        postLiveStateToIframe(page);
       } else if (msg.type === "OCH_CMS_INLINE_SAVED" && msg.page?.slug === page.slug) {
         setPage(msg.page as CmsPageDTO);
         setToast({
@@ -492,20 +483,7 @@ export default function PageEditorClient({
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [page, previewColorMode, postLiveStateToIframe]);
-
-  const handleToggleColorMode = (mode: "light" | "dark") => {
-    setPreviewColorMode(mode);
-    const win = iframeRef.current?.contentWindow;
-    if (win) {
-      try {
-        win.postMessage(
-          { type: "OCH_CMS_SET_COLOR_MODE", mode },
-          window.location.origin
-        );
-      } catch {}
-    }
-  };
+  }, [page, postLiveStateToIframe]);
 
   const handleSave = async () => {
     setSaving(true);
@@ -550,7 +528,7 @@ export default function PageEditorClient({
           updatedAt: data.page.updatedAt,
           updatedBy: data.page.updatedBy,
         }));
-        postLiveStateToIframe(page, previewColorMode);
+        postLiveStateToIframe(page);
 
         // Refresh the iframe to confirm SSR persistence cleanly
         if (showPreview) {
@@ -1032,14 +1010,11 @@ export default function PageEditorClient({
                         </button>
                       </div>
                       <div className="grid gap-3">
-                        {(["light", "dark"] as const).map((mode) => (
+                        {(["light"] as const).map((mode) => (
                           <div
                             key={mode}
                             className="rounded-xl border border-slate-200 bg-white p-3 space-y-2"
                           >
-                            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                              {mode} mode
-                            </p>
                             {(
                               [
                                 ["bg", "Background"],
@@ -1201,34 +1176,6 @@ export default function PageEditorClient({
                     ))}
                   </div>
 
-                  {/* Light / Dark Mode Preview Toggle */}
-                  <div className="inline-flex rounded-lg bg-white/10 p-0.5">
-                    <button
-                      type="button"
-                      title="Preview Light Mode"
-                      onClick={() => handleToggleColorMode("light")}
-                      className={`rounded-md p-1.5 cursor-pointer ${
-                        previewColorMode === "light"
-                          ? "bg-[#E4B95A] text-[#07162C]"
-                          : "text-white/70 hover:text-white"
-                      }`}
-                    >
-                      <Sun size={13} />
-                    </button>
-                    <button
-                      type="button"
-                      title="Preview Dark Mode"
-                      onClick={() => handleToggleColorMode("dark")}
-                      className={`rounded-md p-1.5 cursor-pointer ${
-                        previewColorMode === "dark"
-                          ? "bg-[#E4B95A] text-[#07162C]"
-                          : "text-white/70 hover:text-white"
-                      }`}
-                    >
-                      <Moon size={13} />
-                    </button>
-                  </div>
-
                   <button
                     type="button"
                     title="Reload Preview"
@@ -1269,7 +1216,7 @@ export default function PageEditorClient({
                   title="Live Webpage Preview"
                   onLoad={() => {
                     setIframeLoading(false);
-                    postLiveStateToIframe(page, previewColorMode);
+                    postLiveStateToIframe(page);
                   }}
                   className="h-full bg-white transition-all duration-300"
                   style={{

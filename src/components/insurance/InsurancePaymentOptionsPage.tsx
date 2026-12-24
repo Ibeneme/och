@@ -1,18 +1,23 @@
 "use client";
 
-import React from "react";
+import { ChevronDown } from "lucide-react";
 import Link from "@/src/components/LocaleLink";
-import { useLanguage } from "@/src/context/LanguageContext";
+import { Button, CallButton, Checks, PageHero } from "@/src/components/ui";
 import { useCmsSection } from "@/src/context/CmsContext";
 import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
-import { Phone, Check, ArrowRight } from "lucide-react";
 import { siteConfig } from "@/src/constants/siteConfig";
 import { phoneWithExt, telWithExt } from "@/src/constants/phone";
 
-const VERIFY_PHONE = { label: phoneWithExt(1), href: telWithExt(1) };
-const HERO_IMAGE = "/images/services/ot_a.svg";
+const PHONE = phoneWithExt(1);
+const PHONE_HREF = telWithExt(1);
 
-type Program = { name: string; who: string; detail?: string; plans?: string[] };
+type Program = {
+  name: string;
+  who: string;
+  detail?: string;
+  plans?: string[];
+  links?: { label: string; href: string }[];
+};
 
 const copy = {
   en: {
@@ -272,250 +277,86 @@ const copy = {
   },
 };
 
-/* Clean layout: soft gray page, pill labels with a number chip, large light
-   centered headings, rounded bento cards. navy #07162C, gold #E4B95A,
-   gold-d #996515 (small text on light), card #E9EAE5, gold-tint #F6EBD2.
-   Flat: 1px borders only, fully rounded buttons, no shadows, no hover
-   effects, no transitions. Focus rings are kept for keyboard users. */
-const CONTAINER = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
-const FOCUS_GOLD =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E4B95A]";
-const FOCUS_NAVY =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07162C]";
-const HEADING =
-  "ohh-serif font-light leading-tight tracking-tight text-[#07162C]";
-const BTN =
-  "inline-flex items-center justify-center gap-2 rounded-full border px-7 py-3.5 text-sm font-semibold";
-const BTN_GOLD = `${BTN} border-[#E4B95A] bg-[#E4B95A] text-[#07162C] ${FOCUS_GOLD}`;
-const BTN_GOLD_OUTLINE = `${BTN} border-[#E4B95A]/60 text-[#E4B95A] ${FOCUS_GOLD}`;
-const BTN_NAVY = `${BTN} border-[#07162C] bg-[#07162C] text-[#E4B95A] ${FOCUS_NAVY}`;
-const CARD = "rounded-3xl border border-[#07162C]/10 bg-[#E9EAE5]";
-const PHONE_LINK = `font-semibold text-[#E4B95A] underline decoration-[#E4B95A]/60 underline-offset-4 ${FOCUS_GOLD}`;
-const PHONE_LINK_ON_GOLD = `font-semibold text-[#07162C] underline decoration-[#07162C]/60 underline-offset-4 ${FOCUS_NAVY}`;
-
-function Pill({ n, label }: { n?: string; label: string }) {
-  return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-[#07162C]/10 bg-[#E9EAE5] py-1.5 pl-1.5 pr-4 text-xs font-medium text-[#07162C]">
-      {n ? (
-        <span
-          aria-hidden="true"
-          className="flex h-6 w-6 items-center justify-center rounded-full bg-[#07162C] text-[10px] font-semibold text-[#E4B95A]"
-        >
-          {n}
-        </span>
-      ) : (
-        <span
-          aria-hidden="true"
-          className="ml-2.5 h-1.5 w-1.5 rounded-full bg-[#996515]"
-        />
-      )}
-      {label}
-    </span>
-  );
-}
-
-function SectionHead({
-  n,
-  label,
-  title,
-  body,
-}: {
-  n: string;
-  label: string;
-  title: string;
-  body?: string;
-}) {
-  return (
-    <div data-cms-section="insurance-payment-options.main" className="mx-auto mb-12 max-w-3xl text-center">
-      <Pill n={n} label={label} />
-      <h2 className={`${HEADING} mt-5 text-3xl sm:text-4xl lg:text-5xl`}>
-        {title}
-      </h2>
-      {body && (
-        <p className="mx-auto mt-4 max-w-2xl text-base text-[#07162C]/70">
-          {body}
-        </p>
-      )}
-    </div>
-  );
-}
-
-type ProgramLinks = { links?: { label: string; href: string }[] };
-
 export default function InsurancePaymentOptionsPage() {
-  const { language } = useLanguage();
-  const { data: t } = useCmsSection("insurance-payment-options", "main", copy);
+  const { data: t, sectionKey } = useCmsSection(
+    "insurance-payment-options",
+    "main",
+    copy
+  );
+  const phoneLink = <a href={PHONE_HREF}>{PHONE}</a>;
 
   return (
-    <main className="bg-[#F4F4F2] text-base leading-relaxed text-[#07162C]/80">
-      {/* ===== Header: centered ===== */}
-      <section className="px-4 pb-10 pt-14 text-center sm:px-6 lg:pb-14 lg:pt-20">
-        <div className="mx-auto max-w-3xl">
-          <Pill label={siteConfig.name} />
-          <h1 className={`${HEADING} mt-6 text-4xl sm:text-5xl lg:text-6xl`}>
-            {t.title}
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base text-[#07162C]/70 sm:text-lg">
-            {t.intro}
-          </p>
-        </div>
-      </section>
-
-      {/* ===== Bento: image card + four jump cards ===== */}
-      <section aria-labelledby="glance" className="pb-16 lg:pb-24">
-        <div className={CONTAINER}>
-          <h2 id="glance" className="sr-only">
-            {t.glanceTitle}
-          </h2>
-          <div className="grid gap-4 lg:grid-cols-12">
-            {/* Large card: ot_a.svg background under a solid navy overlay */}
-            <div className="relative overflow-hidden rounded-3xl bg-[#07162C] text-white lg:col-span-5 lg:row-span-1">
-              <img
-                src={HERO_IMAGE}
-                alt=""
-                aria-hidden="true"
-                className="absolute inset-0 h-full! w-full object-cover"
-              />
-              <div
-                className="absolute inset-0 bg-[#07162C]/85"
-                aria-hidden="true"
-              />
-              <div className="relative flex h-full flex-col justify-between gap-8 p-7 sm:p-9">
-                <div>
-                  <h3 className="ohh-serif text-2xl font-light text-[#E4B95A]">
-                    {t.handleTitle}
-                  </h3>
-                  <ul className="mt-5 space-y-4">
-                    {t.handle.map((line, i) => (
-                      <li key={i} className="flex gap-3">
-                        <Check
-                          size={18}
-                          className="mt-0.5 shrink-0 text-[#E4B95A]"
-                          aria-hidden="true"
-                        />
-                        <span>
-                          {line}
-                          {i === 2 && (
-                            <>
-                              {" "}
-                              <a
-                                href={VERIFY_PHONE.href}
-                                className={PHONE_LINK}
-                              >
-                                {VERIFY_PHONE.label}
-                              </a>
-                            </>
-                          )}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="flex flex-col gap-3 sm:flex-row">
-                  <a
-                    href={VERIFY_PHONE.href}
-                    className={BTN_GOLD}
-                  >
-                    <Phone size={16} aria-hidden="true" />
-                    {t.call} {VERIFY_PHONE.label}
-                  </a>
-                  <Link href="/contact" className={BTN_GOLD_OUTLINE}>
-                    {t.contact}
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {/* Four payer cards, each a jump link */}
-            <ol className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-              {t.glance.map((g, i) => (
-                <li key={g.id}>
-                  <a
-                    href={`#${g.id}`}
-                    className={`flex h-full min-h-[190px] flex-col justify-between p-6 ${CARD} ${FOCUS_NAVY}`}
-                  >
-                    <span className="flex items-start justify-between">
-                      <span
-                        aria-hidden="true"
-                        className="flex h-9 w-9 items-center justify-center rounded-full bg-[#07162C] text-xs font-semibold text-[#E4B95A]"
-                      >
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className="flex h-9 w-9 items-center justify-center rounded-full border border-[#07162C]/20 text-[#07162C]"
-                      >
-                        <ArrowRight size={16} />
-                      </span>
-                    </span>
-                    <span>
-                      <span className="ohh-serif block text-2xl font-normal text-[#07162C]">
-                        {g.name}
-                      </span>
-                      <span className="mt-1 block text-sm text-[#07162C]/70">
-                        {g.line}
-                      </span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== Medicare ===== */}
-      <section
-        id="medicare"
-        className="scroll-mt-20 border-t border-[#07162C]/10 py-16 lg:py-24"
-      >
-        <div className={CONTAINER}>
-          <SectionHead
-            n="01"
-            label={t.glance[0].name}
-            title={t.medicare.title}
-            body={t.medicare.body}
+    <div data-cms-section={sectionKey}>
+      <PageHero
+        title={t.title}
+        lead={t.intro}
+        image="/images/services/ot_c.jpg"
+        cardTitle={t.handleTitle}
+        cardMore={
+          <Checks
+            columns={3}
+            items={t.handle.map((line, i) =>
+              i === 2 ? (
+                <>
+                  {line} {phoneLink}
+                </>
+              ) : (
+                line
+              )
+            )}
           />
-          <div className="grid gap-4 md:grid-cols-12">
-            <div className="rounded-3xl bg-[#07162C] p-7 sm:p-10 md:col-span-7">
-              <p className="ohh-serif text-2xl font-light leading-snug text-[#E4B95A] sm:text-3xl">
-                {t.medicare.callout}
+        }
+      >
+        <div className="acts">
+          <CallButton href={PHONE_HREF} kind="blue">
+            {t.call} {PHONE}
+          </CallButton>
+          <Button href="/contact" kind="line">
+            {t.contact}
+          </Button>
+        </div>
+      </PageHero>
+
+      <section className="sec">
+        <div className="wrap">
+          <h2>{t.glanceTitle}</h2>
+          <ul className="need need-even mt-8!">
+            {t.glance.map((g) => (
+              <li key={g.id}>
+                <a href={`#${g.id}`}>
+                  <span>
+                    {g.name}
+                    <small>{g.line}</small>
+                  </span>
+                  <ChevronDown size={24} aria-hidden />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="medicare" className="sec">
+        <div className="wrap split split-wide">
+          <div>
+            <h2>{t.medicare.title}</h2>
+            <p className="lead">{t.medicare.body}</p>
+            <div className="note mt-6">
+              <p>
+                <b>{t.medicare.callout}</b>
               </p>
-            </div>
-            <div className={`flex items-end p-7 sm:p-8 md:col-span-5 ${CARD}`}>
-              <p className="text-sm text-[#07162C]/75">{t.medicare.note}</p>
+              <p>{t.medicare.note}</p>
             </div>
           </div>
-
-          <div className={`mt-4 p-7 sm:p-10 ${CARD}`}>
-            <div className="grid gap-8 md:grid-cols-2 lg:gap-x-12">
-              {t.medicare.faq.map((item, i) => (
-                <div
-                  key={item.q}
-                  className={
-                    i === 0
-                      ? "border-b border-[#07162C]/10 pb-8 md:col-span-2"
-                      : undefined
-                  }
-                >
-                  <h3
-                    className={`ohh-serif font-normal leading-snug text-[#07162C] ${
-                      i === 0 ? "text-2xl sm:text-3xl" : "text-2xl"
-                    }`}
-                  >
-                    {item.q}
-                  </h3>
-                  <p className="mt-3 max-w-[75ch] text-[#07162C]/75">{item.a}</p>
-                </div>
-              ))}
-            </div>
-            <p className="mt-8 border-t border-[#07162C]/10 pt-5 text-sm">
-              <a
-                href={t.medicare.source.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`text-[#07162C] underline underline-offset-4 ${FOCUS_NAVY}`}
-              >
+          <div>
+            {t.medicare.faq.map((item) => (
+              <div key={item.q} className="mb-7">
+                <h3>{item.q}</h3>
+                <p className="mt-2">{item.a}</p>
+              </div>
+            ))}
+            <p className="small">
+              <a href={t.medicare.source.href} target="_blank" rel="noopener noreferrer">
                 {t.medicare.source.label}
               </a>
             </p>
@@ -523,126 +364,64 @@ export default function InsurancePaymentOptionsPage() {
         </div>
       </section>
 
-      {/* ===== Texas Medicaid ===== */}
-      <section
-        id="medicaid"
-        className="scroll-mt-20 border-t border-[#07162C]/10 py-16 lg:py-24"
-      >
-        <div className={CONTAINER}>
-          <SectionHead
-            n="02"
-            label={t.glance[1].name}
-            title={t.medicaid.title}
-            body={t.medicaid.body}
-          />
-
-          <h3 className="mb-4 text-center text-sm font-semibold text-[#996515]">
-            {t.medicaid.plansHeading}
-          </h3>
-
-          <div className="grid gap-4 md:grid-cols-2">
+      <section id="medicaid" className="sec sec-sky">
+        <div className="wrap">
+          <h2>{t.medicaid.title}</h2>
+          <p className="lead max-w-[50rem]!">{t.medicaid.body}</p>
+          <h3 className="mt-10">{t.medicaid.plansHeading}</h3>
+          <div className="cols-2 mt-5! gap-6!">
             {t.medicaid.programs.map((p) => (
-              <article
-                key={p.name}
-                className={`flex flex-col p-6 sm:p-8 ${CARD}`}
-              >
-                <h4 className="ohh-serif text-2xl font-normal text-[#07162C]">
-                  {p.name}
-                </h4>
-                <p className="mt-1 text-sm font-semibold text-[#996515]">
-                  {p.who}
+              <div key={p.name} className="panel">
+                <h4 className="text-2xl">{p.name}</h4>
+                <p className="mt-1!">
+                  <b>{p.who}</b>
                 </p>
-                {p.detail && (
-                  <p className="mt-4 text-[0.97rem] text-[#07162C]/75">
-                    {p.detail}
+                {p.detail && <p>{p.detail}</p>}
+                {p.plans && <Checks items={p.plans} />}
+                {p.links?.map((l) => (
+                  <p key={l.href}>
+                    <Link href={l.href}>{l.label.replace(/\s*→$/, "")}</Link>
                   </p>
-                )}
-                {p.plans && (
-                  <ul className="mt-auto flex flex-wrap gap-2 border-t border-[#07162C]/10 pt-5">
-                    {p.plans.map((plan) => (
-                      <li
-                        key={plan}
-                        className="rounded-full border border-[#07162C]/20 bg-white px-4 py-1.5 text-sm font-medium text-[#07162C]"
-                      >
-                        {plan}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {(p as ProgramLinks).links && (
-                  <div className="mt-5 flex flex-col gap-2">
-                    {(p as ProgramLinks).links!.map((l) => (
-                      <Link
-                        key={l.href}
-                        href={l.href}
-                        className="text-sm font-semibold text-[#996515] underline underline-offset-4 transition-colors hover:text-[#07162C]"
-                      >
-                        {l.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </article>
+                ))}
+              </div>
             ))}
           </div>
-
-          <div className={`mt-4 grid gap-4 p-6 sm:p-8 lg:grid-cols-12 ${CARD}`}>
-            <h4 className="ohh-serif text-2xl font-normal text-[#07162C] lg:col-span-4">
-              {t.medicaid.traditionalTitle}
-            </h4>
-            <p className="max-w-[70ch] text-[#07162C]/75 lg:col-span-8">
-              {t.medicaid.traditional}
-            </p>
-          </div>
-
-          <div className="mt-4 flex flex-col items-center gap-6 rounded-3xl bg-[#E4B95A] px-6 py-10 text-center text-[#07162C] sm:px-12">
-            <p className="ohh-serif max-w-[52ch] text-xl font-normal leading-snug sm:text-2xl">
-              {t.medicaid.notSure}{" "}
-              <a href={VERIFY_PHONE.href} className={PHONE_LINK_ON_GOLD}>
-                {VERIFY_PHONE.label}
-              </a>{" "}
-              {t.medicaid.notSureEnd}
-            </p>
-            <a href={VERIFY_PHONE.href} className={BTN_NAVY}>
-              <Phone size={16} aria-hidden="true" />
-              {t.call} {VERIFY_PHONE.label}
-            </a>
+          <h3 className="mt-10">{t.medicaid.traditionalTitle}</h3>
+          <p className="mt-2 max-w-[50rem]">{t.medicaid.traditional}</p>
+          <p className="mt-6 max-w-[50rem]">
+            <b>
+              {t.medicaid.notSure} {phoneLink} {t.medicaid.notSureEnd}
+            </b>
+          </p>
+          <div className="acts">
+            <CallButton href={PHONE_HREF} kind="blue">
+              {t.call} {PHONE}
+            </CallButton>
           </div>
         </div>
       </section>
 
-      {/* ===== Veterans + Private pay ===== */}
-      <section className="border-t border-[#07162C]/10 py-16 lg:py-24">
-        <div className={CONTAINER}>
-          <div className="grid gap-4 md:grid-cols-2">
-            <section
-              id="veterans"
-              className={`scroll-mt-20 p-7 sm:p-10 ${CARD}`}
-            >
-              <Pill n="03" label={t.glance[2].name} />
-              <h2 className={`${HEADING} mt-6 text-3xl`}>{t.va.title}</h2>
-              <p className="mt-4 max-w-[48ch] text-[#07162C]/75">{t.va.body}</p>
-            </section>
-            <section
-              id="private-pay"
-              className={`scroll-mt-20 p-7 sm:p-10 ${CARD}`}
-            >
-              <Pill n="04" label={t.glance[3].name} />
-              <h2 className={`${HEADING} mt-6 text-3xl`}>{t.pay.title}</h2>
-              <p className="mt-4 max-w-[48ch] text-[#07162C]/75">
-                {t.pay.body}
-              </p>
-            </section>
+      <section className="sec">
+        <div className="wrap split">
+          <div id="veterans" className="scroll-mt-40">
+            <h2>{t.va.title}</h2>
+            <p className="lead">{t.va.body}</p>
           </div>
-
-          <div className="mx-auto mt-12 max-w-[70ch] space-y-2 text-center text-sm text-[#07162C]/60">
-            {t.footer.map((line) => (
-              <p key={line}>{line}</p>
-            ))}
+          <div id="private-pay" className="scroll-mt-40">
+            <h2>{t.pay.title}</h2>
+            <p className="lead">{t.pay.body}</p>
           </div>
         </div>
+        <div className="wrap small mt-12">
+          {t.footer.map((line) => (
+            <p key={line} className="mt-2">
+              {line}
+            </p>
+          ))}
+        </div>
       </section>
-          <CmsCustomSections pageSlug="insurance-payment-options" />
-    </main>
+
+      <CmsCustomSections pageSlug="insurance-payment-options" />
+    </div>
   );
 }

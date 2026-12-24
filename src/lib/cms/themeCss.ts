@@ -114,18 +114,15 @@ function escapeAttr(s: string): string {
 }
 
 /**
- * Generates CSS custom property declarations for Light Mode, Dark Mode,
- * and optional per-page / per-section overrides.
+ * Generates CSS custom property declarations for the site colors and
+ * optional per-page / per-section overrides. (The saved theme still carries a
+ * dark palette, but the public site is always light, so it isn't used.)
  * Scoped cleanly so `.och-site` surfaces immediately reflect saved tokens.
  */
 export function buildThemeCss(theme: ThemeConfigDTO): string {
   const light = mergePalette(theme.light, DEFAULT_LIGHT_PALETTE);
-  const dark = mergePalette(theme.dark, DEFAULT_DARK_PALETTE);
 
-  const chunks: string[] = [
-    `:root {\n  ${paletteVars(light)}\n}`,
-    `html.dark {\n  ${paletteVars(dark)}\n}`,
-  ];
+  const chunks: string[] = [`:root {\n  ${paletteVars(light)}\n}`];
 
   // Page & section overrides
   for (const ov of theme.pageOverrides || []) {
@@ -139,10 +136,6 @@ export function buildThemeCss(theme: ThemeConfigDTO): string {
     const lightDecls = partialPaletteVars(ov.light);
     if (lightDecls) {
       chunks.push(`${selector} {\n  ${lightDecls}\n}`);
-    }
-    const darkDecls = partialPaletteVars(ov.dark);
-    if (darkDecls) {
-      chunks.push(`html.dark ${selector} {\n  ${darkDecls}\n}`);
     }
   }
 
@@ -169,7 +162,7 @@ export function buildSectionOverridesCss(
       if (s.bg && HEX_RE.test(s.bg)) {
         out.push(`--och-bg-primary: ${s.bg};`);
         out.push(`--och-bg-primary-rgb: ${hexToRgbTriplet(s.bg)};`);
-        out.push(`background-color: ${s.bg} !important;`);
+        out.push(`background: ${s.bg} !important;`);
       }
       if (s.cardBg && HEX_RE.test(s.cardBg)) {
         out.push(`--och-bg-secondary: ${s.cardBg};`);
@@ -180,9 +173,11 @@ export function buildSectionOverridesCss(
         out.push(`--och-text-primary-rgb: ${hexToRgbTriplet(s.text)};`);
         out.push(`color: ${s.text};`);
       }
-      if (s.mutedText && HEX_RE.test(s.mutedText)) {
-        out.push(`--och-text-secondary: ${s.mutedText};`);
-        out.push(`--och-text-secondary-rgb: ${hexToRgbTriplet(s.mutedText)};`);
+      // Paragraphs follow the section's text color unless they have their own.
+      const muted = s.mutedText || s.text;
+      if (muted && HEX_RE.test(muted)) {
+        out.push(`--och-text-secondary: ${muted};`);
+        out.push(`--och-text-secondary-rgb: ${hexToRgbTriplet(muted)};`);
       }
       if (s.accent && HEX_RE.test(s.accent)) {
         out.push(`--och-accent-bg: ${s.accent};`);
@@ -202,10 +197,6 @@ export function buildSectionOverridesCss(
     const lightCss = toDecls(ov.light);
     if (lightCss) {
       rules.push(`.och-site [data-cms-section="${key}"] {\n  ${lightCss}\n}`);
-    }
-    const darkCss = toDecls(ov.dark);
-    if (darkCss) {
-      rules.push(`html.dark .och-site [data-cms-section="${key}"] {\n  ${darkCss}\n}`);
     }
   }
   return rules.join("\n\n");

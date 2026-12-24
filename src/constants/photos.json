@@ -1,0 +1,227 @@
+{
+  "/images/family.jpg": {
+    "name": "family",
+    "width": 1000,
+    "height": 671,
+    "alt": {
+      "en": "A caregiver rests a hand on the shoulder of a smiling woman in a wheelchair.",
+      "es": "Una cuidadora apoya la mano en el hombro de una mujer sonriente en silla de ruedas."
+    }
+  },
+  "/images/hero.jpg": {
+    "name": "hero",
+    "width": 1240,
+    "height": 1166,
+    "alt": {
+      "en": "A nurse and an older woman laugh together on the sofa in the woman's living room.",
+      "es": "Una enfermera y una mujer mayor se ríen juntas en el sofá de la sala de su casa."
+    }
+  },
+  "/images/home_a.jpg": {
+    "name": "home_a",
+    "width": 1600,
+    "height": 1195,
+    "alt": {
+      "en": "An older veteran in a cap shares a warm drink with a family member at home.",
+      "es": "Un veterano mayor con gorra comparte una bebida caliente con un familiar en su casa."
+    }
+  },
+  "/images/home_b.jpg": {
+    "name": "home_b",
+    "width": 1376,
+    "height": 768,
+    "alt": {
+      "en": "A nurse checks a veteran's blood pressure at home.",
+      "es": "Una enfermera le toma la presión a un veterano en su casa."
+    }
+  },
+  "/images/home_c.jpg": {
+    "name": "home_c",
+    "width": 1600,
+    "height": 893,
+    "alt": {
+      "en": "A caregiver helps a woman in a wheelchair cook in her kitchen.",
+      "es": "Un cuidador ayuda a una mujer en silla de ruedas a cocinar en su cocina."
+    }
+  },
+  "/images/home_e.jpg": {
+    "name": "home_e",
+    "width": 1600,
+    "height": 1195,
+    "alt": {
+      "en": "A nurse checks an older woman's blood pressure on her living room sofa.",
+      "es": "Una enfermera le toma la presión a una mujer mayor en el sofá de su sala."
+    }
+  },
+  "/images/paediatric-care.jpg": {
+    "name": "paediatric-care",
+    "width": 1600,
+    "height": 893,
+    "alt": {
+      "en": "A caregiver plays blocks with a toddler while the child's mother rests.",
+      "es": "Una cuidadora juega con bloques con un niño pequeño mientras la madre descansa."
+    }
+  },
+  "/images/services/ot.jpg": {
+    "name": "ot",
+    "width": 1600,
+    "height": 1195,
+    "alt": {
+      "en": "An occupational therapist watches an older adult use a reaching tool in the kitchen.",
+      "es": "Terapeuta ocupacional observa a un adulto mayor usar una pinza de alcance en la cocina."
+    }
+  },
+  "/images/services/ot_a.jpg": {
+    "name": "ot_a",
+    "width": 1600,
+    "height": 1195,
+    "alt": {
+      "en": "Therapist showing an older adult and a family member the grab bar and shower chair in a bathroom.",
+      "es": "Terapeuta muestra a un adulto mayor y a un familiar la barra de apoyo y la silla de ducha en un baño."
+    }
+  },
+  "/images/services/ot_b.jpg": {
+    "name": "ot_b",
+    "width": 1600,
+    "height": 1195,
+    "alt": {
+      "en": "Social worker talking with an older adult and a family member on a couch.",
+      "es": "Profesional de trabajo social conversa con un adulto mayor y un familiar en un sofá."
+    }
+  },
+  "/images/services/ot_c.jpg": {
+    "name": "ot_c",
+    "width": 1600,
+    "height": 1195,
+    "alt": {
+      "en": "Social worker going over paperwork with an older adult and a family member at a table.",
+      "es": "Profesional de trabajo social revisa documentos con un adulto mayor y un familiar en una mesa."
+    }
+  },
+  "/images/services/ot_d.jpg": {
+    "name": "ot_d",
+    "width": 1600,
+    "height": 1195,
+    "alt": {
+      "en": "A nurse sorts pills into a weekly organizer with an older adult and a family member.",
+      "es": "Personal de enfermería organiza pastillas en un pastillero semanal con un adulto mayor y un familiar."
+    }
+  },
+  "/images/services/ot_e.jpg": {
+    "name": "ot_e",
+    "width": 1600,
+    "height": 1195,
+    "alt": {
+      "en": "Social worker talking with an older adult and a family member on a couch.",
+      "es": "Profesional de trabajo social conversa con un adulto mayor y un familiar en un sofá."
+    }
+  },
+  "/images/services/ot_f.jpg": {
+    "name": "ot_f",
+    "width": 1600,
+    "height": 1195,
+    "alt": {
+      "en": "Social worker going over paperwork with an older adult and a family member at a table.",
+      "es": "Profesional de trabajo social revisa documentos con un adulto mayor y un familiar en una mesa."
+    }
+  },
+  "/images/services/ot_g.jpg": {
+    "name": "ot_g",
+    "width": 1600,
+    "height": 1195,
+    "alt": {
+      "en": "Therapist holding a safety belt while an older adult walks with a walker.",
+      "es": "Terapeuta sostiene un cinturón de seguridad mientras un adulto mayor camina con un andador."
+    }
+  },
+  "/images/services/ot_h.jpg": {
+    "name": "ot_h",
+    "width": 1600,
+    "height": 1195,
+    "alt": {
+      "en": "Physical therapist helping an older adult stretch a leg with an exercise band.",
+      "es": "Terapeuta físico ayuda a un adulto mayor a estirar la pierna con una banda de ejercicio."
+    }
+  },
+  "/images/services/ot_i.jpg": {
+    "name": "ot_i",
+    "width": 1600,
+    "height": 1195,
+    "alt": {
+      "en": "Speech therapist using picture cards with an older adult and a family member.",
+      "es": "Terapeuta del habla usa tarjetas con imágenes con un adulto mayor y un familiar."
+    }
+  },
+  "/images/services/ot_j.jpg": {
+    "name": "ot_j",
+    "width": 1600,
+    "height": 1195,
+    "alt": {
+      "en": "Speech therapist coaching an older adult during a meal while a family member watches.",
+      "es": "Terapeuta del habla orienta a un adulto mayor durante una comida mientras un familiar observa."
+    }
+  },
+  "/images/services/ot_k.jpg": {
+    "name": "ot_k",
+    "width": 1600,
+    "height": 1195,
+    "alt": {
+      "en": "Home health aide helping an older adult get dressed on the edge of the bed.",
+      "es": "Auxiliar de salud en el hogar ayuda a un adulto mayor a vestirse al borde de la cama."
+    }
+  },
+  "/images/services/ot_l.jpg": {
+    "name": "ot_l",
+    "width": 1600,
+    "height": 1195,
+    "alt": {
+      "en": "Home health aide helping an older adult get ready at the bathroom sink.",
+      "es": "Auxiliar de salud en el hogar ayuda a un adulto mayor a arreglarse en el baño."
+    }
+  },
+  "/images/services/ot_m.jpg": {
+    "name": "ot_m",
+    "width": 1600,
+    "height": 1195,
+    "alt": {
+      "en": "Nurse in gloves bandaging an older adult's leg at home.",
+      "es": "Personal de enfermería con guantes venda la pierna de un adulto mayor en su casa."
+    }
+  },
+  "/images/services/ot_n.jpg": {
+    "name": "ot_n",
+    "width": 1600,
+    "height": 1195,
+    "alt": {
+      "en": "Nurse washing hands at the kitchen sink while an older adult and a family member look on.",
+      "es": "Personal de enfermería se lava las manos en el fregadero de la cocina mientras un adulto mayor y un familiar observan."
+    }
+  },
+  "/images/services/ot_o.jpg": {
+    "name": "ot_o",
+    "width": 1600,
+    "height": 1195,
+    "alt": {
+      "en": "Nurse checking an older adult's blood pressure at home.",
+      "es": "Personal de enfermería toma la presión arterial de un adulto mayor en su casa."
+    }
+  },
+  "/images/services/ot_p.jpg": {
+    "name": "ot_p",
+    "width": 1600,
+    "height": 1195,
+    "alt": {
+      "en": "A nurse goes over a weekly pill organizer with an older adult and a family member.",
+      "es": "Personal de enfermería repasa un pastillero semanal con un adulto mayor y un familiar."
+    }
+  },
+  "/images/services/ot_q.jpg": {
+    "name": "ot_q",
+    "width": 1600,
+    "height": 1195,
+    "alt": {
+      "en": "A nurse goes over medicine bottles with an older couple at their table.",
+      "es": "Personal de enfermería revisa frascos de medicina con una pareja mayor en su mesa."
+    }
+  }
+}

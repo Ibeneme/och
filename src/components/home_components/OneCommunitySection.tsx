@@ -1,30 +1,16 @@
 "use client";
 
-import {
-  Star,
-  ShieldCheck,
-  HeartHandshake,
-  Award,
-  MessageCircle,
-} from "lucide-react";
+import { ClipboardList, House, MessageCircle, Stethoscope } from "lucide-react";
+import { Photo, Points } from "@/src/components/ui";
 import { useCmsSection } from "@/src/context/CmsContext";
-
-const wrap = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
-const heading =
-  "ohh-serif font-bold leading-tight tracking-tight text-[#07162C]";
-const card = "rounded-3xl border border-[#07162C]/10 bg-white p-6 sm:p-8";
+import AboutTrustSection from "./AboutTrustSection";
 
 const defaultWhy = {
   en: {
-    badge: "Trusted Home Health Excellence Since 2010",
     headingMain: "Why Families Choose",
     headingHighlight: "One Community",
     description:
       "Care that feels like home. Talk with our team about your needs, coverage, and next steps.",
-    quote:
-      '"Founder-led clinical leadership and responsive communication gave our family complete peace of mind."',
-    networkTitle: "The Family Care Network",
-    reviewLabel: "Verified Client Review",
     card1Title: "Decades of Nursing Experience",
     card1Desc:
       "Founder-led clinical leadership. Serving DFW families since 2010.",
@@ -39,15 +25,10 @@ const defaultWhy = {
       "Responsive communication and dedicated client/caregiver education every step of the way.",
   },
   es: {
-    badge: "Excelencia en Salud en el Hogar de Confianza Desde 2010",
     headingMain: "Por Qué las Familias Eligen",
     headingHighlight: "One Community",
     description:
       "Cuidado que se siente como en casa. Hable con nuestro equipo sobre sus necesidades, cobertura y próximos pasos.",
-    quote:
-      '"El liderazgo clínico dirigido por el fundador y la comunicación receptiva le dieron a nuestra familia total tranquilidad."',
-    networkTitle: "La Red de Cuidado Familiar",
-    reviewLabel: "Reseña de Cliente Verificada",
     card1Title: "Décadas de Experiencia en Enfermería",
     card1Desc:
       "Liderazgo clínico dirigido por el fundador. Atendiendo a familias de DFW desde 2010.",
@@ -73,99 +54,27 @@ export default function OneCommunitySection() {
   if (!visible) return null;
 
   return (
-    <section
-      data-cms-section={sectionKey}
-      className="relative overflow-hidden bg-[#F4F4F2] py-20 text-[#07162C] sm:py-28"
-    >
-      <div className={`${wrap} relative z-10 space-y-16`}>
-        <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#07162C]/10 bg-[#E9EAE5] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#07162C]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#996515] animate-pulse" />
-            {t.badge}
-          </span>
-          <h2 className={`${heading} mt-6 text-4xl sm:text-5xl lg:text-6xl`}>
-            {t.headingMain} <br className="hidden sm:inline" />
-            <span className="text-[#996515]">{t.headingHighlight}</span>
+    <section data-cms-section={sectionKey} id="why" className="sec sec-sky">
+      <div className="wrap split split-wide">
+        <Photo
+          src="/images/family.jpg"
+          className="photo aspect-4/3 object-[62%_50%] lg:sticky lg:top-40 lg:aspect-4/5"
+        />
+        <div>
+          <h2>
+            {t.headingMain} {t.headingHighlight}
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#07162C]/70 sm:text-base">
-            {t.description}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-12">
-          <div className="flex flex-col justify-between rounded-3xl border border-[#07162C]/10 bg-[#E9EAE5] p-6 sm:p-8 lg:col-span-4">
-            <div>
-              <div className="mb-4 flex items-center space-x-1 text-[#996515]">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-current" />
-                ))}
-              </div>
-              <p className="ohh-serif text-lg leading-relaxed text-[#07162C]">
-                {t.quote}
-              </p>
-            </div>
-            <div className="mt-8 flex items-center space-x-3 border-t border-[#07162C]/10 pt-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#07162C] text-xs font-bold text-[#E4B95A]">
-                OC
-              </div>
-              <div>
-                <h3 className="text-sm font-bold text-[#07162C]">
-                  {t.networkTitle}
-                </h3>
-                <p className="text-xs text-[#07162C]/75">{t.reviewLabel}</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-8">
-            <div className={card}>
-              <div className="mb-6 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#07162C] text-[#E4B95A]">
-                <Award size={20} strokeWidth={1.75} />
-              </div>
-              <h3 className="ohh-serif text-xl font-medium text-[#07162C]">
-                {t.card1Title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#07162C]/70">
-                {t.card1Desc}
-              </p>
-            </div>
-
-            <div className={card}>
-              <div className="mb-6 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#07162C] text-[#E4B95A]">
-                <ShieldCheck size={20} strokeWidth={1.75} />
-              </div>
-              <h3 className="ohh-serif text-xl font-medium text-[#07162C]">
-                {t.card2Title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#07162C]/70">
-                {t.card2Desc}
-              </p>
-            </div>
-
-            <div className={card}>
-              <div className="mb-6 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#07162C] text-[#E4B95A]">
-                <HeartHandshake size={20} strokeWidth={1.75} />
-              </div>
-              <h3 className="ohh-serif text-xl font-medium text-[#07162C]">
-                {t.card3Title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#07162C]/70">
-                {t.card3Desc}
-              </p>
-            </div>
-
-            <div className={card}>
-              <div className="mb-6 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#07162C] text-[#E4B95A]">
-                <MessageCircle size={20} strokeWidth={1.75} />
-              </div>
-              <h3 className="ohh-serif text-xl font-medium text-[#07162C]">
-                {t.card4Title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#07162C]/70">
-                {t.card4Desc}
-              </p>
-            </div>
-          </div>
+          <p className="lead">{t.description}</p>
+          <Points
+            columns={1}
+            items={[
+              { icon: Stethoscope, title: t.card1Title, desc: t.card1Desc },
+              { icon: House, title: t.card2Title, desc: t.card2Desc },
+              { icon: ClipboardList, title: t.card3Title, desc: t.card3Desc },
+              { icon: MessageCircle, title: t.card4Title, desc: t.card4Desc },
+            ]}
+          />
+          <AboutTrustSection />
         </div>
       </div>
     </section>

@@ -109,8 +109,6 @@ export function CmsProvider({
         }));
       } else if (msg.type === "OCH_CMS_PREVIEW_THEME" && msg.theme) {
         setTheme(msg.theme as ThemeConfigDTO);
-      } else if (msg.type === "OCH_CMS_SET_COLOR_MODE" && (msg.mode === "light" || msg.mode === "dark")) {
-        document.documentElement.classList.toggle("dark", msg.mode === "dark");
       }
     };
 

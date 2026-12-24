@@ -6,8 +6,6 @@ import { TAGLINES } from "@/src/content/taglines";
 
 const OCR_PORTAL = "https://ocrportal.hhs.gov/ocr/portal/lobby.jsf";
 const OCR_FORMS = "https://www.hhs.gov/ocr/complaints/index.html";
-const link = "text-[#0B4A8F] underline underline-offset-2 hover:text-[#07162C]";
-
 const COPY = {
   en: {
     title: "Nondiscrimination and Language Assistance",
@@ -137,15 +135,15 @@ export default function NondiscriminationContent({ lastUpdated }: { lastUpdated:
       <Section id={ids.help} title={c.helpH}>
         <p>{c.help}</p>
         <p>{c.writeUs}</p>
-        <address className="space-y-1 not-italic">
-          <p className="font-semibold">{c.coordinator}</p>
+        <address>
+          <p><b>{c.coordinator}</b></p>
           <p>Blessing Obieze, Attorney at Law</p>
           <p>One Community Home Health</p>
           <p>3560 Quannah Drive</p>
           <p>Grand Prairie, TX 75052</p>
           <p>
-            {c.phone} <a href="tel:9728487942" className={link}>972-848-7942</a> · {c.email}{" "}
-            <a href="mailto:privacy@onechh.com" className={link}>privacy@onechh.com</a>
+            {c.phone} <a href="tel:9728487942">972-848-7942</a> · {c.email}{" "}
+            <a href="mailto:privacy@onechh.com">privacy@onechh.com</a>
           </p>
         </address>
       </Section>
@@ -173,16 +171,15 @@ export default function NondiscriminationContent({ lastUpdated }: { lastUpdated:
         )}
         {/* Each tagline carries its own lang (and dir for right-to-left scripts) so
             screen readers switch voices and text renders in the right direction. */}
-        <ul className="grid list-none gap-4 p-0 sm:grid-cols-2">
+        <ul className="taglines">
           {TAGLINES.map((t) =>
             t.text ? (
               <li
                 key={t.lang}
                 lang={t.lang}
                 dir={t.dir}
-                className="rounded-lg border border-[#CBD5E1] p-4 text-base leading-relaxed"
               >
-                <strong className="mb-1 block font-semibold">{t.name}</strong>
+                <strong>{t.name}</strong>
                 <span>{t.text}</span>
               </li>
             ) : null,

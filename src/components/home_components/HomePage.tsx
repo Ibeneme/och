@@ -2,7 +2,6 @@
 
 import HeroSection from "@/src/components/home_components/HeroSection";
 import InsuranceTickerSection from "@/src/components/home_components/InsuranceTickerSection";
-import AboutTrustSection from "@/src/components/home_components/AboutTrustSection";
 import ServicesLandingPage from "@/src/components/home_components/ServicesLandingPage";
 import CoreServicesPage from "@/src/components/home_components/CoreSection";
 import Scrollers from "@/src/components/home_components/Scrollers";
@@ -14,7 +13,6 @@ import { DynamicSectionBlock } from "@/src/components/cms/DynamicSectionRenderer
 const DEFAULT_ORDER = [
   "hero",
   "insurance-ticker",
-  "about-trust",
   "care-pathways",
   "core-services",
   "coverage-options",
@@ -22,10 +20,12 @@ const DEFAULT_ORDER = [
   "contact-intake",
 ];
 
+/** Shown inside another section, so it has no place of its own on the page. */
+const NESTED_SECTIONS = new Set(["about-trust"]);
+
 const BUILT_IN_COMPONENTS: Record<string, React.ComponentType> = {
   hero: HeroSection,
   "insurance-ticker": InsuranceTickerSection,
-  "about-trust": AboutTrustSection,
   "care-pathways": ServicesLandingPage,
   "core-services": CoreServicesPage,
   "coverage-options": Scrollers,
@@ -40,7 +40,7 @@ export default function HomePage() {
 
   if (!sections || sections.length === 0) {
     return (
-      <div data-cms-page="home" className="w-full overflow-x-hidden">
+      <div data-cms-page="home">
         {DEFAULT_ORDER.map((id) => {
           const Comp = BUILT_IN_COMPONENTS[id];
           return Comp ? <Comp key={id} /> : null;
@@ -50,9 +50,9 @@ export default function HomePage() {
   }
 
   return (
-    <div data-cms-page="home" className="w-full overflow-x-hidden">
+    <div data-cms-page="home">
       {sections
-        .filter((sec) => sec.visible !== false)
+        .filter((sec) => sec.visible !== false && !NESTED_SECTIONS.has(sec.id))
         .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
         .map((sec) => {
           if (sec.isCustom || !BUILT_IN_COMPONENTS[sec.id]) {

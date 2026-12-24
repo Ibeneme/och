@@ -3,8 +3,6 @@
 import LegalDocument, { Section, Bullets, ExtLink, withLinks } from "./LegalDocument";
 import { useLanguage } from "@/src/context/LanguageContext";
 
-const link = "text-[#0B4A8F] underline underline-offset-2 hover:text-[#07162C]";
-
 const LAST_UPDATED = "July 23, 2026";
 
 const COPY = {
@@ -44,7 +42,7 @@ const COPY = {
         Google Analytics 4 — Helps us understand how visitors use the Site
         (pages viewed, traffic sources, approximate location from IP). Data is
         processed by Google. See{" "}
-        <ExtLink href="https://policies.google.com/privacy" className={link}>
+        <ExtLink href="https://policies.google.com/privacy">
           Google&apos;s Privacy Policy
         </ExtLink>
         .
@@ -60,11 +58,11 @@ const COPY = {
         Google reCAPTCHA — Protects our contact and consultation forms from spam
         and abuse by analyzing interaction and device data. This Site is
         protected by reCAPTCHA, and the Google{" "}
-        <ExtLink href="https://policies.google.com/privacy" className={link}>
+        <ExtLink href="https://policies.google.com/privacy">
           Privacy Policy
         </ExtLink>{" "}
         and{" "}
-        <ExtLink href="https://policies.google.com/terms" className={link}>
+        <ExtLink href="https://policies.google.com/terms">
           Terms of Service
         </ExtLink>{" "}
         apply.
@@ -76,7 +74,6 @@ const COPY = {
         marketing source that brought you to the Site. See the{" "}
         <ExtLink
           href="https://www.calltrackingmetrics.com/privacy-policy/"
-          className={link}
         >
           CallTrackingMetrics Privacy Policy
         </ExtLink>
@@ -87,7 +84,6 @@ const COPY = {
         aggregate web analytics for the Site. See{" "}
         <ExtLink
           href="https://www.cloudflare.com/privacypolicy/"
-          className={link}
         >
           Cloudflare&apos;s Privacy Policy
         </ExtLink>
@@ -113,7 +109,6 @@ const COPY = {
         Google ad personalization:{" "}
         <ExtLink
           href="https://adssettings.google.com/"
-          className={link}
         >
           adssettings.google.com
         </ExtLink>
@@ -122,14 +117,13 @@ const COPY = {
         Google Analytics opt-out browser add-on:{" "}
         <ExtLink
           href="https://tools.google.com/dlpage/gaoptout"
-          className={link}
         >
           tools.google.com/dlpage/gaoptout
         </ExtLink>
       </>,
       <>
         Industry opt-out for interest-based ads:{" "}
-        <ExtLink href="https://optout.aboutads.info/" className={link}>
+        <ExtLink href="https://optout.aboutads.info/">
           optout.aboutads.info
         </ExtLink>
       </>,
@@ -213,7 +207,7 @@ const COPY = {
         Google Analytics 4 — Helps us understand how visitors use the Site
         (pages viewed, traffic sources, approximate location from IP). Data is
         processed by Google. See{" "}
-        <ExtLink href="https://policies.google.com/privacy" className={link}>
+        <ExtLink href="https://policies.google.com/privacy">
           Google&apos;s Privacy Policy
         </ExtLink>
         .
@@ -229,11 +223,11 @@ const COPY = {
         Google reCAPTCHA — Protects our contact and consultation forms from spam
         and abuse by analyzing interaction and device data. This Site is
         protected by reCAPTCHA, and the Google{" "}
-        <ExtLink href="https://policies.google.com/privacy" className={link}>
+        <ExtLink href="https://policies.google.com/privacy">
           Privacy Policy
         </ExtLink>{" "}
         and{" "}
-        <ExtLink href="https://policies.google.com/terms" className={link}>
+        <ExtLink href="https://policies.google.com/terms">
           Terms of Service
         </ExtLink>{" "}
         apply.
@@ -245,7 +239,6 @@ const COPY = {
         marketing source that brought you to the Site. See the{" "}
         <ExtLink
           href="https://www.calltrackingmetrics.com/privacy-policy/"
-          className={link}
         >
           CallTrackingMetrics Privacy Policy
         </ExtLink>
@@ -256,7 +249,6 @@ const COPY = {
         aggregate web analytics for the Site. See{" "}
         <ExtLink
           href="https://www.cloudflare.com/privacypolicy/"
-          className={link}
         >
           Cloudflare&apos;s Privacy Policy
         </ExtLink>
@@ -282,7 +274,6 @@ const COPY = {
         Google ad personalization:{" "}
         <ExtLink
           href="https://adssettings.google.com/"
-          className={link}
         >
           adssettings.google.com
         </ExtLink>
@@ -291,14 +282,13 @@ const COPY = {
         Google Analytics opt-out browser add-on:{" "}
         <ExtLink
           href="https://tools.google.com/dlpage/gaoptout"
-          className={link}
         >
           tools.google.com/dlpage/gaoptout
         </ExtLink>
       </>,
       <>
         Industry opt-out for interest-based ads:{" "}
-        <ExtLink href="https://optout.aboutads.info/" className={link}>
+        <ExtLink href="https://optout.aboutads.info/">
           optout.aboutads.info
         </ExtLink>
       </>,
@@ -381,7 +371,7 @@ export default function PrivacyPolicyContent() {
       titleLang={L}
       notice={
         L === "es" ? (
-          <p lang="es" className="mx-auto max-w-3xl">
+          <p lang="es">
             Esta página está disponible en inglés. Si necesita ayuda para
             entenderla en español, llame al (972) 325-1598 o escriba a
             privacy@onechh.com.
@@ -409,14 +399,14 @@ export default function PrivacyPolicyContent() {
         { id: ids.s15, label: c.s15Title },
       ]}
     >
-      <div className="space-y-4">
+      <div>
         <p>{c.intro1}</p>
-        <p>{withLinks(c.intro2, link)}</p>
+        <p>{withLinks(c.intro2)}</p>
       </div>
 
       <Section id={ids.s1} title={c.s1Title}>
         <Bullets items={[...c.s1Items]} />
-        <p className="mt-4">{c.s1Note}</p>
+        <p>{c.s1Note}</p>
       </Section>
 
       <Section id={ids.s2} title={c.s2Title}>
@@ -427,7 +417,7 @@ export default function PrivacyPolicyContent() {
       <Section id={ids.s3} title={c.s3Title}>
         <p>{c.s3Intro}</p>
         <Bullets items={[...c.s3Items]} />
-        <p className="mt-4">{c.s3Note}</p>
+        <p>{c.s3Note}</p>
       </Section>
 
       <Section id={ids.s4} title={c.s4Title}>
@@ -437,7 +427,7 @@ export default function PrivacyPolicyContent() {
       <Section id={ids.s5} title={c.s5Title}>
         <p>{c.s5Intro}</p>
         <Bullets items={[...c.s5Items]} />
-        <p className="mt-4">{c.s5Ending}</p>
+        <p>{c.s5Ending}</p>
       </Section>
 
       <Section id={ids.s6} title={c.s6Title}>
@@ -445,12 +435,12 @@ export default function PrivacyPolicyContent() {
       </Section>
 
       <Section id={ids.s7} title={c.s7Title}>
-        <p>{withLinks(c.s7Text, link)}</p>
+        <p>{withLinks(c.s7Text)}</p>
       </Section>
 
       <Section id={ids.s8} title={c.s8Title}>
         <Bullets items={[...c.s8Items]} />
-        <p className="mt-4">{c.s8Ending}</p>
+        <p>{c.s8Ending}</p>
       </Section>
 
       <Section id={ids.s9} title={c.s9Title}>
@@ -462,7 +452,7 @@ export default function PrivacyPolicyContent() {
       </Section>
 
       <Section id={ids.s11} title={c.s11Title}>
-        <p>{withLinks(c.s11Text, link)}</p>
+        <p>{withLinks(c.s11Text)}</p>
       </Section>
 
       <Section id={ids.s12} title={c.s12Title}>
@@ -478,11 +468,9 @@ export default function PrivacyPolicyContent() {
       </Section>
 
       <Section id={ids.s15} title={c.s15Title}>
-        <address className="space-y-1 not-italic">
+        <address>
           {c.s15Address.map((line, idx) => (
-            <p key={idx} className={idx === 0 ? "font-semibold" : ""}>
-              {line}
-            </p>
+            <p key={idx}>{idx === 0 ? <b>{line}</b> : line}</p>
           ))}
         </address>
       </Section>

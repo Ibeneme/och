@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
 
 import "../globals.css";
 import { LanguageProvider } from "@/src/context/LanguageContext";
@@ -9,7 +8,8 @@ import Footer from "@/src/components/Footer";
 import Navbar from "@/src/components/Navbar";
 import { notFound } from "next/navigation";
 import JsonLd from "../JsonLd";
-import { THEME_INIT_SCRIPT } from "@/src/components/ThemeToggle";
+import { TEXT_SIZE_INIT_SCRIPT } from "@/src/components/TextSizeToggle";
+import { siteFont } from "@/src/styles/font";
 import { buildLocalBusinessJsonLd } from "../local-business";
 import {
   OG_IMAGE,
@@ -30,42 +30,6 @@ import {
 } from "@/src/lib/cms/themeCss";
 
 export const dynamic = "force-dynamic";
-
-const parkinsans = localFont({
-  src: [
-    {
-      path: "../../public/assets/fonts/parkinsans/Parkinsans-Light.ttf",
-      weight: "300",
-      style: "normal",
-    },
-    {
-      path: "../../public/assets/fonts/parkinsans/Parkinsans-Regular.ttf",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../public/assets/fonts/parkinsans/Parkinsans-Medium.ttf",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../../public/assets/fonts/parkinsans/Parkinsans-SemiBold.ttf",
-      weight: "600",
-      style: "normal",
-    },
-    {
-      path: "../../public/assets/fonts/parkinsans/Parkinsans-Bold.ttf",
-      weight: "700",
-      style: "normal",
-    },
-    {
-      path: "../../public/assets/fonts/parkinsans/Parkinsans-ExtraBold.ttf",
-      weight: "800",
-      style: "normal",
-    },
-  ],
-  variable: "--font-parkinsans",
-});
 
 type LayoutProps = {
   children: React.ReactNode;
@@ -189,23 +153,22 @@ export default async function RootLayout({ children, params }: LayoutProps) {
     <html
       lang={activeLang.htmlLang || locale}
       dir={activeLang.rtl ? "rtl" : "ltr"}
-      className={`${parkinsans.variable} h-full antialiased`}
+      className={`${siteFont.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      <body className="och-site flex min-h-full flex-col font-sans">
+        {/* Kept out of <head>: elements there make React lose its place and redraw the whole page. */}
+        <script dangerouslySetInnerHTML={{ __html: TEXT_SIZE_INIT_SCRIPT }} />
         <style
           id="och-dynamic-theme"
           dangerouslySetInnerHTML={{ __html: dynamicThemeCss }}
         />
-      </head>
-      <body className="och-site min-h-full flex flex-col font-sans overflow-x-hidden">
         <JsonLd data={buildLocalBusinessJsonLd(contentLocale(locale))} />
         <LanguageProvider locale={locale} languages={bootstrap.languages}>
           <CmsProvider initialData={bootstrap}>
             <a
               href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#07162C] focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#E4B95A]"
+              className="btn btn-blue sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100]"
             >
               {skipLabel}
             </a>
@@ -213,7 +176,7 @@ export default async function RootLayout({ children, params }: LayoutProps) {
             <main
               id="main-content"
               tabIndex={-1}
-              className="flex-1 w-full overflow-x-hidden focus:outline-none"
+              className="w-full flex-1 overflow-x-clip"
             >
               {children}
             </main>

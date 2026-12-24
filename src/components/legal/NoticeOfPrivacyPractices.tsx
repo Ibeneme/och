@@ -1,6 +1,8 @@
 "use client";
 
 import LegalDocument, { Section, Bullets } from "./LegalDocument";
+import { Printer } from "lucide-react";
+import { Checks } from "@/src/components/ui";
 import { useLanguage } from "@/src/context/LanguageContext";
 
 const COPY = {
@@ -504,39 +506,17 @@ const COPY = {
   },
 } as const;
 
-/* ---------- Layout helpers (clean & shadow-free) ---------- */
+/* ---------- Layout helpers ---------- */
 
-function Card({
-  children,
-  className = "",
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <div
-      className={`rounded-xl border border-[#E2E8F0] bg-white p-5 print:break-inside-avoid ${className}`}
-    >
-      {children}
-    </div>
-  );
-}
+const Card = ({ children }: { children: React.ReactNode }) => (
+  <div className="print:break-inside-avoid">{children}</div>
+);
 
-function CardTitle({ children }: { children: React.ReactNode }) {
-  return (
-    <h3 className="mb-3 text-base font-semibold leading-snug text-[#0B4A8F]">
-      {children}
-    </h3>
-  );
-}
+const CardTitle = ({ children }: { children: React.ReactNode }) => <h3>{children}</h3>;
 
-function Example({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="mt-4 rounded-md border-l-4 border-[#0B4A8F]/40 bg-[#F1F5F9] px-4 py-3 text-sm italic leading-relaxed text-[#334155]">
-      {children}
-    </p>
-  );
-}
+const Example = ({ children }: { children: React.ReactNode }) => (
+  <p className="note">{children}</p>
+);
 
 function SummaryCard({
   title,
@@ -548,28 +528,11 @@ function SummaryCard({
   items: readonly string[];
 }) {
   return (
-    <div className="rounded-xl border border-[#E2E8F0] border-t-4 border-t-[#0B4A8F] bg-white p-5 print:break-inside-avoid">
-      <h3 className="mb-1 text-base font-bold text-[#0B4A8F]">{title}</h3>
-      <p className="mb-3 text-xs text-[#475569]">{intro}</p>
+    <div className="panel mt-5 print:break-inside-avoid">
+      <h3>{title}</h3>
+      <p>{intro}</p>
       <Bullets items={[...items]} />
     </div>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg
-      className="h-5 w-5 shrink-0 text-[#0B4A8F]"
-      viewBox="0 0 20 20"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path
-        fillRule="evenodd"
-        d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 111.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z"
-        clipRule="evenodd"
-      />
-    </svg>
   );
 }
 
@@ -599,7 +562,7 @@ export default function NoticeOfPrivacyPracticesContent() {
       lang="en"
       notice={
         L === "es" ? (
-          <p lang="es" className="mx-auto max-w-3xl">
+          <p lang="es">
             Esta página está disponible en inglés. Si necesita ayuda para
             entenderla en español, llame al (972) 325-1598 o escriba a
             privacy@onechh.com.
@@ -623,46 +586,34 @@ export default function NoticeOfPrivacyPracticesContent() {
       ]}
     >
       {/* Agency identity block */}
-      <div className="mb-10 overflow-hidden rounded-xl border border-[#CBD5E1] bg-white">
-        <div className="bg-[#0B4A8F] px-6 py-4 text-white">
-          <p className="text-base font-bold leading-snug sm:text-lg">
-            {a.legalName}
-          </p>
-        </div>
-        <div className="grid gap-6 p-6 text-sm leading-relaxed text-[#1E293B] ">
-          <div className="space-y-1">
-            <p>{a.address}</p>
-            <p>{a.phone}</p>
-          </div>
-          <div className="space-y-1">
-            <p className="font-semibold">{a.officer}</p>
-            <p>{a.officerPhone}</p>
-            <p>{a.email}</p>
-          </div>
-          <div className="flex flex-col items-start gap-3 sm:col-span-2 lg:col-span-1 lg:items-end">
-            <p className="text-xs font-medium text-[#64748B]">
-              {a.effectiveDate}
-            </p>
-            <button
-              onClick={() => window.print()}
-              className="inline-flex items-center justify-center rounded-lg bg-[#0B4A8F] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#07162C] print:hidden"
-            >
-              {c.printButton}
-            </button>
-          </div>
-        </div>
+      <div className="panel panel-gold">
+        <p>
+          <b>{a.legalName}</b>
+        </p>
+        <p>{a.address}</p>
+        <p>{a.phone}</p>
+        <p>
+          <b>{a.officer}</b>
+        </p>
+        <p>{a.officerPhone}</p>
+        <p>{a.email}</p>
+        <p>{a.effectiveDate}</p>
+        <button
+          type="button"
+          onClick={() => window.print()}
+          className="btn btn-blue mt-5 print:hidden"
+        >
+          <Printer size={22} aria-hidden />
+          <span>{c.printButton}</span>
+        </button>
       </div>
 
       {/* Introduction */}
-      <div className="mb-8 rounded-xl border-l-4 border-[#0B4A8F] bg-[#F0F4F8] px-6 py-5">
-        <h2 className="mb-2 text-xl font-bold text-[#0B4A8F]">
-          {c.introSubtitle}
-        </h2>
-        <p className="leading-relaxed text-[#1E293B]">{c.introText}</p>
-      </div>
+      <h2>{c.introSubtitle}</h2>
+      <p>{c.introText}</p>
 
       {/* Summary cards */}
-      <div className="mb-8 grid gap-5">
+      <div>
         <SummaryCard
           title={c.rightsSummaryH}
           intro={c.rightsSummaryIntro}
@@ -681,21 +632,17 @@ export default function NoticeOfPrivacyPracticesContent() {
       </div>
 
       {/* Full uses and disclosures summary */}
-      <div className="mb-12 rounded-xl border-2 border-[#0B4A8F] bg-[#F0F4F8] p-6 print:break-inside-avoid">
-        <h4 className="mb-4 text-base font-semibold text-[#0B4A8F]">
-          {c.usesBoxH}
-        </h4>
-        <div className="md:columns-2 md:gap-10 [&_li]:break-inside-avoid">
-          <Bullets items={[...c.usesSummaryBox]} />
-        </div>
+      <div className="panel mt-5 print:break-inside-avoid">
+        <h3>{c.usesBoxH}</h3>
+        <Bullets items={[...c.usesSummaryBox]} />
       </div>
 
       {/* 1. Your Rights */}
       <Section id={ids.rights} title={c.s1H}>
-        <p className="mb-6 leading-relaxed">{c.s1Intro}</p>
+        <p>{c.s1Intro}</p>
 
-        <div className="grid items-start gap-5 md:grid-cols-2">
-          <Card className="md:col-span-2">
+        <div>
+          <Card>
             <CardTitle>{c.recH}</CardTitle>
             <Bullets items={[...c.recItems]} />
           </Card>
@@ -710,19 +657,19 @@ export default function NoticeOfPrivacyPracticesContent() {
             <Bullets items={[...c.confItems]} />
           </Card>
 
-          <Card className="md:col-span-2">
+          <Card>
             <CardTitle>{c.limH}</CardTitle>
             <Bullets items={[...c.limItems]} />
           </Card>
 
-          <Card className="md:col-span-2">
+          <Card>
             <CardTitle>{c.listH}</CardTitle>
             <Bullets items={[...c.listItems]} />
           </Card>
 
           <Card>
             <CardTitle>{c.copyH}</CardTitle>
-            <p className="leading-relaxed">{c.copyText}</p>
+            <p>{c.copyText}</p>
           </Card>
 
           <Card>
@@ -730,7 +677,7 @@ export default function NoticeOfPrivacyPracticesContent() {
             <Bullets items={[...c.repItems]} />
           </Card>
 
-          <Card className="md:col-span-2">
+          <Card>
             <CardTitle>{c.compH}</CardTitle>
             <Bullets items={[...c.compItems]} />
           </Card>
@@ -739,13 +686,13 @@ export default function NoticeOfPrivacyPracticesContent() {
 
       {/* 2. Your Choices */}
       <Section id={ids.choices} title={c.s2H}>
-        <p className="mb-6 leading-relaxed">{c.s2Intro}</p>
+        <p>{c.s2Intro}</p>
 
-        <div className="grid items-start gap-5 md:grid-cols-2">
+        <div>
           <Card>
             <CardTitle>{c.s2Sub1}</CardTitle>
             <Bullets items={[...c.s2Sub1Items]} />
-            <p className="mt-4 text-sm leading-relaxed text-[#475569]">
+            <p>
               {c.s2Sub1Note}
             </p>
           </Card>
@@ -759,71 +706,71 @@ export default function NoticeOfPrivacyPracticesContent() {
 
       {/* 3. Our Uses and Disclosures */}
       <Section id={ids.uses} title={c.s3H}>
-        <p className="mb-6 whitespace-pre-line leading-relaxed">{c.s3Intro}</p>
+        <p className="whitespace-pre-line">{c.s3Intro}</p>
 
-        <div className="grid items-start gap-5 lg:grid-cols-3">
+        <div>
           <Card>
             <CardTitle>{c.treatH}</CardTitle>
-            <p className="leading-relaxed">{c.treatText}</p>
+            <p>{c.treatText}</p>
             <Example>{c.treatEx}</Example>
           </Card>
 
           <Card>
             <CardTitle>{c.runH}</CardTitle>
-            <p className="leading-relaxed">{c.runText}</p>
+            <p>{c.runText}</p>
             <Example>{c.runEx}</Example>
           </Card>
 
           <Card>
             <CardTitle>{c.billH}</CardTitle>
-            <p className="leading-relaxed">{c.billText}</p>
+            <p>{c.billText}</p>
             <Example>{c.billEx}</Example>
           </Card>
         </div>
 
-        <h3 className="mb-4 mt-10 border-b border-[#E2E8F0] pb-2 text-xl font-bold text-[#0B4A8F]">
+        <h3>
           {c.otherUsesH}
         </h3>
-        <p className="mb-6 whitespace-pre-line leading-relaxed">
+        <p className="whitespace-pre-line">
           {c.otherUsesIntro}
         </p>
 
-        <div className="grid items-start gap-5 md:grid-cols-2">
+        <div>
           <Card>
             <CardTitle>{c.pubHealthH}</CardTitle>
-            <p className="mb-2 leading-relaxed">{c.pubHealthIntro}</p>
+            <p>{c.pubHealthIntro}</p>
             <Bullets items={[...c.pubHealthItems]} />
           </Card>
 
           <Card>
             <CardTitle>{c.researchH}</CardTitle>
-            <p className="leading-relaxed">{c.researchText}</p>
+            <p>{c.researchText}</p>
           </Card>
 
-          <Card className="md:col-span-2">
+          <Card>
             <CardTitle>{c.complyH}</CardTitle>
             <Bullets items={[...c.complyItems]} />
           </Card>
 
           <Card>
             <CardTitle>{c.organH}</CardTitle>
-            <p className="leading-relaxed">{c.organText}</p>
+            <p>{c.organText}</p>
           </Card>
 
           <Card>
             <CardTitle>{c.funeralH}</CardTitle>
-            <p className="leading-relaxed">{c.funeralText}</p>
+            <p>{c.funeralText}</p>
           </Card>
 
           <Card>
             <CardTitle>{c.govReqH}</CardTitle>
-            <p className="mb-2 leading-relaxed">{c.govReqIntro}</p>
+            <p>{c.govReqIntro}</p>
             <Bullets items={[...c.govReqItems]} />
           </Card>
 
           <Card>
             <CardTitle>{c.lawsuitH}</CardTitle>
-            <p className="leading-relaxed">{c.lawsuitText}</p>
+            <p>{c.lawsuitText}</p>
           </Card>
         </div>
       </Section>
@@ -832,7 +779,7 @@ export default function NoticeOfPrivacyPracticesContent() {
       <Section id={ids.responsibilities} title={c.s4H}>
         <Card>
           <Bullets items={[...c.s4Items]} />
-          <p className="mt-4 border-t border-[#E2E8F0] pt-4 text-sm text-[#475569]">
+          <p>
             {c.s4Link}
           </p>
         </Card>
@@ -841,13 +788,13 @@ export default function NoticeOfPrivacyPracticesContent() {
       {/* 5. Changes */}
       <Section id={ids.changes} title={c.s5H}>
         <Card>
-          <p className="leading-relaxed">{c.s5Text}</p>
+          <p>{c.s5Text}</p>
         </Card>
       </Section>
 
       {/* 6. Texas Law */}
       <Section id={ids.texas} title={c.s6H}>
-        <p className="mb-6 leading-relaxed">{c.s6Intro}</p>
+        <p>{c.s6Intro}</p>
         <Card>
           <Bullets items={[...c.s6Items]} />
         </Card>
@@ -855,45 +802,31 @@ export default function NoticeOfPrivacyPracticesContent() {
 
       {/* 7. Our Practices */}
       <Section id={ids.practices} title={c.s7H}>
-        <div className="grid gap-4 sm:grid-cols-3">
-          {c.s7Items.map((item, idx) => (
-            <div
-              key={idx}
-              className="flex items-start gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 print:break-inside-avoid"
-            >
-              <CheckIcon />
-              <p className="text-sm font-medium leading-relaxed text-[#1E293B]">
-                {item}
-              </p>
-            </div>
-          ))}
-        </div>
+        <Checks items={[...c.s7Items]} />
       </Section>
 
       {/* 8. Contact */}
       <Section id={ids.contact} title={c.s8H}>
-        <p className="mb-6 leading-relaxed">{c.s8Text}</p>
+        <p>{c.s8Text}</p>
 
-        <div className="grid items-start gap-5 md:grid-cols-2">
+        <div>
           <Card>
-            <address className="space-y-1.5 text-sm not-italic leading-relaxed">
+            <address>
               {c.s8Address.map((line, idx) => (
-                <p key={idx} className={idx === 0 ? "font-semibold" : ""}>
-                  {line}
-                </p>
+                <p key={idx}>{idx === 0 ? <b>{line}</b> : line}</p>
               ))}
             </address>
           </Card>
 
           <Card>
-            <p className="text-sm leading-relaxed">{c.s8Complaint}</p>
+            <p>{c.s8Complaint}</p>
           </Card>
         </div>
       </Section>
 
       {/* 9. Effective Date */}
       <Section id={ids.effective} title={c.s9H}>
-        <p className="font-medium">{c.s9Text}</p>
+        <p>{c.s9Text}</p>
       </Section>
     </LegalDocument>
   );

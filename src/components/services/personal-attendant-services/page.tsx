@@ -1,27 +1,21 @@
 "use client";
 
-import Link from "@/src/components/LocaleLink";
+import { Clock, Heart, House, Users } from "lucide-react";
 import {
-  Phone,
-  ArrowRight,
-  Check,
-  Heart,
-  Home,
-  Users,
-  Clock,
-} from "lucide-react";
+  Band,
+  Button,
+  CallButton,
+  Checks,
+  Disc,
+  PageHero,
+  Steps,
+} from "@/src/components/ui";
 import { useLanguage } from "@/src/context/LanguageContext";
 import { useCmsSection } from "@/src/context/CmsContext";
 import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 import ServiceCoordinatorsBlock from "@/src/components/ServiceCoordinatorsBlock";
 
-/* Restyled to match Request Care UI:
-   soft gray canvas #F4F4F2, pill badges with dot indicators, light serif headings,
-   rounded bento cards (3xl), flat style with 1px borders. */
-
 const PHONE = "(972) 325-1598, ext. 1";
-const PHONE_HREF = "tel:+19723251598,1";
-
 const COUNTIES = [
   "Collin",
   "Dallas",
@@ -33,21 +27,15 @@ const COUNTIES = [
   "Tarrant",
 ];
 
-const wrap = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
-const heading =
-  "ohh-serif font-light leading-tight tracking-tight text-[#07162C]";
-const card = "rounded-3xl border border-[#07162C]/10 bg-white p-6 sm:p-8";
-
 export default function PersonalAttendantServicesPage() {
   const { language } = useLanguage();
   const isSpanish = language === "es";
   const t = (en: string, es: string) => (isSpanish ? es : en);
-  const { data: cms } = useCmsSection(
+  const { data: cms, sectionKey } = useCmsSection(
     "services/personal-attendant-services",
     "main",
     {
       en: {
-        badge: "Personal attendant services",
         heading: "Personal attendant services at home",
         subtitle:
           "Hands-on help with bathing, dressing, grooming, meals, light housekeeping, and getting around safely at home.",
@@ -55,7 +43,6 @@ export default function PersonalAttendantServicesPage() {
         ctaRequest: "Request care",
       },
       es: {
-        badge: "Servicios de asistencia personal",
         heading: "Servicios de asistencia personal en el hogar",
         subtitle:
           "Ayuda práctica y cotidiana para vivir con independencia, de alguien en quien puede confiar todos los días.",
@@ -99,7 +86,7 @@ export default function PersonalAttendantServicesPage() {
       ],
     },
     {
-      icon: Home,
+      icon: House,
       title: t("Keeping the household running", "Mantenimiento del hogar"),
       items: [
         t(
@@ -227,182 +214,99 @@ export default function PersonalAttendantServicesPage() {
   ];
 
   return (
-    <main data-cms-section="services/personal-attendant-services.main" className="min-h-screen bg-[#F4F4F2] pb-24 pt-14 text-[#07162C] sm:pt-20 lg:pb-28">
-      {/* ===== Hero ===== */}
-      <section className="px-4 sm:px-6 lg:px-8 py-12">
-        <div className={wrap}>
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="space-y-6 lg:col-span-7">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#07162C]/10 bg-[#E9EAE5] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#07162C]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#996515] animate-pulse" />
-                {cms.badge}
-              </span>
-              <h1 className={`${heading} text-4xl sm:text-5xl lg:text-6xl`}>
-                {cms.heading}
-              </h1>
-              <div className="h-1 w-16 rounded-full bg-[#996515]" />
-              <p className="max-w-xl text-sm leading-relaxed text-[#07162C]/75 sm:text-base">
-                {cms.subtitle}
-              </p>
-              <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
-                <a
-                  href={PHONE_HREF}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#07162C] bg-[#07162C] px-7 py-3.5 text-sm font-semibold text-[#E4B95A] transition-colors hover:bg-[#0A2140]"
-                >
-                  <Phone size={16} aria-hidden />
-                  {cms.ctaCall}
-                </a>
-                <Link
-                  href="/request-care"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#07162C]/20 bg-white px-7 py-3.5 text-sm font-semibold text-[#07162C] transition-colors hover:border-[#07162C]"
-                >
-                  {cms.ctaRequest}
-                  <ArrowRight size={16} aria-hidden />
-                </Link>
-              </div>
-            </div>
-
-            <aside className={`${card} lg:col-span-5`}>
-              <h2 className={`${heading} text-2xl font-medium leading-snug`}>
-                {t(
-                  "Covered options and programs",
-                  "Cubierto por STAR+PLUS y Medicaid"
-                )}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#07162C]/70">
-                {t(
-                  "Across eight North Texas counties, through:",
-                  "En ocho condados del norte de Texas, a través de:"
-                )}
-              </p>
-              <ul className="mt-5 divide-y divide-[#07162C]/10 border-y border-[#07162C]/10">
-                {covered.map((c) => (
-                  <li
-                    key={c}
-                    className="flex items-center gap-3 py-3 text-sm font-semibold text-[#07162C]/85"
-                  >
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#07162C] text-[#E4B95A]">
-                      <Check size={12} strokeWidth={3} aria-hidden />
-                    </span>
-                    {c}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-5 text-xs text-[#07162C]/60">
-                {t(
-                  "Molina, Superior, and UnitedHealthcare plans. Licensed by Texas HHSC.",
-                  "Planes de Molina, Superior y UnitedHealthcare. Con licencia de la HHSC de Texas."
-                )}
-              </p>
-            </aside>
-          </div>
+    <div data-cms-section={sectionKey}>
+      <PageHero title={cms.heading} lead={cms.subtitle} image="/images/services/ot_k.jpg">
+        <div className="acts">
+          <Button href="/request-care" kind="sun">
+            {cms.ctaRequest}
+          </Button>
+          <CallButton>{cms.ctaCall}</CallButton>
         </div>
-      </section>
+      </PageHero>
 
-      {/* ===== Statement ===== */}
-      <section className="py-12">
-        <div className={wrap}>
-          <div className={`${card} max-w-3xl border-l-4 border-l-[#996515]`}>
-            <p
-              className={`${heading} text-xl font-medium leading-snug tracking-tight sm:text-2xl`}
-            >
-              {t(
-                "Most people who need care at home do not need a hospital. They need a hand getting out of the shower. Someone to make sure breakfast happens. A person who notices when something is off.",
-                "La mayoría de las personas que necesitan atención en casa no necesitan un hospital. Necesitan una mano al salir de la ducha. Alguien que se asegure de que haya desayuno. Una persona que note cuando algo no está bien."
-              )}
+      <section className="sec">
+        <div className="wrap split">
+          <div>
+            <p className="lead mt-0!">
+              <b>
+                {t(
+                  "Most people who need care at home do not need a hospital. They need a hand getting out of the shower. Someone to make sure breakfast happens. A person who notices when something is off.",
+                  "La mayoría de las personas que necesitan atención en casa no necesitan un hospital. Necesitan una mano al salir de la ducha. Alguien que se asegure de que haya desayuno. Una persona que note cuando algo no está bien."
+                )}
+              </b>
             </p>
-            <p className="mt-4 text-sm leading-relaxed text-[#07162C]/75 sm:text-base">
+            <p className="lead">
               {t(
                 "That is what our attendants do. It is the largest part of what this agency does every day, and it is the reason most of our clients stay in their own homes instead of moving into a facility.",
                 "Eso es lo que hacen nuestros asistentes. Es la parte más grande de lo que esta agencia hace cada día, y es la razón por la que la mayoría de nuestros clientes se quedan en sus hogares en lugar de mudarse a un centro."
               )}
             </p>
           </div>
-        </div>
-      </section>
-
-      {/* ===== What an attendant helps with ===== */}
-      <section className="py-12">
-        <div className={wrap}>
-          <div className="max-w-2xl mb-10">
-            <h2 className={`${heading} text-3xl sm:text-4xl`}>
-              {t("What an attendant helps with", "En qué ayuda un asistente")}
-            </h2>
-            <p className="mt-2 text-sm text-[#07162C]/70">
+          <div className="panel panel-gold">
+            <h2 className="text-[1.875rem]">
               {t(
-                "Daily support, built around the person and the home they live in.",
-                "Apoyo diario, adaptado a la persona y al hogar en el que vive."
+                "Covered options and programs",
+                "Cubierto por STAR+PLUS y Medicaid"
+              )}
+            </h2>
+            <p>
+              {t(
+                "Across eight North Texas counties, through:",
+                "En ocho condados del norte de Texas, a través de:"
+              )}
+            </p>
+            <Checks items={covered} />
+            <p className="mt-5!">
+              {t(
+                "Molina, Superior, and UnitedHealthcare plans. Licensed by Texas HHSC.",
+                "Planes de Molina, Superior y UnitedHealthcare. Con licencia de la HHSC de Texas."
               )}
             </p>
           </div>
+        </div>
+      </section>
 
-          <div className="grid gap-6 md:grid-cols-2">
-            {help.map(({ icon: Icon, title, items }) => (
-              <div key={title} className={card}>
-                <div className="flex items-center gap-4">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#07162C] text-[#E4B95A]">
-                    <Icon size={20} aria-hidden />
-                  </span>
-                  <h3 className={`${heading} text-xl font-medium leading-snug`}>
-                    {title}
-                  </h3>
-                </div>
-                <ul className="mt-6 space-y-3 border-t border-[#07162C]/10 pt-6 text-sm leading-relaxed text-[#07162C]/80">
-                  {items.map((i) => (
-                    <li key={i} className="flex gap-3">
-                      <span
-                        aria-hidden
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#996515]"
-                      />
-                      <span>{i}</span>
-                    </li>
-                  ))}
-                </ul>
+      <section className="sec sec-sky">
+        <div className="wrap">
+          <h2>{t("What an attendant helps with", "En qué ayuda un asistente")}</h2>
+          <p className="lead">
+            {t(
+              "Daily support, built around the person and the home they live in.",
+              "Apoyo diario, adaptado a la persona y al hogar en el que vive."
+            )}
+          </p>
+          <div className="cols-2">
+            {help.map(({ icon, title, items }) => (
+              <div key={title} className="panel">
+                <h3 className="flex items-center gap-4">
+                  <Disc icon={icon} />
+                  {title}
+                </h3>
+                <Checks items={items} />
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ===== Who it's for + where ===== */}
-      <section className="py-12">
-        <div className={`${wrap} grid gap-8 lg:grid-cols-12 lg:gap-12`}>
-          <div className={`${card} lg:col-span-6`}>
-            <h2 className={`${heading} text-2xl font-medium sm:text-3xl`}>
-              {t("Who this is for", "Para quién es esto")}
-            </h2>
-            <ul className="mt-6 divide-y divide-[#07162C]/10 border-y border-[#07162C]/10">
-              {whoFor.map((w) => (
-                <li
-                  key={w}
-                  className="flex items-start gap-3.5 py-4 text-sm leading-relaxed text-[#07162C]/85"
-                >
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#07162C] text-[#E4B95A]">
-                    <Check size={12} strokeWidth={3} aria-hidden />
-                  </span>
-                  <span>{w}</span>
-                </li>
-              ))}
-            </ul>
+      <section className="sec">
+        <div className="wrap split">
+          <div>
+            <h2>{t("Who this is for", "Para quién es esto")}</h2>
+            <Checks items={whoFor} />
           </div>
-
-          <div className="relative overflow-hidden rounded-3xl bg-[#07162C] p-8 text-white sm:p-10 lg:col-span-6">
-            <h3 className="ohh-serif text-2xl font-medium tracking-tight text-[#E4B95A]">
-              {t("Where we provide care", "Dónde brindamos atención")}
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-white/75 sm:text-base">
+          <div>
+            <h2>{t("Where we provide care", "Dónde brindamos atención")}</h2>
+            <p className="lead">
               {t(
                 "We serve people in their own homes, in a family member's home, and in assisted living communities across eight North Texas counties.",
                 "Atendemos a personas en sus propios hogares, en casa de un familiar y en comunidades de vida asistida en ocho condados del norte de Texas."
               )}
             </p>
-            <ul className="mt-6 flex flex-wrap gap-2 border-t border-white/15 pt-6">
+            <ul className="chips">
               {COUNTIES.map((c) => (
-                <li
-                  key={c}
-                  className="rounded-full border border-[#E4B95A]/40 bg-white/5 px-4 py-1.5 text-xs font-bold text-[#E4B95A]"
-                >
-                  {c}
+                <li key={c}>
+                  <span>{c}</span>
                 </li>
               ))}
             </ul>
@@ -410,175 +314,91 @@ export default function PersonalAttendantServicesPage() {
         </div>
       </section>
 
-      {/* ===== Payment ===== */}
-      <section className="py-12">
-        <div className={`${wrap} space-y-10`}>
-          <div className="max-w-3xl space-y-3">
-            <h2 className={`${heading} text-3xl sm:text-4xl`}>
-              {t(
-                "How attendant care is paid for",
-                "Cómo se paga la atención de asistentes"
-              )}
-            </h2>
-            <p className="text-sm text-[#07162C]/70 sm:text-base">
-              {t(
-                "Most of our attendant care is covered. You do not usually pay out of pocket.",
-                "La mayor parte de nuestro cuidado está cubierto. Por lo general, no paga de su bolsillo."
-              )}
-            </p>
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-2">
-            {payment.map((p, i) => (
-              <div key={p.title} className={card}>
-                <span className="font-mono text-xs font-bold text-[#996515]">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3
-                  className={`${heading} mt-2 text-xl font-medium leading-snug`}
-                >
-                  {p.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#07162C]/75">
-                  {p.body}
-                </p>
-                {p.note && (
-                  <p className="mt-4 border-t border-[#07162C]/10 pt-4 text-xs font-medium leading-relaxed text-[#07162C]/70">
-                    {p.note}
-                  </p>
-                )}
+      <section className="sec sec-pale">
+        <div className="wrap">
+          <h2>
+            {t(
+              "How attendant care is paid for",
+              "Cómo se paga la atención de asistentes"
+            )}
+          </h2>
+          <p className="lead">
+            {t(
+              "Most of our attendant care is covered. You do not usually pay out of pocket.",
+              "La mayor parte de nuestro cuidado está cubierto. Por lo general, no paga de su bolsillo."
+            )}
+          </p>
+          <div className="cols-2">
+            {payment.map((p) => (
+              <div key={p.title} className="panel">
+                <h3>{p.title}</h3>
+                <p>{p.body}</p>
+                {p.note && <p>{p.note}</p>}
               </div>
             ))}
           </div>
-
-          <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-[#E4B95A] p-7 text-[#07162C] sm:p-9 md:flex-row md:items-center">
-            <div className="max-w-2xl space-y-1.5">
-              <h3 className={`${heading} text-xl font-medium sm:text-2xl`}>
-                {t(
-                  "Not sure what you have, or whether you qualify?",
-                  "¿No está seguro de su elegibilidad?"
-                )}
-              </h3>
-              <p className="text-sm leading-relaxed text-[#07162C]/80">
-                {t(
-                  "Call us, read us what is on the front of your card, and we will tell you where you stand, usually in one call.",
-                  "Llámenos y léanos lo que dice al frente de su tarjeta; le diremos dónde se encuentra, por lo general en una sola llamada."
-                )}
-              </p>
-            </div>
-            <a
-              href={PHONE_HREF}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#07162C] bg-[#07162C] px-7 py-3.5 text-sm font-semibold text-[#E4B95A] transition-colors hover:bg-[#0A2140] shrink-0"
-            >
-              <Phone size={16} aria-hidden />
-              {PHONE}
-            </a>
+          <h3 className="mt-12">
+            {t(
+              "Not sure what you have, or whether you qualify?",
+              "¿No está seguro de su elegibilidad?"
+            )}
+          </h3>
+          <p className="mt-2 max-w-[42rem]">
+            {t(
+              "Call us, read us what is on the front of your card, and we will tell you where you stand, usually in one call.",
+              "Llámenos y léanos lo que dice al frente de su tarjeta; le diremos dónde se encuentra, por lo general en una sola llamada."
+            )}
+          </p>
+          <div className="acts">
+            <CallButton kind="blue">{PHONE}</CallButton>
           </div>
         </div>
       </section>
 
-      {/* ===== Family caregiver program ===== */}
-      <section className="py-12">
-        <div className={wrap}>
-          <div
-            className={`${card} grid items-center gap-8 border-l-4 border-l-[#996515] lg:grid-cols-12`}
-          >
-            <div className="space-y-4 lg:col-span-8">
-              <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#996515]">
-                {t("Family caregiver program", "Programa para familiares")}
-              </span>
-              <h3
-                className={`${heading} text-2xl font-medium leading-snug tracking-tight sm:text-3xl`}
-              >
-                {t(
-                  "A family member or friend may be able to be the paid attendant",
-                  "Un familiar o amigo puede ser el asistente pagado"
-                )}
-              </h3>
-              <p className="max-w-2xl text-sm leading-relaxed text-[#07162C]/75">
-                {t(
-                  "In several Texas Medicaid programs, the person already helping (an adult child, a grandchild, a sibling, a neighbor) can be hired, trained, and paid as the official attendant. They become our employee. We handle the hiring paperwork, the training, the payroll, and the state's visit-tracking requirements.",
-                  "En varios programas de Medicaid de Texas, la persona que ya ayuda (un hijo, nieto, hermano o vecino) puede ser contratada, capacitada y pagada como asistente oficial. Se convierten en empleados nuestros y nosotros manejamos la documentación, capacitación y nómina."
-                )}
-              </p>
-            </div>
-            <div className="lg:col-span-4 lg:justify-self-end">
-              <Link
-                href="/services/get-paid-to-care-for-a-loved-one"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#07162C] bg-[#07162C] px-7 py-3.5 text-sm font-semibold text-[#E4B95A] transition-colors hover:bg-[#0A2140]"
-              >
-                {t("Learn how it works", "Cómo funciona")}
-                <ArrowRight size={16} aria-hidden />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== What to expect ===== */}
-      <section className="py-12">
-        <div className={`${wrap} space-y-10`}>
-          <h2 className={`${heading} text-3xl sm:text-4xl`}>
-            {t("What to expect when you call", "Qué esperar cuando llama")}
+      <section className="sec">
+        <div className="wrap">
+          <h2 className="max-w-[50rem]">
+            {t(
+              "A family member or friend may be able to be the paid attendant",
+              "Un familiar o amigo puede ser el asistente pagado"
+            )}
           </h2>
-          <ol className="grid gap-6 md:grid-cols-3">
-            {steps.map((s, i) => (
-              <li key={s.title} className={card}>
-                <span className="ohh-serif flex h-10 w-10 items-center justify-center rounded-full bg-[#07162C] text-sm font-semibold text-[#E4B95A]">
-                  {i + 1}
-                </span>
-                <p className="mt-4 text-xs font-bold uppercase tracking-[0.16em] text-[#996515]">
-                  {t("Step", "Paso")} {i + 1}
-                </p>
-                <h3 className={`${heading} mt-1 text-xl font-medium`}>
-                  {s.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#07162C]/70">
-                  {s.desc}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* ===== Call to action ===== */}
-      <section className="py-12">
-        <div className={wrap}>
-          <div className="rounded-3xl bg-[#07162C] p-8 text-white sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-            <div className="max-w-2xl space-y-3">
-              <h2 className={`${heading} text-3xl text-white sm:text-4xl`}>
-                {t("Talk to someone today", "Hable con alguien hoy")}
-              </h2>
-              <p className="text-sm leading-relaxed text-white/75 sm:text-base">
-                {t(
-                  "Call and our intake team will help. Tell us what a hard day looks like and we will tell you what we can do about it.",
-                  "Llame y nuestro equipo de admisión le ayudará. Cuéntenos sus necesidades."
-                )}
-              </p>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a
-                href={PHONE_HREF}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E4B95A] bg-[#E4B95A] px-7 py-3.5 text-sm font-semibold text-[#07162C] transition-colors hover:bg-[#EDC878]"
-              >
-                <Phone size={16} aria-hidden />
-                {PHONE}
-              </a>
-              <Link
-                href="/request-care"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:border-[#E4B95A] hover:text-[#E4B95A]"
-              >
-                {t("Request care", "Solicitar atención")}
-              </Link>
-            </div>
+          <p className="lead max-w-[50rem]!">
+            {t(
+              "In several Texas Medicaid programs, the person already helping (an adult child, a grandchild, a sibling, a neighbor) can be hired, trained, and paid as the official attendant. They become our employee. We handle the hiring paperwork, the training, the payroll, and the state's visit-tracking requirements.",
+              "En varios programas de Medicaid de Texas, la persona que ya ayuda (un hijo, nieto, hermano o vecino) puede ser contratada, capacitada y pagada como asistente oficial. Se convierten en empleados nuestros y nosotros manejamos la documentación, capacitación y nómina."
+            )}
+          </p>
+          <div className="acts">
+            <Button href="/services/get-paid-to-care-for-a-loved-one" kind="line">
+              {t("Learn how it works", "Cómo funciona")}
+            </Button>
           </div>
         </div>
       </section>
 
-      {/* ===== Service coordinators & case managers ===== */}
+      <section className="sec sec-sky">
+        <div className="wrap">
+          <h2>{t("What to expect when you call", "Qué esperar cuando llama")}</h2>
+          <Steps items={steps} columns={3} />
+        </div>
+      </section>
+
+      <Band
+        title={t("Talk to someone today", "Hable con alguien hoy")}
+        text={t(
+          "Call and our intake team will help. Tell us what a hard day looks like and we will tell you what we can do about it.",
+          "Llame y nuestro equipo de admisión le ayudará. Cuéntenos sus necesidades."
+        )}
+      >
+        <CallButton kind="blue">{PHONE}</CallButton>
+        <Button href="/request-care" kind="line">
+          {t("Request care", "Solicitar atención")}
+        </Button>
+      </Band>
+
       <ServiceCoordinatorsBlock />
       <CmsCustomSections pageSlug="services/personal-attendant-services" />
-    </main>
+    </div>
   );
 }

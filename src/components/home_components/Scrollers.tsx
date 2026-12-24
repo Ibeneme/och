@@ -1,15 +1,6 @@
 "use client";
 
-import Link from "@/src/components/LocaleLink";
-import React from "react";
-import {
-  ShieldCheck,
-  Award,
-  FileCheck,
-  WalletCards,
-  Check,
-  Phone,
-} from "lucide-react";
+import { Button, CallButton, Checks, Fold } from "@/src/components/ui";
 import { useLanguage } from "@/src/context/LanguageContext";
 import { useCmsSection, useSiteIdentity } from "@/src/context/CmsContext";
 
@@ -94,7 +85,6 @@ const PROGRAMS_BY_LANG = {
 
 const defaultCoverage = {
   en: {
-    badge: "Coverage & Payment Options",
     heading: "Coverage and payment options",
     intro:
       "We work with Medicare, Texas Medicaid, the VA, and private payment. Our team verifies your coverage and handles authorizations before care begins, so you don't have to figure it out on your own.",
@@ -136,7 +126,6 @@ const defaultCoverage = {
       "Coverage and authorization vary by plan, product, eligibility, service, and location. Acceptance of a plan doesn't guarantee coverage of a specific service. We verify benefits and obtain authorization before care begins.",
   },
   es: {
-    badge: "Opciones de Cobertura y Pago",
     heading: "Opciones de cobertura y pago",
     intro:
       "Trabajamos con Medicare, Medicaid de Texas, el VA y pago privado. Nuestro equipo verifica su cobertura y gestiona las autorizaciones antes de que comience la atención, para que no tenga que resolverlo por su cuenta.",
@@ -179,40 +168,7 @@ const defaultCoverage = {
   },
 };
 
-const wrap = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
-const heading =
-  "ohh-serif font-bold leading-tight tracking-tight text-[#07162C]";
-const card = "rounded-3xl border border-[#07162C]/10 bg-white p-6 sm:p-8";
-const chip =
-  "inline-block rounded-full border border-[#07162C]/10 bg-[#E9EAE5] px-3 py-1 text-xs font-semibold text-[#07162C]";
-
-function PanelHead({
-  icon: Icon,
-  title,
-  lead,
-}: {
-  icon: React.ElementType;
-  title: string;
-  lead: string;
-}) {
-  return (
-    <div className="flex items-start gap-4 mb-4">
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#07162C] text-[#E4B95A]">
-        <Icon className="h-5 w-5" aria-hidden="true" />
-      </div>
-      <div>
-        <h3 className="ohh-serif text-2xl font-medium leading-tight text-[#07162C]">
-          {title}
-        </h3>
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#996515] mt-1">
-          {lead}
-        </p>
-      </div>
-    </div>
-  );
-}
-
-export default function Scrollers(): React.JSX.Element | null {
+export default function Scrollers() {
   const { language } = useLanguage();
   const site = useSiteIdentity();
   const { data: t, visible, sectionKey } = useCmsSection(
@@ -223,172 +179,74 @@ export default function Scrollers(): React.JSX.Element | null {
 
   if (!visible) return null;
 
-  const programs = PROGRAMS_BY_LANG[language === "es" ? "es" : "en"];
-  const verifyList: string[] = Array.isArray(t.verify) ? t.verify : [];
+  const programs = PROGRAMS_BY_LANG[language];
+  const verify: string[] = Array.isArray(t.verify) ? t.verify : [];
+  const tel = `tel:${site.intakePhoneTel}`;
+  const phone = <a href={tel}>{site.intakePhone}</a>;
 
   return (
-    <section
-      data-cms-section={sectionKey}
-      className="w-full bg-[#F4F4F2] py-20 md:py-28 text-[#07162C]"
-    >
-      <div className={`${wrap} grid gap-12 lg:grid-cols-12`}>
-        <div className="lg:col-span-4">
-          <div className="lg:sticky lg:top-28">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#07162C]/10 bg-[#E9EAE5] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#07162C] mb-6">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#996515] animate-pulse" />
-              {t.badge}
-            </span>
-            <h2 className={`${heading} mb-5 text-3xl sm:text-4xl lg:text-5xl`}>
-              {t.heading}
-            </h2>
-            <p className="mb-8 max-w-prose text-sm leading-relaxed text-[#07162C]/75 md:text-base">
-              {t.intro}
-            </p>
-
-            <div className="mb-8 rounded-3xl border border-[#07162C]/10 bg-white p-6 sm:p-8">
-              <h3 className="ohh-serif text-xl font-medium text-[#07162C] mb-4">
-                {t.verifyTitle}
-              </h3>
-              <ul className="space-y-3">
-                {verifyList.map((line, i) => (
-                  <li key={i} className="flex gap-3 text-[#07162C]/80">
-                    <Check
-                      className="mt-1 h-4 w-4 shrink-0 text-[#996515]"
-                      aria-hidden="true"
-                    />
-                    <span className="text-sm leading-relaxed">
-                      {line}
-                      {i === 2 && (
-                        <>
-                          {" "}
-                          <a
-                            href={`tel:${site.intakePhoneTel}`}
-                            className="font-bold text-[#07162C] underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#07162C]"
-                          >
-                            {site.intakePhone}
-                          </a>
-                        </>
-                      )}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="flex flex-wrap gap-3">
-              <a
-                href={`tel:${site.intakePhoneTel}`}
-                className="inline-flex items-center gap-2 rounded-full border border-[#07162C] bg-[#07162C] px-6 py-3.5 text-sm font-semibold text-[#E4B95A] transition-colors hover:bg-[#0A2140] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#07162C]"
-              >
-                <Phone className="h-4 w-4" aria-hidden="true" />
-                {t.call} {site.intakePhone}
-              </a>
-              <Link
-                href={t.contactHref || "/contact"}
-                className="inline-flex items-center rounded-full border border-[#07162C]/20 bg-white px-6 py-3.5 text-sm font-semibold text-[#07162C] hover:border-[#07162C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#07162C]"
-              >
-                {t.contact}
-              </Link>
-            </div>
+    <section data-cms-section={sectionKey} id="coverage" className="sec">
+      <div className="wrap split split-wide">
+        <div>
+          <h2>{t.heading}</h2>
+          <p className="lead">{t.intro}</p>
+          <h3 className="mt-8">{t.verifyTitle}</h3>
+          <Checks
+            items={verify.map((line, i) =>
+              i === 2 ? (
+                <>
+                  {line} {phone}
+                </>
+              ) : (
+                line
+              )
+            )}
+          />
+          <div className="acts">
+            <CallButton href={tel} kind="blue">
+              {t.call} {site.intakePhone}
+            </CallButton>
+            <Button href={t.contactHref} kind="line">
+              {t.contact}
+            </Button>
           </div>
         </div>
 
-        <div className="space-y-4 lg:col-span-8">
-          <article className={card}>
-            <PanelHead
-              icon={ShieldCheck}
-              title={t.medicareTitle}
-              lead={t.medicareLead}
-            />
-            <p className="mb-4 text-sm sm:text-base leading-relaxed text-[#07162C]/75">
-              {t.medicareBody}
-            </p>
-            <p className="rounded-2xl border-l-2 border-[#996515] bg-[#E9EAE5] p-4 text-xs sm:text-sm leading-relaxed text-[#07162C]/80">
-              {t.medicareNote}
-            </p>
-          </article>
-
-          <article className={card}>
-            <PanelHead
-              icon={Award}
-              title={t.medicaidTitle}
-              lead={t.medicaidLead}
-            />
-            <p className="mb-6 text-sm sm:text-base leading-relaxed text-[#07162C]/75">
-              {t.medicaidBody}
-            </p>
-
-            <div className="divide-y divide-[#07162C]/10 border-y border-[#07162C]/10">
+        <div className="acc">
+          <Fold title={t.medicareTitle} lead={t.medicareLead} open>
+            <p>{t.medicareBody}</p>
+            <p>{t.medicareNote}</p>
+          </Fold>
+          <Fold title={t.medicaidTitle} lead={t.medicaidLead}>
+            <p>{t.medicaidBody}</p>
+            <ul className="tiles">
               {programs.map((p) => (
-                <div key={p.name} className="py-5">
-                  <div className="mb-1 flex flex-wrap items-baseline gap-x-3">
-                    <h4 className="ohh-serif text-lg font-medium text-[#07162C]">
-                      {p.name}
-                    </h4>
-                    <span className="text-xs text-[#07162C]/75">{p.who}</span>
-                  </div>
-                  {"detail" in p && p.detail && (
-                    <p className="mb-3 text-xs sm:text-sm leading-relaxed text-[#07162C]/70">
-                      {p.detail}
-                    </p>
-                  )}
-                  <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-[#996515]">
-                    {t.plansLabel}
-                  </p>
-                  <ul className="flex flex-wrap gap-2">
+                <li key={p.name}>
+                  <h4>{p.name}</h4>
+                  <p>{p.who}</p>
+                  {"detail" in p && p.detail && <p>{p.detail}</p>}
+                  <p>{t.plansLabel}</p>
+                  <ul className="mt-0!">
                     {p.plans.map((plan) => (
-                      <li key={plan} className={chip}>
-                        {plan}
-                      </li>
+                      <li key={plan}>{plan}</li>
                     ))}
                   </ul>
-                </div>
+                </li>
               ))}
-
-              <div className="py-5">
-                <h4 className="ohh-serif mb-1 text-lg font-medium text-[#07162C]">
-                  {t.traditionalName}
-                </h4>
-                <p className="text-xs sm:text-sm leading-relaxed text-[#07162C]/70">
-                  {t.traditional}
-                </p>
-              </div>
-            </div>
-
-            <p className="mt-5 text-xs sm:text-sm leading-relaxed text-[#07162C]/75">
-              {t.notSure}{" "}
-              <a
-                href={`tel:${site.intakePhoneTel}`}
-                className="font-bold text-[#07162C] underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#07162C]"
-              >
-                {site.intakePhone}
-              </a>{" "}
-              {t.notSureEnd}
+            </ul>
+            <h4>{t.traditionalName}</h4>
+            <p>{t.traditional}</p>
+            <p>
+              {t.notSure} {phone} {t.notSureEnd}
             </p>
-          </article>
-
-          <div className="grid gap-4 md:grid-cols-2">
-            <article className={card}>
-              <PanelHead icon={FileCheck} title={t.vaTitle} lead={t.vaLead} />
-              <p className="text-sm sm:text-base leading-relaxed text-[#07162C]/75">
-                {t.vaBody}
-              </p>
-            </article>
-            <article className={card}>
-              <PanelHead
-                icon={WalletCards}
-                title={t.payTitle}
-                lead={t.payLead}
-              />
-              <p className="text-sm sm:text-base leading-relaxed text-[#07162C]/75">
-                {t.payBody}
-              </p>
-            </article>
-          </div>
-
-          <p className="max-w-prose text-xs sm:text-sm leading-relaxed text-[#07162C]/75 pt-2">
-            {t.footer}
-          </p>
+          </Fold>
+          <Fold title={t.vaTitle} lead={t.vaLead}>
+            <p>{t.vaBody}</p>
+          </Fold>
+          <Fold title={t.payTitle} lead={t.payLead}>
+            <p>{t.payBody}</p>
+          </Fold>
+          <p className="small mt-6">{t.footer}</p>
         </div>
       </div>
     </section>

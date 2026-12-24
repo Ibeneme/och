@@ -1,35 +1,11 @@
 "use client";
 
-import Link from "@/src/components/LocaleLink";
-import {
-  Award,
-  Phone,
-  ArrowRight,
-  Stethoscope,
-  Building2,
-  Lock,
-} from "lucide-react";
+import { Building2, Lock, Stethoscope } from "lucide-react";
+import { Button, CallButton, Disc, PageHero, Points } from "@/src/components/ui";
 import { useLanguage } from "@/src/context/LanguageContext";
-import { useCmsSection } from "@/src/context/CmsContext";
-import content from "@/src/locales/about-us/leadership.json";
-
-/* Restyled to match Request Care layout:
-   soft gray canvas #F4F4F2, pill badges with number chips, large light headings,
-   rounded bento cards, flat style with 1px borders. */
-
-const container = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
-const heading =
-  "ohh-serif font-light leading-tight tracking-tight text-[#07162C]";
-const card = "rounded-3xl border border-[#07162C]/10 bg-[#E9EAE5]";
-const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07162C]";
-
-const MAIN_PHONE = "(972) 325-1598";
-const MAIN_PHONE_HREF = "tel:9723251598";
 
 const copy = {
   en: {
-    rolesEyebrow: "Leadership team",
     rolesTitle: "Who is accountable for your care",
     rolesIntro:
       "Home health care works when someone clinical and someone administrative both know your name. Here is who to ask for.",
@@ -50,7 +26,6 @@ const copy = {
         body: "Handles questions about your health information and your privacy rights, including requests for copies of your records.",
       },
     ],
-    approachEyebrow: "How we lead",
     approachTitle: "Three commitments we hold ourselves to",
     approach: [
       {
@@ -68,7 +43,6 @@ const copy = {
     ],
   },
   es: {
-    rolesEyebrow: "Equipo de liderazgo",
     rolesTitle: "Quién es responsable de su atención",
     rolesIntro:
       "La atención médica en el hogar funciona cuando una persona clínica y una administrativa conocen su nombre. Esto es a quién puede pedir.",
@@ -89,7 +63,6 @@ const copy = {
         body: "Atiende las preguntas sobre su información de salud y sus derechos de privacidad, incluidas las solicitudes de copias de sus expedientes.",
       },
     ],
-    approachEyebrow: "Cómo lideramos",
     approachTitle: "Tres compromisos que cumplimos",
     approach: [
       {
@@ -108,157 +81,69 @@ const copy = {
   },
 };
 
-const roleIcons = [Building2, Stethoscope, Lock];
+const ROLE_ICONS = [Building2, Stethoscope, Lock];
 
-function Pill({ n, label }: { n?: string | number; label: string }) {
-  return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-[#07162C]/10 bg-[#E9EAE5] py-1.5 pl-1.5 pr-4 text-xs font-medium text-[#07162C]">
-      {n !== undefined ? (
-        <span
-          aria-hidden
-          className="flex h-6 w-6 items-center justify-center rounded-full bg-[#07162C] text-[10px] font-semibold text-[#E4B95A]"
-        >
-          {n}
-        </span>
-      ) : (
-        <span
-          aria-hidden
-          className="ml-2.5 h-1.5 w-1.5 rounded-full bg-[#996515]"
-        />
-      )}
-      {label}
-    </span>
-  );
-}
-
-export default function LeadershipHero() {
+export default function LeadershipHero({ legacy }: { legacy: string }) {
   const { language } = useLanguage();
-  const lang: "en" | "es" = language === "es" ? "es" : "en";
-  const { data: t } = useCmsSection("about-us/leadership", "leadership", content);
+  const lang = language === "es" ? "es" : "en";
   const c = copy[lang];
   // Spanish for the lines listed in the edits (item 65).
   const es = (en: string, spanish: string) => (lang === "es" ? spanish : en);
 
   return (
-    <main data-cms-section="about-us/leadership.leadership" className="min-h-screen bg-[#F4F4F2] text-base leading-relaxed text-[#07162C]/80">
-      {/* ===== Header: centered ===== */}
-      <section className="px-4 pb-10 pt-14 text-center sm:px-6 lg:pb-14 lg:pt-20">
-        <div className="mx-auto max-w-3xl">
-          <Pill label={t.eyebrow} />
-          <h1 className={`${heading} mt-6 text-4xl sm:text-5xl lg:text-6xl`}>
-            {es("Founder & Clinical Leadership", "Fundadora y liderazgo clínico")}
-          </h1>
-          <p className="mt-4 text-xl font-medium text-[#07162C]">
-            Angela Ananti, BSN, RN
-          </p>
-          <p className="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-[#996515]">
+    <div data-cms-section="about-us/leadership.leadership">
+      <PageHero title={es("Founder & Clinical Leadership", "Fundadora y liderazgo clínico")}>
+        <h2 className="mt-6 text-[1.875rem]">Angela Ananti, BSN, RN</h2>
+        <p>
+          <b>
             {es(
               "Founder, Administrator, and Director of Nursing",
               "Fundadora, administradora y directora de enfermería"
             )}
-          </p>
-          <p className="mx-auto mt-4 max-w-xl text-sm text-[#07162C]/70 sm:text-base">
-            {es(
-              "Angela Ananti, BSN, RN, has practiced nursing since 2003. She brings high standards for clinical accountability and client dignity to families across the Dallas–Fort Worth Metroplex.",
-              "Angela Ananti, BSN, RN, ejerce la enfermería desde 2003. Aporta altos estándares de responsabilidad clínica y respeto por la dignidad del cliente a las familias de todo el Metroplex de Dallas–Fort Worth."
-            )}
-          </p>
-
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <a
-              href={MAIN_PHONE_HREF}
-              className={`inline-flex items-center justify-center gap-2 rounded-full border border-[#07162C] bg-[#07162C] px-7 py-3.5 text-sm font-semibold text-[#E4B95A] ${focusRing}`}
-            >
-              <Phone size={16} aria-hidden />
-              <span>
-                {es("Call Our Team:", "Llame a nuestro equipo:")} {MAIN_PHONE}
-              </span>
-            </a>
-            <Link
-              href="/referrals"
-              className={`inline-flex items-center justify-center gap-2 rounded-full border border-[#07162C]/20 bg-white px-7 py-3.5 text-sm font-semibold text-[#07162C] ${focusRing}`}
-            >
-              <span>{es("Refer a Patient", "Referir a un paciente")}</span>
-              <ArrowRight size={16} aria-hidden />
-            </Link>
-          </div>
+          </b>
+        </p>
+        <p className="lead">
+          {es(
+            "Angela Ananti, BSN, RN, has practiced nursing since 2003. She brings high standards for clinical accountability and client dignity to families across the Dallas–Fort Worth Metroplex.",
+            "Angela Ananti, BSN, RN, ejerce la enfermería desde 2003. Aporta altos estándares de responsabilidad clínica y respeto por la dignidad del cliente a las familias de todo el Metroplex de Dallas–Fort Worth."
+          )}
+        </p>
+        <div className="acts">
+          <CallButton href="tel:9723251598" kind="blue">
+            {es("Call Our Team:", "Llame a nuestro equipo:")} (972) 325-1598
+          </CallButton>
+          <Button href="/referrals" kind="line">
+            {es("Refer a Patient", "Referir a un paciente")}
+          </Button>
         </div>
-      </section>
+        <p className="small mt-6 max-w-[42rem]">{legacy}</p>
+      </PageHero>
 
-      {/* ===== Leadership Roles Bento Grid ===== */}
-      <section className="px-4 pb-16 sm:px-6">
-        <div className={container}>
-          <div className="mb-10 text-center">
-            <Pill n="01" label={c.rolesEyebrow} />
-            <h2 className={`${heading} mt-4 text-3xl sm:text-4xl`}>
-              {c.rolesTitle}
-            </h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm text-[#07162C]/70">
-              {c.rolesIntro}
-            </p>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-3">
-            {c.roles.map((r, i) => {
-              const Icon = roleIcons[i % roleIcons.length];
-              return (
-                <div
-                  key={r.title}
-                  className={`flex flex-col justify-between p-6 sm:p-8 ${card}`}
-                >
-                  <div>
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#07162C] text-[#E4B95A]">
-                      <Icon size={18} aria-hidden />
-                    </span>
-                    <span className="mt-6 block text-xs font-bold uppercase tracking-[0.18em] text-[#996515]">
-                      {r.title}
-                    </span>
-                    <h3 className="ohh-serif mt-1 text-xl font-medium text-[#07162C]">
-                      {r.name}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#07162C]/75">
-                      {r.body}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ===== How We Lead Bento Cards ===== */}
-      <section className="px-4 pb-20 sm:px-6 lg:pb-24">
-        <div className={container}>
-          <div className="mb-10 text-center">
-            <Pill n="02" label={c.approachEyebrow} />
-            <h2 className={`${heading} mt-4 text-3xl sm:text-4xl`}>
-              {c.approachTitle}
-            </h2>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-3">
-            {c.approach.map((a, i) => (
-              <div
-                key={a.title}
-                className={`flex flex-col justify-between p-6 sm:p-8 ${card}`}
-              >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#07162C] font-mono text-[10px] font-semibold text-[#E4B95A]">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div className="mt-6">
-                  <h3 className="ohh-serif text-xl font-medium text-[#07162C]">
-                    {a.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#07162C]/75">
-                    {a.body}
-                  </p>
-                </div>
+      <section className="sec">
+        <div className="wrap">
+          <h2>{c.rolesTitle}</h2>
+          <p className="lead">{c.rolesIntro}</p>
+          <div className="cols-3">
+            {c.roles.map((r, i) => (
+              <div key={r.title} className="panel panel-gold">
+                <Disc icon={ROLE_ICONS[i % ROLE_ICONS.length]} />
+                <p>
+                  <b>{r.title}</b>
+                </p>
+                <h3 className="mt-1">{r.name}</h3>
+                <p>{r.body}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
-    </main>
+
+      <section className="sec">
+        <div className="wrap">
+          <h2>{c.approachTitle}</h2>
+          <Points columns={3} items={c.approach.map((a) => ({ title: a.title, desc: a.body }))} />
+        </div>
+      </section>
+    </div>
   );
 }

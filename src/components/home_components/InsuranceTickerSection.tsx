@@ -1,9 +1,9 @@
 "use client";
 
-import React from "react";
+import { Checks } from "@/src/components/ui";
 import { useCmsSection } from "@/src/context/CmsContext";
 
-const defaultTicker = {
+const defaultInsurance = {
   en: {
     heading: "Insurance and payment we accept",
     items: [
@@ -38,33 +38,16 @@ export default function InsuranceTickerSection() {
   const { data: t, visible, sectionKey } = useCmsSection(
     "home",
     "insurance-ticker",
-    defaultTicker
+    defaultInsurance
   );
 
   if (!visible) return null;
 
-  const insuranceList = Array.isArray(t.items) ? t.items : [];
-
   return (
-    <section
-      data-cms-section={sectionKey}
-      className="relative w-full bg-[#051122] py-12 border-t border-b border-slate-800"
-    >
-      <div className="max-w-7xl mx-auto px-6 text-center space-y-6">
-        <h2 className="text-xs font-bold uppercase tracking-[0.25em] text-[#E4B95A]">
-          {t.heading}
-        </h2>
-
-        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 max-w-5xl mx-auto">
-          {insuranceList.map((name, idx) => (
-            <span
-              key={`${name}-${idx}`}
-              className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white/90 text-sm font-medium tracking-wide hover:border-[#E4B95A]/50 transition-colors"
-            >
-              {name}
-            </span>
-          ))}
-        </div>
+    <section data-cms-section={sectionKey} className="py-12">
+      <div className="wrap">
+        <h2 className="text-[1.625rem] tracking-normal">{t.heading}</h2>
+        <Checks items={Array.isArray(t.items) ? t.items : []} columns={3} />
       </div>
     </section>
   );

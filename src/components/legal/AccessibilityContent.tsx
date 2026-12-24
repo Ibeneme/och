@@ -55,8 +55,6 @@ const COPY = {
   },
 } as const;
 
-const link = "text-[#0B4A8F] underline underline-offset-2 hover:text-[#07162C]";
-
 export default function AccessibilityContent({ lastUpdated }: { lastUpdated: string }) {
   const { language } = useLanguage();
   const L = language === "es" ? "es" : "en";
@@ -103,13 +101,13 @@ export default function AccessibilityContent({ lastUpdated }: { lastUpdated: str
       </Section>
       <Section id={ids.feedback} title={c.feedbackH}>
         <p>{c.feedback}</p>
-        <address className="space-y-1 not-italic">
+        <address>
           <p>
-            {c.call} <a href="tel:9723251598" className={link}>(972) 325-1598</a>
+            {c.call} <a href="tel:9723251598">(972) 325-1598</a>
             {c.callRest}
           </p>
           <p>
-            {c.emailLabel} <a href="mailto:privacy@onechh.com" className={link}>privacy@onechh.com</a>
+            {c.emailLabel} <a href="mailto:privacy@onechh.com">privacy@onechh.com</a>
           </p>
           <p>{c.mailLabel} 3560 Quannah Drive, Grand Prairie, TX 75052</p>
         </address>

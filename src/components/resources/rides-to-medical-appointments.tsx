@@ -1,70 +1,13 @@
 "use client";
 
-import Link from "@/src/components/LocaleLink";
-import { Phone, ArrowRight, Printer } from "lucide-react";
+import { Printer } from "lucide-react";
+import { Band, Button, CallButton, PageHero } from "@/src/components/ui";
 import { useLanguage } from "@/src/context/LanguageContext";
 import transportData from "@/src/locales/resources/transportation-data.json";
-
-/* Restyled to match Request Care layout:
-   soft gray canvas #F4F4F2, pill badges with number chips, large light headings,
-   rounded bento cards, flat style with 1px borders. */
-
-const container = "mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8";
-const heading =
-  "ohh-serif font-light leading-tight tracking-tight text-[#07162C]";
-const card = "rounded-3xl border border-[#07162C]/10 bg-white p-6 sm:p-10";
-const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07162C]";
-
-function Pill({ n, label }: { n?: string | number; label: string }) {
-  return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-[#07162C]/10 bg-[#E9EAE5] py-1.5 pl-1.5 pr-4 text-xs font-medium text-[#07162C]">
-      {n !== undefined ? (
-        <span
-          aria-hidden
-          className="flex h-6 w-6 items-center justify-center rounded-full bg-[#07162C] text-[10px] font-semibold text-[#E4B95A]"
-        >
-          {n}
-        </span>
-      ) : (
-        <span
-          aria-hidden
-          className="ml-2.5 h-1.5 w-1.5 rounded-full bg-[#996515]"
-        />
-      )}
-      {label}
-    </span>
-  );
-}
-
-const sectionCls =
-  "scroll-mt-24 rounded-3xl border border-[#07162C]/10 bg-white p-6 sm:p-10 space-y-5 " +
-  "[&>h2]:ohh-serif [&>h2]:font-light [&>h2]:text-2xl [&>h2]:leading-tight [&>h2]:text-[#07162C] sm:[&>h2]:text-3xl " +
-  "[&>h3]:mt-6 [&>h3]:ohh-serif [&>h3]:text-xl [&>h3]:font-medium [&>h3]:text-[#07162C] " +
-  "[&>p]:text-[#07162C]/80 [&>p]:leading-relaxed " +
-  "[&>ul]:list-disc [&>ul]:space-y-2 [&>ul]:pl-6 [&>ul]:text-[#07162C]/80 [&>ol]:list-decimal [&>ol]:space-y-2 [&>ol]:pl-6 [&>ol]:text-[#07162C]/80 " +
-  "[&_li::marker]:text-[#996515] [&_li]:leading-relaxed " +
-  "[&_a]:font-semibold [&_a]:text-[#07162C] [&_a]:underline [&_a]:decoration-[#E4B95A] [&_a]:decoration-2 [&_a]:underline-offset-4";
-
-const callout =
-  "rounded-2xl border border-[#E4B95A] bg-[#F6EBD2] p-5 text-sm text-[#07162C] leading-relaxed [&>span]:font-semibold";
-
-const tblWrap = "overflow-hidden rounded-2xl border border-[#07162C]/10";
-const tbl = "w-full border-collapse text-left";
-const thead = "bg-[#07162C]";
-const th =
-  "px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-[#E4B95A]";
-const tr = "border-b border-[#07162C]/10 last:border-b-0 even:bg-[#F4F4F2]";
-const td = "px-5 py-4 text-sm text-[#07162C]/80";
-const tdFirst = "px-5 py-4 text-sm font-semibold text-[#07162C]";
 
 export default function RidesResourcePage() {
   const { language } = useLanguage();
   const lang = language === "es" ? "es" : "en";
-
-  const handlePrint = () => {
-    window.print();
-  };
 
   const toc = [
     {
@@ -123,145 +66,92 @@ export default function RidesResourcePage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#F4F4F2] text-base leading-relaxed text-[#07162C]/80">
-      <style jsx global>{`
-        @media print {
-          header,
-          footer,
-          nav,
-          button,
-          .no-print {
-            display: none !important;
-          }
-          body,
-          main {
-            background: white !important;
-            color: black !important;
-            padding: 0 !important;
-          }
+    <div>
+      <PageHero
+        title={
+          lang === "es"
+            ? "Cómo obtener transporte para citas médicas en Texas"
+            : "How to get a ride to your medical appointments"
         }
-      `}</style>
-
-      {/* ===== Header: centered ===== */}
-      <section className="px-4 pb-10 pt-14 text-center sm:px-6 lg:pb-14 lg:pt-20">
-        <div className="mx-auto max-w-3xl">
-          <div className="no-print mb-6 flex items-center justify-between">
-            <Link
-              href="/resources"
-              className="text-xs font-semibold text-[#996515] underline decoration-[#E4B95A] underline-offset-4"
-            >
-              {lang === "es" ? "Volver a Recursos" : "Back to Resources"}
-            </Link>
-            <button
-              onClick={handlePrint}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#07162C]/20 bg-white px-4 py-1.5 text-xs font-semibold text-[#07162C]"
-            >
-              <Printer size={14} aria-hidden />
-              <span>{lang === "es" ? "Imprimir Guía" : "Print Guide"}</span>
-            </button>
-          </div>
-
-          <Pill
-            label={
-              lang === "es" ? "Guía de Transporte" : "Transportation Guide"
-            }
-          />
-          <h1 className={`${heading} mt-6 text-4xl sm:text-5xl lg:text-6xl`}>
-            {lang === "es"
-              ? "Cómo obtener transporte para citas médicas en Texas"
-              : "How to get a ride to your medical appointments"}
-          </h1>
-          <p className="mx-auto mt-5 inline-block font-mono text-xs font-semibold text-[#996515]">
-            {lang === "es" ? "Última verificación:" : "Last verified:"}{" "}
-            {transportData.lastVerified}
-          </p>
+      >
+        <p className="lead">
+          {lang === "es" ? "Última verificación:" : "Last verified:"}{" "}
+          {transportData.lastVerified}
+        </p>
+        <div className="acts print:hidden">
+          <button type="button" className="btn btn-blue" onClick={() => window.print()}>
+            <Printer size={22} aria-hidden />
+            {lang === "es" ? "Imprimir Guía" : "Print Guide"}
+          </button>
+          <Button href="/resources" kind="line">
+            {lang === "es" ? "Volver a Recursos" : "Back to Resources"}
+          </Button>
         </div>
-      </section>
+      </PageHero>
 
-      <div className={`${container} space-y-6 pb-20 sm:space-y-8 lg:pb-24`}>
-        {/* Disclaimer */}
-        <div className="rounded-3xl border border-[#E4B95A] bg-[#F6EBD2] p-6 text-sm font-medium text-[#07162C] leading-relaxed">
-          <p>
-            {lang === "es"
+      <div className="sec">
+        <div className="wrap legal">
+          <aside>
+            <nav aria-label={lang === "es" ? "Contenido de la Guía" : "Table of Contents"}>
+              <h2>{lang === "es" ? "Contenido de la Guía" : "Table of Contents"}</h2>
+              <ol>
+                {toc.map((item) => (
+                  <li key={item.id}>
+                    <a href={`#${item.id}`}>{item.label}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </aside>
+          <div className="doc">
+            <div className="note">
+              <p>
+                {lang === "es"
               ? "One Community Home Health no proporciona transporte. Creamos esta página porque nuestros clientes nos consultan al respecto todas las semanas. Todo lo indicado a continuación es un programa administrado por terceros. Use los números telefónicos para comunicarse directamente con ellos."
               : "One Community Home Health does not provide transportation. We put this page together because our clients ask us about it every week. Everything below is a program run by someone else. Use the phone numbers to reach them directly."}
-          </p>
-        </div>
-
-        <div className={`p-6 sm:p-8 text-lg ${card}`}>
-          <p className="text-[#07162C]/90">
-            {lang === "es"
+              </p>
+            </div>
+            <p>
+              {lang === "es"
               ? "Perder citas médicas por no poder trasladarse es una de las razones más comunes por las que las personas terminan en el hospital. En Texas, hay más ayuda disponible de la que muchas familias imaginan, y en varios programas, un familiar o amigo puede recibir un pago por conducir."
               : "Missing appointments because you cannot get there is one of the most common reasons people end up in the hospital. In Texas, there is more help available than most families know about — and in several programs, a family member or friend can be paid to do the driving."}
-          </p>
-        </div>
-
-        {/* Table of contents */}
-        <nav
-          aria-label={
-            lang === "es" ? "Contenido de la Guía" : "Table of Contents"
-          }
-          className={`no-print p-6 sm:p-8 ${card}`}
-        >
-          <h2 className="ohh-serif text-xl font-medium text-[#07162C]">
-            {lang === "es" ? "Contenido de la Guía" : "Table of Contents"}
-          </h2>
-          <ol className="mt-5 grid gap-3 sm:grid-cols-2">
-            {toc.map((item, i) => (
-              <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
-                  className="flex h-full items-start gap-3 rounded-2xl border border-[#07162C]/10 bg-[#F4F4F2] p-4 text-sm font-semibold leading-snug text-[#07162C] transition-colors hover:border-[#07162C]"
-                >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#07162C] font-mono text-[10px] font-semibold text-[#E4B95A]">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="min-w-0 break-words pt-0.5">
-                    {item.label}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-
-        <section id="start-here" className={sectionCls}>
-          <Pill n="01" label="Overview" />
+            </p>
+            <section id="start-here">
           <h2>
             {lang === "es"
               ? "Empiece aquí: ¿cuál aplica para usted?"
               : "Start here: which one applies to you?"}
           </h2>
-          <div className={tblWrap}>
-            <table className={tbl}>
-              <thead className={thead}>
+          <div className="rows">
+            <table>
+              <thead>
                 <tr>
-                  <th className={th}>
+                  <th scope="col">
                     {lang === "es" ? "Si usted tiene..." : "If you have..."}
                   </th>
-                  <th className={th}>{lang === "es" ? "Llame a" : "Call"}</th>
+                  <th scope="col">{lang === "es" ? "Llame a" : "Call"}</th>
                 </tr>
               </thead>
               <tbody>
-                <tr className={tr}>
-                  <td className={tdFirst}>
+                <tr>
+                  <td>
                     {lang === "es"
                       ? "Una tarjeta de plan de salud de Medicaid (STAR+PLUS, STAR, STAR Kids, STAR Health)"
                       : "A Medicaid health plan card (STAR+PLUS, STAR, STAR Kids, STAR Health)"}
                   </td>
-                  <td className={td}>
+                  <td>
                     {lang === "es"
                       ? "La línea de transporte de su plan — ver tabla abajo"
                       : "Your health plan's ride line — see the table below"}
                   </td>
                 </tr>
-                <tr className={tr}>
-                  <td className={tdFirst}>
+                <tr>
+                  <td>
                     {lang === "es"
                       ? "Medicaid de Texas sin tarjeta de plan de salud"
                       : "Texas Medicaid with no health plan card"}
                   </td>
-                  <td className={td}>
+                  <td>
                     <a href={`tel:${transportData.mtp.phone}`}>
                       {transportData.mtp.phoneDisplay}
                     </a>{" "}
@@ -272,25 +162,25 @@ export default function RidesResourcePage() {
                     )
                   </td>
                 </tr>
-                <tr className={tr}>
-                  <td className={tdFirst}>
+                <tr>
+                  <td>
                     {lang === "es"
                       ? "Atención médica de VA y la cita es en una instalación de VA"
                       : "VA health care and the appointment is at a VA facility"}
                   </td>
-                  <td className={td}>
+                  <td>
                     {lang === "es"
                       ? "Programa de Transporte de Veteranos — ver abajo"
                       : "The Veterans Transportation Program — see below"}
                   </td>
                 </tr>
-                <tr className={tr}>
-                  <td className={tdFirst}>
+                <tr>
+                  <td>
                     {lang === "es"
                       ? "Solo Medicare, o sin cobertura"
                       : "Medicare only, or no coverage"}
                   </td>
-                  <td className={td}>
+                  <td>
                     {lang === "es"
                       ? "Ver 'Si ninguno de estos le cubre' abajo"
                       : "See 'If none of these cover you' below"}
@@ -306,8 +196,7 @@ export default function RidesResourcePage() {
           </p>
         </section>
 
-        <section id="medicaid-plans" className={sectionCls}>
-          <Pill n="02" label="Medicaid Plans" />
+        <section id="medicaid-plans">
           <h2>
             {lang === "es"
               ? "Si tiene un plan de salud de Medicaid en Texas"
@@ -325,14 +214,14 @@ export default function RidesResourcePage() {
               : "Call your plan to book:"}
           </h3>
 
-          <div className={tblWrap}>
-            <table className={tbl}>
-              <thead className={thead}>
+          <div className="rows">
+            <table>
+              <thead>
                 <tr>
-                  <th className={th}>
+                  <th scope="col">
                     {lang === "es" ? "Plan de Salud" : "Health plan"}
                   </th>
-                  <th className={th}>
+                  <th scope="col">
                     {lang === "es"
                       ? "Teléfono para reservar"
                       : "Call to book a ride"}
@@ -341,14 +230,14 @@ export default function RidesResourcePage() {
               </thead>
               <tbody>
                 {transportData.plans.map((plan) => (
-                  <tr key={plan.id} className={tr}>
-                    <td className={tdFirst}>{plan.name}</td>
-                    <td className={`${td} font-mono`}>
+                  <tr key={plan.id}>
+                    <td>{plan.name}</td>
+                    <td>
                       <a href={`tel:${plan.bookingNumber}`}>
                         {plan.bookingNumberDisplay}
                       </a>
                       {"statusNumber" in plan && plan.statusNumber ? (
-                        <div className="mt-1 font-sans text-xs font-normal text-[#07162C]/70">
+                        <div>
                           {lang === "es" ? "¿Dónde está mi viaje? " : "Where’s my ride? "}
                           <a href={`tel:${plan.statusNumber}`}>
                             {plan.statusNumberDisplay}
@@ -374,8 +263,7 @@ export default function RidesResourcePage() {
           </p>
         </section>
 
-        <section id="mtp" className={sectionCls}>
-          <Pill n="03" label="MTP" />
+        <section id="mtp">
           <h2>
             {lang === "es"
               ? "Si tiene Medicaid en Texas sin plan de salud"
@@ -398,8 +286,7 @@ export default function RidesResourcePage() {
           </p>
         </section>
 
-        <section id="coverage" className={sectionCls}>
-          <Pill n="04" label="Benefits Coverage" />
+        <section id="coverage">
           <h2>
             {lang === "es"
               ? "Qué cubre realmente el beneficio de transporte"
@@ -427,20 +314,19 @@ export default function RidesResourcePage() {
                 : "Mileage paid to someone who drives you — see the next section"}
             </li>
           </ul>
-          <div className={callout}>
-            <span>
+          <div className="note">
+            <b>
               {lang === "es"
                 ? "Un requisito a tener en cuenta:"
                 : "One requirement to know about:"}
-            </span>{" "}
+            </b>{" "}
             {lang === "es"
               ? "Estos programas son para personas que no tienen otra forma de llegar. Se le pedirá que confirme eso cuando llame."
               : "These programs are for people who have no other way to get there. You will be asked to confirm that when you call."}
           </div>
         </section>
 
-        <section id="itp" className={sectionCls}>
-          <Pill n="05" label="Driver Reimbursement" />
+        <section id="itp">
           <h2>
             {lang === "es"
               ? "Un familiar o amigo puede recibir pagos por conducir"
@@ -458,8 +344,7 @@ export default function RidesResourcePage() {
           </p>
         </section>
 
-        <section id="scheduling" className={sectionCls}>
-          <Pill n="06" label="Scheduling" />
+        <section id="scheduling">
           <h2>
             {lang === "es"
               ? "Con cuánta anticipación debe llamar"
@@ -472,8 +357,7 @@ export default function RidesResourcePage() {
           </p>
         </section>
 
-        <section id="veterans" className={sectionCls}>
-          <Pill n="07" label="Veterans" />
+        <section id="veterans">
           <h2>
             {lang === "es" ? "Si usted es veterano" : "If you are a veteran"}
           </h2>
@@ -484,8 +368,7 @@ export default function RidesResourcePage() {
           </p>
         </section>
 
-        <section id="other" className={sectionCls}>
-          <Pill n="08" label="Alternative Options" />
+        <section id="other">
           <h2>
             {lang === "es"
               ? "Si ninguno de estos le cubre"
@@ -497,41 +380,29 @@ export default function RidesResourcePage() {
               : "Consider city paratransit, your local Area Agency on Aging, or dialing 2-1-1 Texas for available local resources."}
           </p>
         </section>
-
-        {/* Call to action */}
-        <div className="no-print rounded-3xl bg-[#07162C] p-7 text-white sm:p-10">
-          <h3 className="ohh-serif text-2xl font-light leading-tight tracking-tight text-[#E4B95A] sm:text-3xl">
-            {lang === "es"
-              ? "Podemos ayudarle a resolver esto"
-              : "We can help you sort this out"}
-          </h3>
-          <p className="mt-4 max-w-2xl leading-relaxed text-white/75">
-            {lang === "es"
-              ? "Si usted es cliente de One Community o está pensando en serlo, nuestra oficina puede ayudarle a averiguar cuál de estas opciones aplica y qué solicitar."
-              : "If you are a One Community client, or thinking about becoming one, our office can help you figure out which of these applies and what to ask for."}
-          </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <a
-              href="tel:+19723251598,1"
-              className={`inline-flex items-center justify-center gap-2 rounded-full border border-[#E4B95A] bg-[#E4B95A] px-7 py-3.5 text-sm font-semibold text-[#07162C] ${focusRing}`}
-            >
-              <Phone size={16} aria-hidden />
-              <span>
-                {lang === "es" ? "Llamar" : "Call"} (972) 325-1598, ext. 1
-              </span>
-            </a>
-            <Link
-              href="/request-care"
-              className={`inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-7 py-3.5 text-sm font-semibold text-white ${focusRing}`}
-            >
-              <span>
-                {lang === "es" ? "Solicitar atención" : "Request care"}
-              </span>
-              <ArrowRight size={16} aria-hidden />
-            </Link>
           </div>
         </div>
       </div>
-    </main>
+
+      <Band
+        title={
+          lang === "es"
+            ? "Podemos ayudarle a resolver esto"
+            : "We can help you sort this out"
+        }
+        text={
+          lang === "es"
+            ? "Si usted es cliente de One Community o está pensando en serlo, nuestra oficina puede ayudarle a averiguar cuál de estas opciones aplica y qué solicitar."
+            : "If you are a One Community client, or thinking about becoming one, our office can help you figure out which of these applies and what to ask for."
+        }
+      >
+        <CallButton kind="blue">
+          {lang === "es" ? "Llamar" : "Call"} (972) 325-1598, ext. 1
+        </CallButton>
+        <Button href="/request-care" kind="line">
+          {lang === "es" ? "Solicitar atención" : "Request care"}
+        </Button>
+      </Band>
+    </div>
   );
 }

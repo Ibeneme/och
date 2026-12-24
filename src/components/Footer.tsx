@@ -1,14 +1,9 @@
 "use client";
 
+import { Phone } from "lucide-react";
 import Link from "@/src/components/LocaleLink";
-import {
-  HeartHandshake,
-  Phone,
-  MapPin,
-  Clock,
-  ShieldCheck,
-  ArrowUpRight,
-} from "lucide-react";
+import { Logo } from "@/src/components/Navbar";
+import { Button, CallButton } from "@/src/components/ui";
 import { useLanguage } from "@/src/context/LanguageContext";
 import { useCmsSection, useSiteIdentity } from "@/src/context/CmsContext";
 import footerContent from "@/src/locales/footer/footer.json";
@@ -19,8 +14,6 @@ import {
   cityNameFromSlug,
   cityPagePath,
 } from "@/src/constants/serviceArea";
-
-const wrap = "relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12";
 
 interface FooterLinkItem {
   href: string;
@@ -160,34 +153,20 @@ const FALLBACK_FOOTER = {
   es: buildFallbackFooter("es"),
 };
 
-const FooterLinkColumn = ({
-  title,
-  links,
-}: {
-  title: string;
-  links: FooterLinkItem[];
-}) => (
-  <div className="min-w-0">
-    <h4 className="mb-4 break-words text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E4B95A]/90 sm:mb-5">
-      {title}
-    </h4>
-    <ul className="space-y-2.5 sm:space-y-3">
-      {(links || []).map((link, idx) => (
-        <li key={`${link.href}-${idx}`} className="min-w-0">
-          <Link
-            href={link.href}
-            className="group inline-flex max-w-full items-center gap-1.5 py-0.5 text-[14px] text-white/65 transition-colors duration-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E4B95A] sm:text-[13.5px]"
-          >
-            <span className="relative min-w-0 break-words">
-              {link.label}
-              <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-[#E4B95A] transition-all duration-300 group-hover:w-full" />
-            </span>
-          </Link>
-        </li>
-      ))}
-    </ul>
-  </div>
-);
+function LinkColumn({ title, links }: { title: string; links: FooterLinkItem[] }) {
+  return (
+    <div>
+      <h3>{title}</h3>
+      <ul>
+        {(links || []).map((l, i) => (
+          <li key={`${l.href}-${i}`}>
+            <Link href={l.href}>{l.label}</Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export default function Footer() {
   const { language } = useLanguage();
@@ -200,253 +179,108 @@ export default function Footer() {
 
   if (!visible) return null;
 
-  const infoItems = [
-    {
-      icon: Phone,
-      label: f.officePhoneLabel,
-      lines: f.officePhoneLines,
-      accent: "",
-    },
-    {
-      icon: MapPin,
-      label: f.officeLocationLabel,
-      lines: [
-        site.addressStreet,
-        `${site.addressCity}, ${site.addressState} ${site.addressZip}`,
-      ],
-      accent: site.addressNote,
-    },
-    {
-      icon: Clock,
-      label: f.officeHoursLabel,
-      lines: [site.hours],
-      accent: f.officeHoursNote,
-    },
-    {
-      icon: ShieldCheck,
-      label: f.officeCoverageLabel,
-      lines: [f.officeCoverageLines],
-      accent: "",
-    },
-  ];
-
   return (
-    <footer
-      data-cms-section={sectionKey}
-      className="relative w-full overflow-hidden border-t border-[#102B4E] bg-[#07162C] text-white"
-    >
-      <svg
-        className="pointer-events-none absolute left-0 top-0 h-16 w-full opacity-[0.08] sm:h-24"
-        viewBox="0 0 1200 100"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M0,60 C150,10 300,90 450,50 C600,10 750,90 900,45 C1000,15 1100,55 1200,30"
-          fill="none"
-          stroke="#E4B95A"
-          strokeWidth="2"
-          strokeDasharray="1 10"
-          strokeLinecap="round"
-        />
-      </svg>
-
-      {/* ===== Call-to-action banner ===== */}
-      <div
-        className={`${wrap} flex flex-col gap-6 border-b border-white/10 pb-10 pt-10 sm:gap-8 sm:pb-12 sm:pt-14 lg:flex-row lg:items-center lg:justify-between`}
-      >
-        <div className="min-w-0 max-w-xl">
-          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E4B95A]">
-            {f.bannerTitle}
-          </p>
-          <h3 className="text-balance break-words text-xl font-semibold leading-snug text-white sm:text-2xl md:text-3xl">
-            {f.bannerSubtitle}
-          </h3>
-        </div>
-
-        <div className="flex w-full min-w-0 flex-col gap-3 sm:w-auto lg:shrink-0">
-          <div className="flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap lg:flex-nowrap">
-            <a
-              href={`tel:${site.phoneTel}`}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3.5 text-center text-sm font-semibold text-white transition-colors hover:border-white/30 hover:bg-white/10 sm:w-auto sm:px-6"
-            >
-              <Phone size={16} className="shrink-0 text-[#E4B95A]" />
-              <span className="whitespace-nowrap">{site.phone}</span>
-            </a>
-            <Link
-              href="/request-care"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-yellow-400 px-5 py-3.5 text-center text-sm font-bold text-[#07162C] transition-colors hover:bg-[#D9A93F] sm:w-auto sm:px-6"
-            >
-              <HeartHandshake size={16} className="shrink-0" />
-              <span className="min-w-0">{f.requestConsultation}</span>
-            </Link>
+    <footer data-cms-section={sectionKey} className="site-footer">
+      <div className="wrap">
+        <div className="foot-ask">
+          <div>
+            <h2>{f.bannerSubtitle}</h2>
+            <p>{f.spanishCallback}</p>
           </div>
-          <p className="text-sm leading-relaxed text-white/75 lg:max-w-md">
-            {f.spanishCallback}
-          </p>
-        </div>
-      </div>
-
-      {/* ===== Notice of Privacy Practices banner ===== */}
-      <div
-        className={`${wrap} border-b border-white/10 py-5 text-center sm:text-left`}
-      >
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <Link
-            href="/notice-of-privacy-practices"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#E4B95A] underline underline-offset-4 hover:text-white"
-          >
-            {f.privacyBannerLinkText}
-            <ArrowUpRight size={14} className="shrink-0" />
-          </Link>
-        </div>
-      </div>
-
-      {/* ===== Link columns + office info ===== */}
-      <div
-        className={`${wrap} grid grid-cols-1 gap-x-6 gap-y-10 py-12 sm:grid-cols-2 sm:gap-y-12 sm:py-16 lg:grid-cols-3 xl:grid-cols-6`}
-      >
-        <div className="min-w-0">
-          <FooterLinkColumn title={f.colNavigation} links={f.navLinks} />
-        </div>
-
-        <div className="min-w-0">
-          <FooterLinkColumn title={f.colSkilled} links={f.skilledLinks} />
-        </div>
-
-        <div className="min-w-0">
-          <FooterLinkColumn title={f.colAttendant} links={f.attendantLinks} />
-        </div>
-
-        <div className="min-w-0">
-          <FooterLinkColumn title={f.colSpecialties} links={f.specialtyLinks} />
-        </div>
-
-        <div className="min-w-0">
-          <FooterLinkColumn title={f.colAbout} links={f.aboutLinks} />
-          <div className="mt-8">
-            <FooterLinkColumn title={f.colResources} links={f.resourceLinks} />
+          <div className="acts">
+            <Button href="/request-care" kind="sun">
+              {f.requestConsultation}
+            </Button>
+            <CallButton href={`tel:${site.phoneTel}`}>{site.phone}</CallButton>
           </div>
         </div>
 
-        <div className="min-w-0">
-          <h4 className="mb-4 break-words text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E4B95A]/90 sm:mb-5">
-            {f.colOfficeInfo}
-          </h4>
-          <div className="mb-6 space-y-4">
-            {infoItems.map(({ icon: Icon, label, lines, accent }) => (
-              <div key={label} className="flex min-w-0 items-start gap-3">
-                <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/5">
-                  <Icon size={14} className="text-[#E4B95A]" />
-                </div>
-                <div className="min-w-0">
-                  <p className="break-words text-[11px] font-semibold uppercase tracking-wider text-white/50">
-                    {label}
-                  </p>
-                  {lines.map((line) => (
-                    <p
-                      key={line}
-                      className="break-words text-[13.5px] leading-snug text-white/80"
-                    >
-                      {line}
-                    </p>
-                  ))}
-                  {accent ? (
-                    <p className="mt-0.5 break-words text-[12px] font-medium text-[#E4B95A]">
-                      {accent}
-                    </p>
-                  ) : null}
-                </div>
-              </div>
-            ))}
-          </div>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-white transition-colors hover:text-[#E4B95A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E4B95A]"
-          >
-            {f.officeDirectionsLink}
-            <ArrowUpRight size={14} className="shrink-0" />
-          </Link>
-        </div>
-      </div>
+        <div className="foot-cols">
+          <LinkColumn title={f.colSkilled} links={f.skilledLinks} />
+          <LinkColumn title={f.colAttendant} links={f.attendantLinks} />
+          <LinkColumn title={f.colSpecialties} links={f.specialtyLinks} />
+          <LinkColumn title={f.colAbout} links={f.aboutLinks} />
+          <LinkColumn title={f.colResources} links={f.resourceLinks} />
 
-      {/* ===== Areas we serve ===== */}
-      <div className={`${wrap} border-t border-white/10 py-8`}>
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-10">
-          <h4 className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E4B95A]/90 lg:w-40 lg:pt-1.5">
-            {f.areasHeading}
-          </h4>
-          <ul className="flex min-w-0 flex-1 flex-wrap gap-x-5 gap-y-2">
+          <div className="foot-office">
+            <h3>{f.colOfficeInfo}</h3>
+            <p>
+              <b>{f.officePhoneLabel}</b>
+              {(f.officePhoneLines || []).map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </p>
+            <p>
+              <b>{f.officeHoursLabel}</b>
+              <span className="block">{site.hours}</span>
+              {f.officeHoursNote && <span className="block">{f.officeHoursNote}</span>}
+            </p>
+          </div>
+          <div className="foot-office">
+            <h3>{f.officeLocationLabel}</h3>
+            <p>
+              {site.addressStreet}
+              <br />
+              {site.addressCity}, {site.addressState} {site.addressZip}
+              <span className="block">{site.addressNote}</span>
+            </p>
+            <p>
+              <Link href="/contact">{f.officeDirectionsLink}</Link>
+            </p>
+          </div>
+          <div className="foot-office">
+            <h3>{f.officeCoverageLabel}</h3>
+            <p>{f.officeCoverageLines}</p>
+          </div>
+        </div>
+
+        <div className="foot-row">
+          <h3>{f.areasHeading}</h3>
+          <ul>
             {CITY_PAGE_SLUGS.map((slug) => (
               <li key={slug}>
-                <Link
-                  href={cityPagePath(slug)}
-                  className="py-0.5 text-[13.5px] text-white/65 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E4B95A]"
-                >
-                  {cityNameFromSlug(slug)}
-                </Link>
+                <Link href={cityPagePath(slug)}>{cityNameFromSlug(slug)}</Link>
               </li>
             ))}
             <li>
-              <Link
-                href={SERVICE_AREA_PATH}
-                className="inline-flex items-center gap-1 py-0.5 text-[13.5px] font-semibold text-[#E4B95A] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E4B95A]"
-              >
-                {f.allCountiesLabel}
-                <ArrowUpRight size={13} className="shrink-0" />
-              </Link>
+              <Link href={SERVICE_AREA_PATH}>{f.allCountiesLabel}</Link>
             </li>
           </ul>
         </div>
-      </div>
 
-      {/* ===== Wordmark ===== */}
-      <div className={`${wrap} overflow-hidden pb-8 sm:pb-10`}>
-        <h2 className="select-none text-balance break-words text-[clamp(2.25rem,9.5vw,8rem)] font-bold leading-[0.95] tracking-tighter text-white [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_rgba(255,255,255,0.95)] lg:[-webkit-text-fill-color:white] lg:[-webkit-text-stroke:0]">
-          {site.name}
-        </h2>
-      </div>
-
-      {/* ===== Legal bar ===== */}
-      <div className="relative border-t border-white/10">
-        <div className={`${wrap} space-y-6 py-8`}>
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] font-medium text-white">
-            <span lang="en">Free language assistance available</span>
-            <span className="hidden text-white/50 md:inline" aria-hidden="true">
-              ·
-            </span>
-            <span lang="es">Asistencia lingüística gratuita disponible</span>
-            <span className="hidden text-white/50 md:inline" aria-hidden="true">
-              ·
-            </span>
-            <a
-              href={`tel:${site.phoneTel}`}
-              className="whitespace-nowrap underline underline-offset-4 hover:text-[#E4B95A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E4B95A]"
-            >
+        <div className="foot-row foot-legal">
+          <Logo />
+          <p>
+            <b>
+              <span lang="en">Free language assistance available</span>
+              <br />
+              <span lang="es">Asistencia lingüística gratuita disponible</span>
+            </b>
+            <br />
+            <a href={`tel:${site.phoneTel}`} className="inline-flex items-center gap-2">
+              <Phone size={20} aria-hidden />
               {site.phone}
             </a>
           </p>
-
           <nav aria-label={language === "es" ? "Información legal" : "Legal"}>
-            <ul className="grid grid-cols-1 gap-x-7 gap-y-3 text-[15px] min-[420px]:grid-cols-2 md:flex md:flex-wrap">
-              {(f.legalLinks || []).map((l, i) => (
-                <li key={l.href} className="min-w-0">
-                  <Link
-                    href={l.href}
-                    className={`break-words underline decoration-white/40 underline-offset-4 hover:text-[#E4B95A] hover:decoration-[#E4B95A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E4B95A] ${
-                      i === 0
-                        ? "font-semibold text-white"
-                        : "font-medium text-white/90"
-                    }`}
-                  >
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
+            <ul>
+              <li>
+                <Link href="/notice-of-privacy-practices">
+                  <b>{f.privacyBannerLinkText}</b>
+                </Link>
+              </li>
+              {(f.legalLinks || [])
+                .filter((l) => l.href !== "/notice-of-privacy-practices")
+                .map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href}>{l.label}</Link>
+                  </li>
+                ))}
             </ul>
           </nav>
-
-          <div className="space-y-1.5 break-words border-t border-white/10 pt-6 text-sm leading-relaxed text-white/80">
+          <div>
             <p>{f.copyright}</p>
             <p>{f.licenseLine}</p>
             <p>{f.operatedBy}</p>

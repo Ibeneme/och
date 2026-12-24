@@ -52,7 +52,11 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 - SEO: extra-language pages canonicalize to the English page and stay out of the sitemap/hreflang until fully translated.
 - Machine-quality drafts: have native speakers review before launch.
 
-## Dark / light mode
-- Toggle (sun/moon) is in the navbar (desktop) and the mobile menu. The choice is saved in `localStorage` (`theme`); with no saved choice the site follows the visitor's OS setting. `app/[locale]/layout.tsx` sets the class before first paint, so there is no flash.
-- The site uses literal brand colors in its classes, so dark mode is produced by `scripts/generate-dark-theme.mjs`, which scans the source and writes `src/styles/dark-theme.generated.css` (`.dark` overrides). It runs automatically on `npm run dev` and `npm run build`.
-- Retune the dark palette at the top of that script. After adding new color classes (e.g. `bg-[#123456]`), re-run `npm run theme:gen`. Tailwind's `dark:` variant also works.
+## Colors, type and layout
+
+- The public site's look lives in one file, `src/styles/site.css`: white, sky blue and yellow, large type, and the shared pieces (`btn`, `panel`, `band`, `hero`, `checks`, `points`, and so on). React versions of those pieces are in `src/components/ui`.
+- Brand colors are saved in `/admin/theme` and reach the page as `--och-*` variables. Defaults are in `src/lib/cms/themeDefaults.ts`.
+- The font is Atkinson Hyperlegible Next (`src/styles/font.ts`), made by the Braille Institute for readers with low vision.
+- "Larger text" in the header adds the class `big` to `<html>`, which scales everything set in `rem`. Avoid fixed `px` text sizes so it keeps working.
+- There is no dark mode.
+

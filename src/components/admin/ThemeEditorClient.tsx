@@ -2,8 +2,6 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
-  Sun,
-  Moon,
   RotateCcw,
   Save,
   Plus,
@@ -28,12 +26,12 @@ const TOKEN_FIELDS: Array<{
 }> = [
   { key: "bgPrimary", label: "Primary Background", hint: "Main page canvas background" },
   { key: "bgSecondary", label: "Secondary / Card Background", hint: "Cards, panels & surfaces" },
-  { key: "bgTertiary", label: "Tertiary / Pill Background", hint: "Badges, callouts & subtle sections" },
-  { key: "textPrimary", label: "Primary Text", hint: "Headings and primary body text" },
-  { key: "textSecondary", label: "Secondary / Muted Text", hint: "Subtitles, captions & metadata" },
-  { key: "accentBg", label: "Accent / Button Background", hint: "Gold highlights & accent CTAs" },
+  { key: "bgTertiary", label: "Tertiary / Pill Background", hint: "Sky-blue sections, footer & panels" },
+  { key: "textPrimary", label: "Primary Text", hint: "Headings" },
+  { key: "textSecondary", label: "Secondary / Muted Text", hint: "Paragraph text" },
+  { key: "accentBg", label: "Accent / Button Background", hint: "Yellow buttons, bands & highlights" },
   { key: "accentText", label: "Accent / Button Text", hint: "Text sitting on accent buttons" },
-  { key: "brandPrimary", label: "Brand Primary Surface", hint: "Dark navy banners, footer & primary buttons" },
+  { key: "brandPrimary", label: "Brand Primary Surface", hint: "Blue buttons, links & icons" },
   { key: "brandText", label: "Brand Surface Text", hint: "Text sitting on brand primary surfaces" },
   { key: "borderColor", label: "Border Color", hint: "Card outlines and dividers" },
 ];
@@ -86,11 +84,11 @@ export default function ThemeEditorClient({
   defaults: { light: ThemePalette; dark: ThemePalette };
 }) {
   const [light, setLight] = useState<ThemePalette>({ ...initialTheme.light });
-  const [dark, setDark] = useState<ThemePalette>({ ...initialTheme.dark });
+  // The site is always light. The saved dark palette is kept as it is, unused.
+  const dark = initialTheme.dark;
   const [overrides, setOverrides] = useState<PageThemeOverride[]>(
     initialTheme.pageOverrides || []
   );
-  const [activeMode, setActiveMode] = useState<"light" | "dark">("light");
   const [saving, setSaving] = useState(false);
   const [resetting, setResetting] = useState(false);
   const [saveProgress, setSaveProgress] = useState(0);
@@ -104,16 +102,12 @@ export default function ThemeEditorClient({
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
 
   const syncIframe = useCallback(
-    (nextTheme: ThemeConfigDTO, mode: "light" | "dark") => {
+    (nextTheme: ThemeConfigDTO) => {
       const win = iframeRef.current?.contentWindow;
       if (!win) return;
       try {
         win.postMessage(
           { type: "OCH_CMS_PREVIEW_THEME", theme: nextTheme },
-          window.location.origin
-        );
-        win.postMessage(
-          { type: "OCH_CMS_SET_COLOR_MODE", mode },
           window.location.origin
         );
       } catch {}
@@ -123,26 +117,26 @@ export default function ThemeEditorClient({
 
   // Stream theme changes live into right iframe as you drag color pickers!
   useEffect(() => {
-    syncIframe({ light, dark, pageOverrides: overrides }, activeMode);
-  }, [light, dark, overrides, activeMode, syncIframe]);
+    syncIframe({ light, dark, pageOverrides: overrides });
+  }, [light, dark, overrides, syncIframe]);
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
       if (event.data?.type === "OCH_CMS_PREVIEW_READY") {
         setIframeLoading(false);
-        syncIframe({ light, dark, pageOverrides: overrides }, activeMode);
+        syncIframe({ light, dark, pageOverrides: overrides });
       }
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [light, dark, overrides, activeMode, syncIframe]);
+  }, [light, dark, overrides, syncIframe]);
 
   const handleSave = async () => {
     setSaving(true);
     setToast(null);
     setSaveProgress(20);
-    setSaveStage("Saving Light & Dark theme colors...");
+    setSaveStage("Saving site colors...");
     const t1 = setTimeout(() => {
       setSaveProgress(65);
       setSaveStage("Revalidating CSS custom properties across site...");
@@ -183,7 +177,7 @@ export default function ThemeEditorClient({
   };
 
   const handleReset = async () => {
-    if (!confirm("Reset all Light & Dark colors and page overrides to defaults?")) {
+    if (!confirm("Reset all site colors and page overrides to defaults?")) {
       return;
     }
     setResetting(true);
@@ -199,7 +193,6 @@ export default function ThemeEditorClient({
         setToast({ type: "err", msg: data.error || "Failed to reset defaults." });
       } else {
         setLight({ ...defaults.light });
-        setDark({ ...defaults.dark });
         setOverrides([]);
         setSaveProgress(100);
         setSaveStage("Defaults restored ✓");
@@ -231,7 +224,6 @@ export default function ThemeEditorClient({
         scope,
         label: newLabel.trim() || scope,
         light: { bgPrimary: light.bgPrimary, textPrimary: light.textPrimary },
-        dark: { bgPrimary: dark.bgPrimary, textPrimary: dark.textPrimary },
       },
     ]);
     setNewScope("");
@@ -269,7 +261,7 @@ export default function ThemeEditorClient({
       fullWidth
       progressBar={progressBarNode}
       title="Theme & Color Editor"
-      subtitle="Edit Light & Dark Mode colors on the left — watch the full live website update immediately on the right."
+      subtitle="Edit the site colors on the left — watch the full live website update immediately on the right."
       actions={
         <>
           <a
@@ -317,62 +309,26 @@ export default function ThemeEditorClient({
       <div className="grid gap-5 xl:grid-cols-12 items-start">
         {/* LEFT: Color Pickers & Page Overrides */}
         <div className="xl:col-span-5 space-y-5">
-          {/* Mode Switcher */}
-          <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-2">
-            <div className="inline-flex gap-1 w-full">
-              <button
-                type="button"
-                onClick={() => setActiveMode("light")}
-                className={`flex-1 inline-flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold transition cursor-pointer ${
-                  activeMode === "light"
-                    ? "bg-[#07162C] text-[#E4B95A]"
-                    : "text-slate-600 hover:bg-slate-100"
-                }`}
-              >
-                <Sun size={14} /> Light Mode Tokens
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveMode("dark")}
-                className={`flex-1 inline-flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold transition cursor-pointer ${
-                  activeMode === "dark"
-                    ? "bg-[#07162C] text-[#E4B95A]"
-                    : "text-slate-600 hover:bg-slate-100"
-                }`}
-              >
-                <Moon size={14} /> Dark Mode Tokens
-              </button>
-            </div>
-          </div>
-
           <div className="rounded-2xl border border-slate-200 bg-slate-100/70 p-4 space-y-2.5">
             <div className="flex items-center justify-between pb-1">
               <h2 className="text-sm font-bold text-slate-900">
-                {activeMode === "light" ? "Light Mode Colors" : "Dark Mode Colors"}
+                Site Colors
               </h2>
               <button
                 type="button"
-                onClick={() =>
-                  activeMode === "light"
-                    ? setLight({ ...defaults.light })
-                    : setDark({ ...defaults.dark })
-                }
+                onClick={() => setLight({ ...defaults.light })}
                 className="text-[11px] font-bold text-slate-500 hover:text-slate-900 cursor-pointer"
               >
-                Reset {activeMode}
+                Reset colors
               </button>
             </div>
             {TOKEN_FIELDS.map((f) => (
               <ColorField
-                key={`${activeMode}-${f.key}`}
+                key={f.key}
                 label={f.label}
                 hint={f.hint}
-                value={activeMode === "light" ? light[f.key] : dark[f.key]}
-                onChange={(val) =>
-                  activeMode === "light"
-                    ? setLight((prev) => ({ ...prev, [f.key]: val }))
-                    : setDark((prev) => ({ ...prev, [f.key]: val }))
-                }
+                value={light[f.key]}
+                onChange={(val) => setLight((prev) => ({ ...prev, [f.key]: val }))}
               />
             ))}
           </div>
@@ -436,19 +392,17 @@ export default function ThemeEditorClient({
                     ["accentBg", "Accent"],
                   ] as Array<[keyof ThemePalette, string]>
                 ).map(([tokenKey, lbl]) => {
-                  const val = ov[activeMode]?.[tokenKey] || "";
+                  const val = ov.light?.[tokenKey] || "";
                   return (
                     <div key={tokenKey} className="flex items-center justify-between gap-2">
-                      <span className="text-xs text-slate-600">{lbl} ({activeMode})</span>
+                      <span className="text-xs text-slate-600">{lbl}</span>
                       <div className="flex items-center gap-1.5">
                         <input
                           type="color"
                           value={
                             /^#[0-9a-fA-F]{6}$/.test(val)
                               ? val
-                              : activeMode === "light"
-                              ? light[tokenKey]
-                              : dark[tokenKey]
+                              : light[tokenKey]
                           }
                           onChange={(e) => {
                             const v = e.target.value.toUpperCase();
@@ -457,8 +411,8 @@ export default function ThemeEditorClient({
                                 i === idx
                                   ? {
                                       ...item,
-                                      [activeMode]: {
-                                        ...(item[activeMode] || {}),
+                                      light: {
+                                        ...(item.light || {}),
                                         [tokenKey]: v,
                                       },
                                     }
@@ -479,8 +433,8 @@ export default function ThemeEditorClient({
                                 i === idx
                                   ? {
                                       ...item,
-                                      [activeMode]: {
-                                        ...(item[activeMode] || {}),
+                                      light: {
+                                        ...(item.light || {}),
                                         [tokenKey]: v || undefined,
                                       },
                                     }
@@ -506,20 +460,10 @@ export default function ThemeEditorClient({
               <div className="flex items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Live Color Sync ({activeMode})
+                  Live Color Sync
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setActiveMode((m) => (m === "light" ? "dark" : "light"))
-                  }
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#E4B95A] hover:text-[#07162C] cursor-pointer"
-                >
-                  {activeMode === "light" ? <Moon size={12} /> : <Sun size={12} />}
-                  Switch to {activeMode === "light" ? "Dark" : "Light"}
-                </button>
                 <button
                   type="button"
                   onClick={() => {
@@ -547,7 +491,7 @@ export default function ThemeEditorClient({
               title="Live Theme Preview"
               onLoad={() => {
                 setIframeLoading(false);
-                syncIframe({ light, dark, pageOverrides: overrides }, activeMode);
+                syncIframe({ light, dark, pageOverrides: overrides });
               }}
               className="w-full flex-1 bg-white"
             />

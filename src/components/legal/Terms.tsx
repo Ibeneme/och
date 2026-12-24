@@ -3,8 +3,6 @@
 import LegalDocument, { Section, Bullets, ExtLink, withLinks } from "./LegalDocument";
 import { useLanguage } from "@/src/context/LanguageContext";
 
-const link = "text-[#0B4A8F] underline underline-offset-2 hover:text-[#07162C]";
-
 const LAST_UPDATED = "August 18, 2026";
 
 const COPY = {
@@ -220,7 +218,7 @@ export default function TermsOfServiceContent() {
         { id: ids.s10, label: c.s10Title },
       ]}
     >
-      <div className="space-y-4">
+      <div>
         <p>{c.intro}</p>
       </div>
 
@@ -261,69 +259,67 @@ export default function TermsOfServiceContent() {
       </Section>
 
       <Section id={ids.s10} title={c.s10Title}>
-        <div className="space-y-6">
+        <div>
           <p>{c.s10Intro}</p>
 
           <div>
-            <h3 className="font-semibold text-lg mb-2">{c.s10Sub1Title}</h3>
-            <p className="mb-2">{c.s10Sub1Text[0]}</p>
+            <h3>{c.s10Sub1Title}</h3>
+            <p>{c.s10Sub1Text[0]}</p>
             <Bullets items={c.s10Sub1Text.slice(1, c.s10Sub1Text.length - 1)} />
-            <p className="mt-2">{c.s10Sub1Text[c.s10Sub1Text.length - 1]}</p>
+            <p>{c.s10Sub1Text[c.s10Sub1Text.length - 1]}</p>
           </div>
 
           <div>
-            <h3 className="font-semibold text-lg mb-2">{c.s10Sub2Title}</h3>
+            <h3>{c.s10Sub2Title}</h3>
             <p className="whitespace-pre-line">{c.s10Sub2Text}</p>
           </div>
 
           <div>
-            <h3 className="font-semibold text-lg mb-2">{c.s10Sub3Title}</h3>
+            <h3>{c.s10Sub3Title}</h3>
             <p>{c.s10Sub3Text}</p>
           </div>
 
           <div>
-            <h3 className="font-semibold text-lg mb-2">{c.s10Sub4Title}</h3>
+            <h3>{c.s10Sub4Title}</h3>
             <p>{c.s10Sub4Text}</p>
           </div>
 
           <div>
-            <h3 className="font-semibold text-lg mb-2">{c.s10Sub5Title}</h3>
+            <h3>{c.s10Sub5Title}</h3>
             <p className="whitespace-pre-line">{c.s10Sub5Text}</p>
           </div>
 
           <div>
-            <h3 className="font-semibold text-lg mb-2">{c.s10Sub6Title}</h3>
-            <p className="mb-2">{c.s10Sub6Text[0]}</p>
+            <h3>{c.s10Sub6Title}</h3>
+            <p>{c.s10Sub6Text[0]}</p>
             <Bullets items={c.s10Sub6Text.slice(1)} />
           </div>
 
           <div>
-            <h3 className="font-semibold text-lg mb-2">{c.s10Sub7Title}</h3>
-            <p className="whitespace-pre-line">{withLinks(c.s10Sub7Text, link)}</p>
+            <h3>{c.s10Sub7Title}</h3>
+            <p className="whitespace-pre-line">{withLinks(c.s10Sub7Text)}</p>
           </div>
 
           <div>
-            <h3 className="font-semibold text-lg mb-2">{c.s10Sub8Title}</h3>
+            <h3>{c.s10Sub8Title}</h3>
             <p>{c.s10Sub8Text}</p>
           </div>
 
           <div>
-            <h3 className="font-semibold text-lg mb-2">{c.s10Sub9Title}</h3>
+            <h3>{c.s10Sub9Title}</h3>
             <p className="whitespace-pre-line">{c.s10Sub9Text}</p>
           </div>
 
           <div>
-            <h3 className="font-semibold text-lg mb-2">{c.s10Sub10Title}</h3>
+            <h3>{c.s10Sub10Title}</h3>
             <p>{c.s10Sub10Text}</p>
           </div>
 
           <div>
-            <h3 className="font-semibold text-lg mb-2">{c.s11Title}</h3>
-            <address className="space-y-1 not-italic">
+            <h3>{c.s11Title}</h3>
+            <address>
               {c.s11Address.map((line, idx) => (
-                <p key={idx} className={idx === 0 ? "font-semibold" : ""}>
-                  {line}
-                </p>
+                <p key={idx}>{idx === 0 ? <b>{line}</b> : line}</p>
               ))}
             </address>
           </div>

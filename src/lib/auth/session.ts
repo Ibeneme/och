@@ -19,9 +19,15 @@ export async function getAdminSession(): Promise<AdminSessionPayload | null> {
   try {
     await connectToDatabase();
     const admin = await AdminUser.findById(payload.sub)
-      .select("email name role status")
+      .select("email name role status sessionsValidFrom")
       .lean();
     if (!admin || admin.status === "revoked") {
+      return null;
+    }
+    if (
+      admin.sessionsValidFrom &&
+      (payload.iat ?? 0) * 1000 < new Date(admin.sessionsValidFrom).getTime()
+    ) {
       return null;
     }
     return {

@@ -30,9 +30,10 @@ export async function runDatabaseSeed(options?: { forceResetPages?: boolean }) {
   // 1. Seed the default owner (jacophcs@gmail.com) only when the admins collection is empty
   const adminCount = await AdminUser.countDocuments();
   if (adminCount === 0) {
-    const initialPassword =
-      process.env.SEED_ADMIN_PASSWORD || "OneCommunity#2026!";
-    const { hash, salt } = hashPassword(initialPassword);
+    // No built-in password: this code is public. Without SEED_ADMIN_PASSWORD the
+    // owner sets a first password with "Forgot password".
+    const initialPassword = process.env.SEED_ADMIN_PASSWORD;
+    const initial = initialPassword ? hashPassword(initialPassword) : null;
 
     await AdminUser.create({
       email: DEFAULT_ADMIN_EMAIL,
@@ -40,8 +41,8 @@ export async function runDatabaseSeed(options?: { forceResetPages?: boolean }) {
       name: DEFAULT_ADMIN_NAME,
       role: "super_admin",
       status: "active",
-      passwordHash: hash,
-      passwordSalt: salt,
+      passwordHash: initial?.hash ?? null,
+      passwordSalt: initial?.salt ?? null,
     });
   }
 

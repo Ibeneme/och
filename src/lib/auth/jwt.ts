@@ -1,10 +1,11 @@
 import { SignJWT, jwtVerify, type JWTPayload } from "jose";
 import type { AdminRole } from "@/src/lib/db/models/AdminUser";
+import { getAuthSecret } from "./secret";
 
 export const ADMIN_COOKIE_NAME = "och_admin_session";
 
-/** Over 2 years (760 days = ~2.08 years) default token lifetime. */
-export const DEFAULT_SESSION_TTL_DAYS = 760;
+/** Longest a sign-in lasts. SESSION_TTL_DAYS can make it shorter, not longer. */
+export const MAX_SESSION_TTL_DAYS = 30;
 
 export interface AdminSessionPayload extends JWTPayload {
   sub: string;
@@ -14,16 +15,15 @@ export interface AdminSessionPayload extends JWTPayload {
 }
 
 function getSecretKey(): Uint8Array {
-  const secret =
-    process.env.JWT_SECRET ||
-    "och_cms_fallback_dev_secret_please_set_JWT_SECRET_in_env";
-  return new TextEncoder().encode(secret);
+  return new TextEncoder().encode(getAuthSecret());
 }
 
 export function getSessionTtlSeconds(): number {
-  const days = Number(process.env.SESSION_TTL_DAYS || DEFAULT_SESSION_TTL_DAYS);
+  const days = Number(process.env.SESSION_TTL_DAYS || MAX_SESSION_TTL_DAYS);
   const validDays =
-    Number.isFinite(days) && days >= 731 ? days : DEFAULT_SESSION_TTL_DAYS;
+    Number.isFinite(days) && days >= 1
+      ? Math.min(days, MAX_SESSION_TTL_DAYS)
+      : MAX_SESSION_TTL_DAYS;
   return validDays * 24 * 60 * 60;
 }
 
@@ -52,6 +52,8 @@ export async function verifyAdminToken(
   try {
     const { payload } = await jwtVerify(token, getSecretKey(), {
       algorithms: ["HS256"],
+      // Also ends sign-ins handed out earlier with a two-year lifetime.
+      maxTokenAge: getSessionTtlSeconds(),
     });
     if (!payload.sub || typeof payload.email !== "string") return null;
     return payload as AdminSessionPayload;

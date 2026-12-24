@@ -3,7 +3,9 @@ import { z } from "zod";
 import { connectToDatabase } from "@/src/lib/db/mongoose";
 import { ensureSeeded } from "@/src/lib/db/seed";
 import { AdminUser } from "@/src/lib/db/models/AdminUser";
-import { verifyPassword } from "@/src/lib/auth/password";
+import { fakePasswordCheck, verifyPassword } from "@/src/lib/auth/password";
+import { MissingAuthSecretError } from "@/src/lib/auth/secret";
+import { claimLoginAttempt, clearLoginAttempts } from "@/src/lib/auth/limits";
 import {
   ADMIN_COOKIE_NAME,
   getSessionTtlSeconds,
@@ -36,30 +38,28 @@ export async function POST(request: Request) {
       $or: [{ email: normalizedEmail }, { aliases: normalizedEmail }],
     });
 
-    if (!admin) {
+    // Same answer for a wrong email, a removed account and a wrong password,
+    // so the form doesn't show which emails have accounts.
+    if (
+      !admin ||
+      admin.status === "revoked" ||
+      !admin.passwordHash ||
+      !admin.passwordSalt
+    ) {
+      fakePasswordCheck(password);
       return NextResponse.json(
         { error: "Invalid email or password." },
         { status: 401 }
       );
     }
 
-    if (admin.status === "revoked") {
+    if (!(await claimLoginAttempt(admin._id))) {
       return NextResponse.json(
         {
           error:
-            "Access for this administrator account has been revoked. Contact an owner.",
+            "Too many tries. Wait 15 minutes, or use Forgot password to set a new one.",
         },
-        { status: 403 }
-      );
-    }
-
-    if (!admin.passwordHash || !admin.passwordSalt) {
-      return NextResponse.json(
-        {
-          error:
-            "Password is not set on this account yet. Use Forgot Password to set a new password.",
-        },
-        { status: 400 }
+        { status: 429 }
       );
     }
 
@@ -71,6 +71,7 @@ export async function POST(request: Request) {
       );
     }
 
+    await clearLoginAttempts(admin._id);
     admin.status = "active";
     admin.lastLoginAt = new Date();
     await admin.save();
@@ -108,6 +109,15 @@ export async function POST(request: Request) {
     return response;
   } catch (err) {
     console.error("[Auth] login error:", err);
+    if (err instanceof MissingAuthSecretError) {
+      return NextResponse.json(
+        {
+          error:
+            "Sign-in is off because the site's JWT_SECRET setting is missing. Add it in the hosting settings.",
+        },
+        { status: 503 }
+      );
+    }
     return NextResponse.json(
       { error: "Sign in failed. Please try again." },
       { status: 500 }

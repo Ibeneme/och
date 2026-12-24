@@ -165,7 +165,7 @@ export default function AdminLoginPage() {
             </h1>
             <p className="mt-1 text-xs text-white/70">
               {mode === "login"
-                ? "Sign in with your administrator email and password. Sessions stay signed in for over 2 years."
+                ? "Sign in with your administrator email and password. You stay signed in for up to 30 days."
                 : mode === "forgot"
                 ? "Enter your admin email and we’ll send a 6-digit reset code and direct link."
                 : "Enter the 6-digit code sent to your email and choose a new password."}

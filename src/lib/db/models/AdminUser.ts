@@ -11,14 +11,16 @@ export interface IAdminUser extends Document {
   status: AdminStatus;
   passwordHash?: string | null;
   passwordSalt?: string | null;
-  otpHash?: string | null;
-  otpSalt?: string | null;
-  otpExpiresAt?: Date | null;
-  otpAttempts: number;
   resetCodeHash?: string | null;
   resetCodeSalt?: string | null;
   resetCodeExpiresAt?: Date | null;
   resetCodeAttempts: number;
+  loginAttempts: number;
+  loginLockedUntil?: Date | null;
+  codeRequests: number;
+  codeWindowStart?: Date | null;
+  /** Sign-ins from before this time no longer work. Set when the password changes. */
+  sessionsValidFrom?: Date | null;
   lastLoginAt?: Date | null;
   invitedBy?: string | null;
   createdAt: Date;
@@ -57,14 +59,15 @@ const AdminUserSchema = new Schema<IAdminUser>(
     },
     passwordHash: { type: String, default: null },
     passwordSalt: { type: String, default: null },
-    otpHash: { type: String, default: null },
-    otpSalt: { type: String, default: null },
-    otpExpiresAt: { type: Date, default: null },
-    otpAttempts: { type: Number, default: 0 },
     resetCodeHash: { type: String, default: null },
     resetCodeSalt: { type: String, default: null },
     resetCodeExpiresAt: { type: Date, default: null },
     resetCodeAttempts: { type: Number, default: 0 },
+    loginAttempts: { type: Number, default: 0 },
+    loginLockedUntil: { type: Date, default: null },
+    codeRequests: { type: Number, default: 0 },
+    codeWindowStart: { type: Date, default: null },
+    sessionsValidFrom: { type: Date, default: null },
     lastLoginAt: { type: Date, default: null },
     invitedBy: { type: String, default: null },
   },

@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { getAuthSecret } from "./secret";
 
 export function generateSixDigitOtp(): string {
   // Cryptographically secure 6-digit code (000000 - 999999, padded)
@@ -8,7 +9,7 @@ export function generateSixDigitOtp(): string {
 
 export function hashOtp(otp: string, salt?: string): { hash: string; salt: string } {
   const actualSalt = salt || crypto.randomBytes(16).toString("hex");
-  const secret = process.env.JWT_SECRET || "och_default_otp_pepper";
+  const secret = getAuthSecret();
   const derived = crypto
     .scryptSync(`${otp}:${secret}`, actualSalt, 32)
     .toString("hex");
@@ -21,9 +22,4 @@ export function verifyOtpHash(otp: string, storedHash: string, salt: string): bo
   const b = Buffer.from(storedHash, "hex");
   if (a.length !== b.length) return false;
   return crypto.timingSafeEqual(a, b);
-}
-
-export function getOtpTtlMinutes(): number {
-  const raw = Number(process.env.OTP_TTL_MINUTES || 10);
-  return Number.isFinite(raw) && raw > 0 ? raw : 10;
 }

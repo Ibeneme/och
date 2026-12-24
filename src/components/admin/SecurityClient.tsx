@@ -62,7 +62,7 @@ export default function SecurityClient({ admin }: { admin: AdminUserInfo }) {
         setConfirmPassword("");
         setToast({
           type: "ok",
-          msg: "Password changed successfully! Your 2+ year session has been refreshed.",
+          msg: "Password changed. Any other devices have been signed out.",
         });
       }
     } catch {
@@ -219,10 +219,10 @@ export default function SecurityClient({ admin }: { admin: AdminUserInfo }) {
                 Persistent Token Lifetime
               </p>
               <p className="text-sm font-bold text-slate-900 mt-0.5">
-                760 Days (Over 2 Years)
+                30 days
               </p>
               <p className="text-xs text-slate-500 mt-1">
-                Your HTTP-only encrypted session token stays valid for over 2 years and refreshes automatically as you use the studio.
+                You stay signed in on this device for up to 30 days. Changing your password signs out every other device.
               </p>
             </div>
           </div>

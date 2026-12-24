@@ -3,7 +3,11 @@ import { z } from "zod";
 import { requireAdminSession } from "@/src/lib/auth/session";
 import { connectToDatabase } from "@/src/lib/db/mongoose";
 import { AdminUser } from "@/src/lib/db/models/AdminUser";
-import { hashPassword, verifyPassword } from "@/src/lib/auth/password";
+import {
+  endOtherSessionsFrom,
+  hashPassword,
+  verifyPassword,
+} from "@/src/lib/auth/password";
 import {
   ADMIN_COOKIE_NAME,
   getSessionTtlSeconds,
@@ -55,6 +59,7 @@ export async function POST(request: Request) {
     const { hash, salt } = hashPassword(parsed.data.newPassword);
     admin.passwordHash = hash;
     admin.passwordSalt = salt;
+    admin.sessionsValidFrom = endOtherSessionsFrom();
     await admin.save();
 
     const token = await signAdminToken({
@@ -67,7 +72,7 @@ export async function POST(request: Request) {
 
     const response = NextResponse.json({
       ok: true,
-      message: "Password updated successfully.",
+      message: "Password updated. Any other devices have been signed out.",
     });
     response.cookies.set(ADMIN_COOKIE_NAME, token, {
       httpOnly: true,

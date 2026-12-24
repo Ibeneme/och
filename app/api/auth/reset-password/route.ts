@@ -4,7 +4,8 @@ import { connectToDatabase } from "@/src/lib/db/mongoose";
 import { ensureSeeded } from "@/src/lib/db/seed";
 import { AdminUser } from "@/src/lib/db/models/AdminUser";
 import { verifyOtpHash } from "@/src/lib/auth/otp";
-import { hashPassword } from "@/src/lib/auth/password";
+import { claimResetAttempt, clearLoginAttempts } from "@/src/lib/auth/limits";
+import { endOtherSessionsFrom, hashPassword } from "@/src/lib/auth/password";
 import {
   ADMIN_COOKIE_NAME,
   getSessionTtlSeconds,
@@ -22,8 +23,6 @@ const ResetPasswordSchema = z.object({
     .min(8, "New password must be at least 8 characters long.")
     .max(128, "Password is too long."),
 });
-
-const MAX_RESET_ATTEMPTS = 5;
 
 export async function POST(request: Request) {
   try {
@@ -46,76 +45,39 @@ export async function POST(request: Request) {
       $or: [{ email: normalizedEmail }, { aliases: normalizedEmail }],
     });
 
-    if (!admin || admin.status === "revoked") {
-      return NextResponse.json(
-        { error: "Invalid email or revoked account." },
-        { status: 401 }
-      );
-    }
-
-    if (
-      !admin.resetCodeHash ||
-      !admin.resetCodeSalt ||
-      !admin.resetCodeExpiresAt
-    ) {
-      return NextResponse.json(
-        {
-          error:
-            "No active password reset request found. Please request a new reset code.",
-        },
-        { status: 400 }
-      );
-    }
-
-    if (admin.resetCodeAttempts >= MAX_RESET_ATTEMPTS) {
-      admin.resetCodeHash = null;
-      admin.resetCodeSalt = null;
-      admin.resetCodeExpiresAt = null;
-      await admin.save();
-      return NextResponse.json(
-        { error: "Too many failed attempts. Please request a new reset code." },
-        { status: 429 }
-      );
-    }
-
-    if (new Date(admin.resetCodeExpiresAt).getTime() < Date.now()) {
-      admin.resetCodeHash = null;
-      admin.resetCodeSalt = null;
-      admin.resetCodeExpiresAt = null;
-      await admin.save();
-      return NextResponse.json(
-        { error: "Reset code has expired. Please request a new one." },
-        { status: 400 }
-      );
-    }
-
-    const valid = verifyOtpHash(code, admin.resetCodeHash, admin.resetCodeSalt);
-    if (!valid) {
-      admin.resetCodeAttempts = (admin.resetCodeAttempts || 0) + 1;
-      await admin.save();
-      const remaining = Math.max(0, MAX_RESET_ATTEMPTS - admin.resetCodeAttempts);
+    // One answer for a wrong email, no code, an old code, a wrong code or too
+    // many tries, so the form doesn't show which emails have accounts.
+    const codeIsGood =
+      admin &&
+      admin.status !== "revoked" &&
+      admin.resetCodeHash &&
+      admin.resetCodeSalt &&
+      admin.resetCodeExpiresAt &&
+      new Date(admin.resetCodeExpiresAt).getTime() > Date.now() &&
+      (await claimResetAttempt(admin._id)) &&
+      verifyOtpHash(code, admin.resetCodeHash, admin.resetCodeSalt);
+    if (!codeIsGood) {
       return NextResponse.json(
         {
           error:
-            remaining > 0
-              ? `Incorrect reset code. ${remaining} attempt(s) remaining.`
-              : "Too many failed attempts. Please request a new reset code.",
+            "That code didn't work. It may be mistyped or expired. After 5 wrong tries, request a new code.",
         },
         { status: 401 }
       );
     }
 
-    // Update password, clear reset code, activate & issue 2+ year session
+    // Update password, clear the reset code, sign out other devices, sign in here
     const { hash, salt } = hashPassword(newPassword);
     admin.passwordHash = hash;
     admin.passwordSalt = salt;
     admin.resetCodeHash = null;
     admin.resetCodeSalt = null;
     admin.resetCodeExpiresAt = null;
-    admin.resetCodeAttempts = 0;
+    admin.sessionsValidFrom = endOtherSessionsFrom();
     admin.status = "active";
     admin.lastLoginAt = new Date();
     await admin.save();
+    await clearLoginAttempts(admin._id);
 
     const token = await signAdminToken({
       id: String(admin._id),

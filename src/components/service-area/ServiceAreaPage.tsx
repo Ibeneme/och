@@ -6,7 +6,7 @@ import { useLanguage } from "@/src/context/LanguageContext";
 import { useCmsSection } from "@/src/context/CmsContext";
 import { CmsCustomSections } from "@/src/components/cms/DynamicSectionRenderer";
 import { siteConfig } from "@/src/constants/siteConfig";
-import { COUNTIES, COUNTY_COUNT, cityPageHref } from "@/src/constants/serviceArea";
+import { COUNTIES, COUNTY_COUNT, cityPageHref, countyAnchor } from "@/src/constants/serviceArea";
 import ZipConfirmation from "./ZipConfirmation";
 
 const COPY = {
@@ -101,10 +101,10 @@ export default function ServiceAreaPage() {
             {COUNTIES.map((county) => (
               <section
                 key={county.key}
-                aria-labelledby={`county-${county.key}`}
+                aria-labelledby={countyAnchor(county.key)}
                 className="panel"
               >
-                <h2 id={`county-${county.key}`} className="text-[1.75rem]">
+                <h2 id={countyAnchor(county.key)} className="text-[1.75rem]">
                   {t.county(county.name)}
                 </h2>
                 <p className="mt-1!">{t.citiesCount(county.cities.length)}</p>

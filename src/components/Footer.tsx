@@ -9,10 +9,13 @@ import { useCmsSection, useSiteIdentity } from "@/src/context/CmsContext";
 import footerContent from "@/src/locales/footer/footer.json";
 import {
   CITY_PAGE_SLUGS,
+  COUNTIES,
   COUNTY_COUNT,
   SERVICE_AREA_PATH,
   cityNameFromSlug,
   cityPagePath,
+  countyLabel,
+  countyPath,
 } from "@/src/constants/serviceArea";
 
 interface FooterLinkItem {
@@ -233,6 +236,13 @@ export default function Footer() {
           <div className="foot-office">
             <h3>{f.officeCoverageLabel}</h3>
             <p>{f.officeCoverageLines}</p>
+            <ul>
+              {COUNTIES.map((c) => (
+                <li key={c.key}>
+                  <Link href={countyPath(c.key)}>{countyLabel(c.name, language)}</Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 

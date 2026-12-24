@@ -85,6 +85,13 @@ export const COUNTIES: County[] = [
   },
 ];
 
+/** Id of a county's heading on the Service Area page, and the link that opens there. */
+export const countyAnchor = (key: string) => `county-${key}`;
+export const countyPath = (key: string) => `${SERVICE_AREA_PATH}#${countyAnchor(key)}`;
+
+export const countyLabel = (name: string, lang: "en" | "es") =>
+  lang === "es" ? `Condado de ${name}` : `${name} County`;
+
 /** "Fort Worth" -> "fort-worth", "DeSoto" -> "desoto" */
 export const citySlug = (name: string) =>
   name.toLowerCase().replace(/\s+/g, "-");
